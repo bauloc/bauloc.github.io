@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Đồng bộ giờ, lịch âm, hẹn giờ ngủ và gửi ảnh lên nhãn giấy điện tử E-Ink qua Web Bluetooth, ngay trên Chrome hoặc Edge." />
+    <meta property="og:title" content="E-Ink · Màn hình E-Ink" />
+    <meta property="og:description" content="Đồng bộ giờ, lịch âm, hẹn giờ ngủ và gửi ảnh lên nhãn giấy điện tử E-Ink qua Web Bluetooth, ngay trên Chrome hoặc Edge." />
+    <title>E-Ink · Màn hình E-Ink</title>
+    <script>
+      // Theme and language before first paint, so a dark-mode visitor never sees a light frame
+      // while the bundle loads. A saved light or dark wins; auto (or nothing saved) follows the
+      // system, as the browser's languages pick the locale.
+      // Mirrors src/lib/theme.ts and src/lib/locale.ts.
+      ;(function () {
+        var saved = null
+        var locale = null
+        try {
+          saved = localStorage.getItem('bauloc:theme')
+          locale = localStorage.getItem('bauloc:locale')
+        } catch (e) {}
+        if (saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark')
+        if (locale !== 'en' && locale !== 'vi') {
+          var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']
+          locale = 'en'
+          for (var i = 0; i < languages.length; i++) {
+            var primary = String(languages[i]).toLowerCase().split('-')[0]
+            if (primary === 'vi' || primary === 'en') {
+              locale = primary
+              break
+            }
+          }
+        }
+        document.documentElement.lang = locale
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-Y14YwK5A.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/c-react-CcnNsOSo.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-jsx-runtime-DSUQuDuZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-useStore-BzAE4Dl4.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-useRouter-B8svYP0V.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-link-gRnH598y.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-address-BZd-viz1.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-root-DLTE-HSj.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-matchContext-DxU4aSRs.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-useNavigate-da02RPR9.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-lazyRouteComponent-5VK_ywky.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-env-BI9V9UTS.js">
+    <link rel="modulepreload" crossorigin href="/assets/c-preload-helper-BLdHbfdN.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-B49NUmIi.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
