@@ -1,1 +1,0 @@
-import{t as e}from"./c-jsx-runtime-DSUQuDuZ.js";import{j as t}from"./c-layout-BC2L4Gpj.js";import{t as n}from"./c-platform-icon-NsvpHC1i.js";var r=e(),i={ios:`iOS`,android:`Android`};function a({platforms:e}){return e.map(e=>(0,r.jsxs)(t,{variant:`secondary`,children:[(0,r.jsx)(n,{platform:e}),i[e]]},e))}export{a as t};
