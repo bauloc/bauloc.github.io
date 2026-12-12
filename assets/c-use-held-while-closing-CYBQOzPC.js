@@ -1,0 +1,1 @@
+import{i as e,t}from"./c-react-CcnNsOSo.js";var n=e(t(),1);function r(e,t){let[r,i]=(0,n.useState)(t);return e&&!Object.is(r,t)&&i(t),e?t:r}export{r as t};

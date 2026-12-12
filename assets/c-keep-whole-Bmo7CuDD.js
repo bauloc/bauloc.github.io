@@ -1,0 +1,1 @@
+import{t as e}from"./c-jsx-runtime-DSUQuDuZ.js";var t=e();function n({words:e,value:n}){let r=e(n),i=n===``?-1:r.lastIndexOf(n);return i<0?r:(0,t.jsxs)(t.Fragment,{children:[r.slice(0,i),(0,t.jsx)(`span`,{className:`whitespace-nowrap`,children:n}),r.slice(i+n.length)]})}export{n as t};
