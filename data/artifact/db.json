@@ -1,204 +1,204 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T03:21:18.523Z",
+  "updated_at": "2026-12-12T03:45:50.082Z",
   "entries": [
     {
       "id": "5lbcr8a0",
       "title": "Mục lục nghiên cứu",
       "file_name": "muc-luc-nghien-cuu.html",
-      "size": 68154,
-      "sandbox": true,
+      "size": 71954,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "a774m8kq",
       "title": "Nền tảng nào cho phép một lập trình viên độc lập ở Việt Nam tải game HTML5 lên và được trả tiền?",
       "file_name": "2026-12-10-html5-game-platforms-that-pay.html",
-      "size": 58502,
-      "sandbox": true,
+      "size": 62302,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "3hlfhj0y",
       "title": "Phần mềm miễn phí điều khiển nhiều điện thoại Android cùng lúc qua mạng LAN, từ Mac hoặc iPhone (thay thế Laixi/Xiaowei)",
       "file_name": "2026-12-09-free-android-group-control-over-lan.html",
-      "size": 51629,
-      "sandbox": true,
+      "size": 55429,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "h94e4w16",
       "title": "Mã nguồn mở trên GitHub mà một lập trình viên làm một mình có thể dựa vào để làm app AdMob",
       "file_name": "2026-12-08-open-source-bases-for-admob-apps.html",
-      "size": 35018,
-      "sandbox": true,
+      "size": 38818,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "qjuxdu3b",
       "title": "Một lập trình viên làm một mình ở Việt Nam nên làm ứng dụng gì để kiếm thu nhập phụ từ AdMob?",
       "file_name": "2026-12-08-admob-app-ideas.html",
-      "size": 75492,
-      "sandbox": true,
+      "size": 79292,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "92e8v1wu",
       "title": "Vì sao nút X đóng của sheet bị giật và hiện ô vuông khi nhấn trên iOS 26/27?",
       "file_name": "2026-12-07-ios-sheet-close-button-glitch.html",
-      "size": 25137,
-      "sandbox": true,
+      "size": 28937,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "x3livp64",
       "title": "Vì sao Web Bluetooth không kết nối được với thẻ đồng hồ e-paper từ Chrome trên máy Mac này (và trên Pixel 9)",
       "file_name": "2026-12-05-web-bluetooth-e-ink-tag-on-mac-and-android.html",
-      "size": 30655,
-      "sandbox": true,
+      "size": 34455,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "ozq7gip8",
       "title": "Khung chat của Orca vẽ \"thanh mốc tin nhắn\" (message rail, mỗi tin nhắn của người dùng là một vạch) như thế nào, và một khung chat agent khác nên học theo những gì?",
       "file_name": "2026-12-04-chat-message-rail.html",
-      "size": 22993,
-      "sandbox": true,
+      "size": 26793,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "z8uylf1d",
       "title": "Các model AI cục bộ đáng chạy trên một PC Windows Ryzen 9 7940HS / Radeon 780M / 32 GB",
       "file_name": "2026-12-03-local-ai-models-for-a-ryzen-7940hs-pc.html",
-      "size": 75624,
-      "sandbox": true,
+      "size": 79424,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "7932wfcv",
       "title": "Kiếm tiền online từ Việt Nam bằng một PC Windows Ryzen 9 7940HS / Radeon 780M / 32 GB",
       "file_name": "2026-12-02-earning-online-with-a-ryzen-7940hs-pc.html",
-      "size": 108342,
-      "sandbox": true,
+      "size": 112142,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "mutnf6z6",
       "title": "Một tác vụ nền đang chạy có ngăn Orca chuyển một chat sang tài khoản Claude khác khi chạm giới hạn sử dụng không?",
       "file_name": "2026-12-02-orca-chat-stuck-on-limited-account.html",
-      "size": 35989,
-      "sandbox": true,
+      "size": 39789,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "9npomq4m",
       "title": "Trẻ sinh ra ở Việt Nam được tiêm những vắc xin nào từ lúc sinh đến 6 tuổi, theo từng giai đoạn? (hai trang A4)",
       "file_name": "2026-12-02-vietnam-infant-vaccine-schedule.html",
-      "size": 77359,
-      "sandbox": true,
+      "size": 81159,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "2j0jrhc6",
       "title": "Trò chuyện với Claude Code đã cài sẵn trên máy Mac này, từ một script hoặc một chương trình",
       "file_name": "2026-11-30-driving-local-claude-code.html",
-      "size": 27494,
-      "sandbox": true,
+      "size": 31294,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "vg944lk8",
       "title": "Claude có thể chia sẻ mọi artifact nó publish cho cả tổ chức không?",
       "file_name": "2026-11-30-sharing-artifacts-with-the-org.html",
-      "size": 29087,
-      "sandbox": true,
+      "size": 32887,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "lxihh3g3",
       "title": "Tự viết agent harness của riêng mình: bắt đầu từ đâu, từng bước một",
       "file_name": "2026-11-30-building-an-agent-harness.html",
-      "size": 87916,
-      "sandbox": true,
+      "size": 91716,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "bmh8mwx6",
       "title": "Vì sao Orca hiện \"Not checked\" thay vì % mức dùng của các tài khoản Claude của tôi?",
       "file_name": "2026-11-30-orca-claude-usage-not-checked.html",
-      "size": 31001,
-      "sandbox": true,
+      "size": 34801,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "scss3hyd",
       "title": "OhMyGame (WhiteTowerAI): chạy thử, skill nằm ở đâu, và dùng ModelArk cho chat và video",
       "file_name": "2026-11-26-ohmygame-ai-game-studio.html",
-      "size": 4082116,
-      "sandbox": true,
+      "size": 4085916,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "8rjb05th",
       "title": "Claude Code trên BytePlus ModelArk, chạy bằng lệnh claude-ark trong Orca",
       "file_name": "2026-11-24-claude-code-on-byteplus-modelark.html",
-      "size": 54400,
-      "sandbox": true,
+      "size": 58200,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "vzfqlkgd",
       "title": "Giải phóng dung lượng cho MacBook đầy ổ mà không mất gì",
       "file_name": "2026-11-23-macbook-disk-cleanup.html",
-      "size": 33831,
-      "sandbox": true,
+      "size": 37631,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "l2rl6dyx",
       "title": "Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS",
       "file_name": "2026-11-18-open-source-cross-platform-video-editor.html",
-      "size": 83678,
-      "sandbox": true,
+      "size": 87478,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "pszgzg1k",
       "title": "Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền",
       "file_name": "2026-11-15-voices-lipsync-and-meme-sounds.html",
-      "size": 56761,
-      "sandbox": true,
+      "size": 60561,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "4ktd8gfe",
       "title": "Làm video hoạt hình ngắn đơn giản, hài hước (phong cách người que)",
       "file_name": "2026-11-14-simple-funny-animated-videos.html",
-      "size": 5725431,
-      "sandbox": true,
+      "size": 5729231,
+      "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T03:21:18.523Z"
+      "updated_at": "2026-12-12T03:45:50.082Z"
     },
     {
       "id": "l5c5ru5a",

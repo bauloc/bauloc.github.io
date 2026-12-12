@@ -1,89 +1,903 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS</title>
 <meta name="description" content="Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng: Shotcut, Kdenlive và OpenShot chỉ chạy desktop, còn các dự án năm 2026 như Drift, Concat và FilmCraft mới vài tháng tuổi và mỗi dự án về cơ bản chỉ có một lập trình viên chính. Với app riêng có hai mô hình đã được chứng minh: engine gốc của từng nền tảng (Media3, AVFoundation, FFmpeg bản LGPL trên Windows) đặt sau một mô hình dự án chung, hoặc một lõi Rust/C++ dùng chung trên wgpu và FFmpeg. Cần quyết định giấy phép trước tiên, vì code GPL/AGPL chỉ tái sử dụng được khi app cũng mở mã theo cùng giấy phép, và phát hành code GPL của người khác trên App Store vẫn gây tranh cãi pháp lý.">
-<meta property="og:title" content="Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS">
-<meta property="og:description" content="Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng: Shotcut, Kdenlive và OpenShot chỉ chạy desktop, còn các dự án năm 2026 như Drift, Concat và FilmCraft mới vài tháng tuổi và mỗi dự án về cơ bản chỉ có một lập trình viên chính. Với app riêng có hai mô hình đã được chứng minh: engine gốc của từng nền tảng (Media3, AVFoundation, FFmpeg bản LGPL trên Windows) đặt sau một mô hình dự án chung, hoặc một lõi Rust/C++ dùng chung trên wgpu và FFmpeg. Cần quyết định giấy phép trước tiên, vì code GPL/AGPL chỉ tái sử dụng được khi app cũng mở mã theo cùng giấy phép, và phát hành code GPL của người khác trên App Store vẫn gây tranh cãi pháp lý.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bauloc.github.io/artifact/l2rl6dyx.html">
-<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
-<style>html,body{margin:0;height:100%}iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0}noscript p{position:relative;margin:2rem 1rem;font:16px/1.5 system-ui,sans-serif;text-align:center}</style>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAKjklEQVR42u2dW4xdZRXH/+vbl7PPZc5MobUdomCw2hYQCkOhQEA00RejEO4iCCEQMfrogw8++ea7D/rQEIziBRI0YiDGSBMtKq0O1nYqxahQMcz0Nrd9LvvyLR/OtDM0LelM9z57n9P/L/tpHuass/d/r2996/Iduetz74KQs2F4CwjFQSgOQnEQioMUiQvhTSD0HITiIJktK1xVCD0HYUBK6DkIxUEoDlLSmINBB6HnINytECbBCJcVQnEQioMwICX0HITiIBQHIRQHYRKMcLdCuKwQluwJPQehOAjFQbhbIfQchDAJRug5CMVBGJASeg5CcRCKg1AchOIgF08STLhdIfQchOIgFAehOAjFQVhbWaKoHZLqxW78arvP++imDESQJEjTYhTpuoBA7VputDGAIC3WeEC1fypx+yaLNMXioqrVkaZpNAp4++IEsyetqgaB8f1VPGNjYFOEi2pVR0ZMY0TU9nGiQyGCOMbcrFXVSmA8D9YOSyeY42BxQesNuf2OYMfNlS1bvbF1Tl/9s0KBTtu+9Vb8173RX/Z2pqfTRsOcj692HCwuaq0mO28Lrr+xsvkTXnPUSW1fV2Mx6Hbsf/4V75+MJvd1js2k9fMz/kI/9/673svxvwMQzM/bW28LHn9y5COXuygBc7P2hZ+Fv3wx9Dx4npzrLRRABeGCnbg5+PLjI1dc6YogjpCm/Q47VGEMPB8iOHHM/uL58OVfhZ4H15Vc9SH3352vOOJEH3q48cCXGgCsBRRS3A5JFVAYBwBe29P5/vfmw1Bd95yvYJLo3fc17n2oAaDTBgQFFht60Ybno1bF73d3nvnBfKv1QcaXOuZwHMzO2ieeat7/YL33tpmiN869R6uKNMWttwUjI+bb3zrhnm1pdRzMzdmHHml+5bH68TkAS5Iq3Pg0wews7vx0UK2Z737n7MZn9gSv3vrNnCLQMNSdtwRf+0YzSeA4xStj5V02BkmC8XHHdeXPf+pUq+/zzz3jJ24Knvp6cyEshazPMD4MceVmJ01lcl8nqOa1uOT1pa1FrSZPfrV5egdbNhwH1uKe++pbtvrttq60MLWo1eThx5q9sLOMxrsIF/HFe+of+7jfaauRvMQhmV/GSKuFiRuD8csca0v02p3xCqrCcfCZz1a7XRizbHynhU9uDz56pdNpldf4JEW9jts/VY0iiJFcnmNOplurO3b6/czYrHkVn5ioNBpmOe0hsKrXT/gi0DIXPgy6Ea7ZXmk0TJLm5DmyFlxP1M1Rs3WbX6rV+qz3VxUf2uhcfoUbxWociCBNMdI0m7f4cVxq40WQRNg07lz2YTeO1TjZ+47sg10RaIr6iIyNDUBVTxWui3WXGHt4KSujKWoNaY4am5bdeGtRrWFszGi69EAHIyDtbRcHhTNMVYUdEONzNdUMX+k1G1MHqLNW2M9BMAT9HKcjmsHitM0DZ7zkdc/pOQjFQSgOQnGQwewEG8R4VBiPcrcybOqQfNXhYnhR7VMiLttP6VUry5BCzO9g/FX/2yjO8v5W/NXe35Wvnpxf2zIcAQTdKMteaM+D6yBZXadqLu6uFJ6jG2HPpD12UrOqgqoiqMit2+XSMcnvLTSCKMHklD05n1m7jSoqvmzfJutGJUkK9h9u4Z4fwGtv2H+/q9UKbJKZ1wrbunuvfv4OJ6jk2BE+OWXfndaKjyS71o9OV/fu19t3OBW/4G4Yt/CKVzfCzHGtBoAiw3a3agWLLZyc1/ENuTgPY9Dp4uScBj4007DD99HqYG5BL9sgUaHOo+DdSq+dol6TYyc1qGT5osQpXAf1mpxXwLj63YoqfA9BReYW1Pey7BlLUzgOalVJz1PTQ7xbcQxuuc68+noatrN7SxTGwc7rTLOeV+SvCtfB9m3m9f1puwsRZCUQY3DtFjPaQFx4zFFsmqP35S8dwxfudE5kF9ZZi0ZNRurn6/DXkObodUOuG8UdO5z5RTUZNZyqohrIaGN1u5XckmDlSEhUfIyvl8HKc/RODKj42LQhu15kgbXF+4wSieP0INrAtaL15hviOGPfW5ImuhKlz4u8IxeWPi/+WbLZh/S5jZTiIBQHYVW2JFXZ8lRWh0QcRVdl15BpO0dVdo2V1YvgYHyR3iUDVJUVSI9T9suFVGX7XFmVZViVHYSqbHkqqwMckIogik9VZQEj2Vwiy1XZnE7dW1mVXeEvl67TlVXXUBwXNuRer0kULR0AlNW1uqrsmizvVWXjZEmOK69VV1YZkOKiqcqWp7I62M0+KEFVds0HL521Kru2yioHqctalV1TbeWcVdk+V1aHezRhCKuygiH47Ty31CeoYGDPfgHHIXk8x1CPQ7LwRjgrO8ST1OCsLGdlWZUdhqpsAbOywysOzsqWdla2yCn70lRlz1i0ZaBmZWU4p+w5KwvOynJWFoM4K1v4TrYMVdk17GTLMysrwzoOOZRV2f7Pyg7zboWzspyV5awsZ2VlAGdlMcizsjwYn4DjkITiIBQHATvBhqidw5z6i17s7Rxs9uHPJnBZISUq2ecx9J3roPrKV2+gjS+15+gVWufndWYmzWmIOdv8erer09Op60qvP884WFjQY0dT1ym78cZBK9SjM0vGD8ZuxRi0Wjp1MCm/OAAcOZK+917qn+qsMQ46bT18OHHdUgelqvA8HDmSzkynnouBEUfPeezdG5V84KfnOfbtizodLHcoKlwXb0xGSQIxpTbe9/C3N6Iogjg55TkEmV9WUa3J1KH4wIHYGFhbVrdsMD+vu3d3qzWxumx8UJXDb8Z/3x/X6mf+zH1ZjLfwK5iZ1tf2dKtVUUUez9HkV64Uwa5dYRgqUDp9qCJNIYJnnw2PHrX+Gd2aAhE896NwflY9v4zGK+C5+Mlz4Ylj1vXyWruN5KI5qEU1kHfeTnftCo2BMSV6Ba2FAq6LV17pvPq7bnNEbPr+ZIFFEMj//pv+8JkwqMDzymU8gHWjePnXnT/+odtoiFrk9BDl0UeO5/dNjEGrrTfc4D/9dH1szJTBhfRiC2vx3I9bL73UrlTOGecbg3Zbr7nWf+LJ+oaNphUWLRGFcRBUEUd4/qet3/6m7fuieYbM+Yqjd4sXF3XjRueBB6s33eRXqwUHqGmKqan4+Z+3Dx6MGw2BftCOxBiEoa5f79x9b/X6Cb85Kr31vpB+KDFot/DW4fjFF9pv/iNuNCTvnaA8+ujxvPXuOOhGiCPdNO5cfbV31VXu+vUFbANaLT10KDlwIH777UQtajVJLaDnzh6d2tnGEaJIN25ytm7ztmx1111i0j42ePYC53Zb/3k4OTQVH3knARBUxX6w8YMhjhXxaRSh21UROA6KCkI9D5WKiKxigVs6gS5eNr7PyZuetWkK34fvr854lL+HtJd89Dz4vhTbrGrtkjGrNd514XlSVFrvdJvtao0fmAbjfn6xITO+kI9mVZZQHKQMB+MTeg5CcRCKgxCKg1AcpKSjCYSeg1AchOOQhNBzEAakhJ6DUByE4iAXx5Q9oecg3K0QJsEI4bJCKA5CcRAGpISeg1AchOIgFAdhEoxwt0IIlxXCkj2h5yAUB6E4CHcrhJ6DMAlG6DkIxUEYkBJCz0EoDkJxEIqDUBykfPwfRdfSCpOSc4sAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-title" content="Research">
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f8;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;
+--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--idea-soft:#fffbeb;--idea-line:#fde68a;--ok:#047857;--ok-soft:#ecfdf5;--ok-line:#a7f3d0;
+--code:#f4f4f5;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0e;--paper:#141418;--ink:#f4f4f5;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a31;--soft:#1c1c22;
+--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--idea-soft:#2a2108;--idea-line:#4a3a10;--ok:#6ee7b7;--ok-soft:#082a1f;--ok-line:#0f4a37;--code:#1c1c22;--shadow:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:28px;padding-bottom:28px}
+.crumb{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:18px}.crumb:hover{color:var(--accent)}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chip{font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.meta div{display:flex;align-items:center;gap:6px}.meta b{color:var(--ink);font-weight:600}
+main{padding:28px 0 8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow)}
+.card h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.card p{margin:0;color:var(--ink);font-size:17px;line-height:1.65}
+.idea{background:var(--idea-soft);border-color:var(--idea-line)}.idea h2{color:var(--idea)}
+.answer{background:var(--ok-soft);border-color:var(--ok-line)}.answer h2{color:var(--ok)}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:0 0 28px}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;list-style:none}.toc summary::-webkit-details-marker{display:none}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2 260px;column-gap:28px}.toc li{margin:2px 0;break-inside:avoid;font-size:15px}.toc ul{margin:2px 0 4px;padding-left:18px;list-style:circle}.toc ul li{font-size:14px}
+.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--accent);text-decoration:underline}
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 28px 24px;box-shadow:var(--shadow)}
+.prose h2{color:var(--ink);font-size:23px;line-height:1.3;margin:34px 0 10px;padding-top:6px;letter-spacing:-.005em}
+.prose h3{color:var(--ink);font-size:19px;margin:26px 0 8px}.prose h4{color:var(--ink);font-size:16px;margin:20px 0 6px}
+.prose h2:first-child,.prose h3:first-child{margin-top:20px}
+.prose p,.prose ul,.prose ol{margin:10px 0}.prose li{margin:4px 0}.prose li>p{margin:4px 0}
+.prose strong{color:var(--ink)}
+.prose blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--ink)}
+.prose code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-word}
+.prose pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.55}
+.prose pre code{background:none;border:0;padding:0;font-size:13.5px;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+.prose table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+.prose th,.prose td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose th{background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}.prose tr:last-child td{border-bottom:0}
+.prose img,.prose video{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto}
+.prose hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.private{font-size:12px;color:var(--muted);white-space:nowrap}
+.section-title{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:20px;margin:34px 0 12px}
+.attach{display:grid;gap:14px}
+.attach figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.attach img,.attach video{width:100%;height:auto;border-radius:10px;display:block;background:var(--soft)}
+.attach figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.attach ul{margin:0;padding-left:20px}.attach li{margin:4px 0;font-size:15px}
+.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.attach details summary{cursor:pointer;color:var(--accent);font-weight:600}
+.updates{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 20px}
+.updates li{margin:10px 0}.updates time{font-weight:600;color:var(--ink);margin-right:6px}
+footer{color:var(--muted);font-size:13px;padding:28px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.prose{overflow-wrap:break-word}
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 6px 20px -6px rgb(0 0 0/.35);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}
+.totop.on{opacity:1;pointer-events:auto}.totop .ico{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+@media (max-width:640px){
+body{font-size:16.5px;line-height:1.72}
+.wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.hero .wrap{padding-top:16px;padding-bottom:20px}.crumb{margin-bottom:12px;padding:6px 0}
+h1{font-size:25px;line-height:1.3}.meta{gap:6px 16px;font-size:13.5px}
+main{padding-top:16px}
+.card{padding:14px 15px;border-radius:14px;margin-bottom:12px}.card p{font-size:16.5px;line-height:1.65}
+.toc{padding:12px 15px;margin-bottom:16px}.toc ol{columns:1}.toc li{font-size:15.5px;margin:6px 0}.toc ul li{font-size:15px}
+.prose{padding:2px 15px 16px;border-radius:14px}
+.prose h2{font-size:21px;margin-top:28px}.prose h3{font-size:18px;margin-top:22px}
+.prose table{font-size:14px}.prose th,.prose td{padding:7px 10px}
+.prose th{white-space:normal;min-width:84px}.prose td{min-width:84px}
+.prose pre{padding:12px;border-radius:10px}.prose pre code{font-size:12.5px}
+.prose code{font-size:13.5px}
+.section-title{font-size:19px;margin-top:28px}
+footer{padding-bottom:84px}footer .wrap{flex-direction:column}
+}
+@media print{body{background:#fff}.toc,.crumb{display:none}.card,.prose{box-shadow:none}}
+</style>
 </head>
-<body>
-<iframe id="artifact" data-id="l2rl6dyx" title="Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock allow-presentation allow-orientation-lock allow-top-navigation-by-user-activation" allow="fullscreen; clipboard-write; autoplay; encrypted-media; picture-in-picture; web-share; screen-wake-lock; gamepad; accelerometer; gyroscope; camera; microphone; geolocation; display-capture" allowfullscreen></iframe>
-<noscript>
-<p lang="en">This page needs JavaScript.</p>
-<p lang="vi">Trang này cần bật JavaScript.</p>
-</noscript>
-<script type="application/json" id="artifact-source">"\u003c!doctype html>\n\u003chtml lang=\"vi\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS\u003c/title>\n\u003cmeta name=\"description\" content=\"Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng: Shotcut, Kdenlive và OpenShot chỉ chạy desktop, còn các dự án năm 2026 như Drift, Concat và FilmCraft mới vài tháng tuổi và mỗi dự án về cơ bản chỉ có một lập trình viên chính. Với app riêng có hai mô hình đã được chứng minh: engine gốc của từng nền tảng (Media3, AVFoundation, FFmpeg bản LGPL trên Windows) đặt sau một mô hình dự án chung, hoặc một lõi Rust/C++ dùng chung trên wgpu và FFmpeg. Cần quyết định giấy phép trước tiên, vì code GPL/AGPL chỉ tái sử dụng được khi app cũng mở mã theo cùng giấy phép, và phát hành code GPL của người khác trên App Store vẫn gây tranh cãi pháp lý.\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E\">\n\u003cstyle>\n:root{color-scheme:light dark;--bg:#f7f7f8;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;\n--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--idea-soft:#fffbeb;--idea-line:#fde68a;--ok:#047857;--ok-soft:#ecfdf5;--ok-line:#a7f3d0;\n--code:#f4f4f5;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12)}\n@media (prefers-color-scheme:dark){:root{--bg:#0b0b0e;--paper:#141418;--ink:#f4f4f5;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a31;--soft:#1c1c22;\n--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--idea-soft:#2a2108;--idea-line:#4a3a10;--ok:#6ee7b7;--ok-soft:#082a1f;--ok-line:#0f4a37;--code:#1c1c22;--shadow:none}}\n*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}\na{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}\n.wrap{max-width:820px;margin:0 auto;padding:0 20px}\n.ico{width:18px;height:18px;flex:none;vertical-align:-3px}\n.hero{background:var(--paper);border-bottom:1px solid var(--line)}\n.hero .wrap{padding-top:28px;padding-bottom:28px}\n.crumb{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:18px}.crumb:hover{color:var(--accent)}\n.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}\nh1{margin:0;color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}\n.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}\n.chip{font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}\n.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;font-size:14px;color:var(--muted)}\n.meta div{display:flex;align-items:center;gap:6px}.meta b{color:var(--ink);font-weight:600}\nmain{padding:28px 0 8px}\n.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow)}\n.card h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}\n.card p{margin:0;color:var(--ink);font-size:17px;line-height:1.65}\n.idea{background:var(--idea-soft);border-color:var(--idea-line)}.idea h2{color:var(--idea)}\n.answer{background:var(--ok-soft);border-color:var(--ok-line)}.answer h2{color:var(--ok)}\n.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:0 0 28px}\n.toc summary{cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;list-style:none}.toc summary::-webkit-details-marker{display:none}\n.toc ol{margin:10px 0 2px;padding-left:22px;columns:2 260px;column-gap:28px}.toc li{margin:2px 0;break-inside:avoid;font-size:15px}.toc ul{margin:2px 0 4px;padding-left:18px;list-style:circle}.toc ul li{font-size:14px}\n.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--accent);text-decoration:underline}\n.prose{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 28px 24px;box-shadow:var(--shadow)}\n.prose h2{color:var(--ink);font-size:23px;line-height:1.3;margin:34px 0 10px;padding-top:6px;letter-spacing:-.005em}\n.prose h3{color:var(--ink);font-size:19px;margin:26px 0 8px}.prose h4{color:var(--ink);font-size:16px;margin:20px 0 6px}\n.prose h2:first-child,.prose h3:first-child{margin-top:20px}\n.prose p,.prose ul,.prose ol{margin:10px 0}.prose li{margin:4px 0}.prose li>p{margin:4px 0}\n.prose strong{color:var(--ink)}\n.prose blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--ink)}\n.prose code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-word}\n.prose pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.55}\n.prose pre code{background:none;border:0;padding:0;font-size:13.5px;word-break:normal;white-space:pre}\n.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}\n.prose table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}\n.prose th,.prose td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}\n.prose th{background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}.prose tr:last-child td{border-bottom:0}\n.prose img,.prose video{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto}\n.prose hr{border:0;border-top:1px solid var(--line);margin:28px 0}\n.private{font-size:12px;color:var(--muted);white-space:nowrap}\n.section-title{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:20px;margin:34px 0 12px}\n.attach{display:grid;gap:14px}\n.attach figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}\n.attach img,.attach video{width:100%;height:auto;border-radius:10px;display:block;background:var(--soft)}\n.attach figcaption{font-size:14px;color:var(--muted);margin-top:8px}\n.attach ul{margin:0;padding-left:20px}.attach li{margin:4px 0;font-size:15px}\n.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}\n.attach details summary{cursor:pointer;color:var(--accent);font-weight:600}\n.updates{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 20px}\n.updates li{margin:10px 0}.updates time{font-weight:600;color:var(--ink);margin-right:6px}\nfooter{color:var(--muted);font-size:13px;padding:28px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}\n.prose{overflow-wrap:break-word}\n.totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 6px 20px -6px rgb(0 0 0/.35);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}\n.totop.on{opacity:1;pointer-events:auto}.totop .ico{width:20px;height:20px}\n@media (prefers-reduced-motion:reduce){.totop{transition:none}}\n@media (max-width:640px){\nbody{font-size:16.5px;line-height:1.72}\n.wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}\n.hero .wrap{padding-top:16px;padding-bottom:20px}.crumb{margin-bottom:12px;padding:6px 0}\nh1{font-size:25px;line-height:1.3}.meta{gap:6px 16px;font-size:13.5px}\nmain{padding-top:16px}\n.card{padding:14px 15px;border-radius:14px;margin-bottom:12px}.card p{font-size:16.5px;line-height:1.65}\n.toc{padding:12px 15px;margin-bottom:16px}.toc ol{columns:1}.toc li{font-size:15.5px;margin:6px 0}.toc ul li{font-size:15px}\n.prose{padding:2px 15px 16px;border-radius:14px}\n.prose h2{font-size:21px;margin-top:28px}.prose h3{font-size:18px;margin-top:22px}\n.prose table{font-size:14px}.prose th,.prose td{padding:7px 10px}\n.prose th{white-space:normal;min-width:84px}.prose td{min-width:84px}\n.prose pre{padding:12px;border-radius:10px}.prose pre code{font-size:12.5px}\n.prose code{font-size:13.5px}\n.section-title{font-size:19px;margin-top:28px}\nfooter{padding-bottom:84px}footer .wrap{flex-direction:column}\n}\n@media print{body{background:#fff}.toc,.crumb{display:none}.card,.prose{box-shadow:none}}\n\u003c/style>\n\u003c/head>\n\u003cbody id=\"top\">\n\u003cheader class=\"hero\">\u003cdiv class=\"wrap\">\n\u003ca class=\"crumb\" href=\"https://bauloc.github.io/artifact/5lbcr8a0.html\" target=\"_top\">\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m15 18-6-6 6-6\"/>\u003c/svg> Mục lục nghiên cứu\u003c/a>\n\u003cp class=\"eyebrow\">Ghi chú nghiên cứu\u003c/p>\n\u003ch1>Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS\u003c/h1>\n\u003cul class=\"chips\">\u003cli class=\"chip\">Chỉnh sửa video\u003c/li>\u003cli class=\"chip\">Mã nguồn mở\u003c/li>\u003cli class=\"chip\">Đa nền tảng\u003c/li>\u003cli class=\"chip\">Giấy phép phần mềm\u003c/li>\u003c/ul>\n\u003cdiv class=\"meta\">\n\u003cdiv>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"10\"/>\u003cpath d=\"M12 6v6l4 2\"/>\u003c/svg> Bắt đầu \u003cb>09:52 · Thứ Tư, 18/11/2026\u003c/b>\u003c/div>\n\n\u003cdiv>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 7v14\"/>\u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>\u003c/svg> Khoảng \u003cb>33 phút\u003c/b> đọc\u003c/div>\n\u003c/div>\n\u003c/div>\u003c/header>\n\u003cmain class=\"wrap\">\n\u003csection class=\"card idea\">\u003ch2>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/>\u003cpath d=\"M9 18h6\"/>\u003cpath d=\"M10 22h4\"/>\u003c/svg> Ý tưởng ban đầu\u003c/h2>\u003cp>Chúng tôi muốn làm một trình chỉnh sửa video kiểu CapCut (cắt và tách clip, timeline nhiều track, chữ và sticker, chuyển cảnh, bộ lọc, âm thanh, xuất file) chạy trên Android, iOS, Windows và macOS. Có những dự án mã nguồn mở nào để fork, xây dựng tiếp hoặc học hỏi?\u003c/p>\u003c/section>\n\u003csection class=\"card answer\">\u003ch2>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M21.801 10A10 10 0 1 1 17 3.335\"/>\u003cpath d=\"m9 11 3 3L22 4\"/>\u003c/svg> Kết luận nhanh\u003c/h2>\u003cp>Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng: Shotcut, Kdenlive và OpenShot chỉ chạy desktop, còn các dự án năm 2026 như Drift, Concat và FilmCraft mới vài tháng tuổi và mỗi dự án về cơ bản chỉ có một lập trình viên chính. Với app riêng có hai mô hình đã được chứng minh: engine gốc của từng nền tảng (Media3, AVFoundation, FFmpeg bản LGPL trên Windows) đặt sau một mô hình dự án chung, hoặc một lõi Rust/C++ dùng chung trên wgpu và FFmpeg. Cần quyết định giấy phép trước tiên, vì code GPL/AGPL chỉ tái sử dụng được khi app cũng mở mã theo cùng giấy phép, và phát hành code GPL của người khác trên App Store vẫn gây tranh cãi pháp lý.\u003c/p>\u003c/section>\n\u003cdetails class=\"toc\" open>\u003csummary>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M3 12h.01\"/>\u003cpath d=\"M3 18h.01\"/>\u003cpath d=\"M3 6h.01\"/>\u003cpath d=\"M8 12h13\"/>\u003cpath d=\"M8 18h13\"/>\u003cpath d=\"M8 6h13\"/>\u003c/svg> Mục lục bài\u003c/summary>\u003col>\u003cli>\u003ca href=\"#1-các-trình-chỉnh-sửa-đã-chạy-được-trên-vài-trong-bốn-nền-tảng\">1. Các trình chỉnh sửa đã chạy được trên vài trong bốn nền tảng\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#2-các-trình-chỉnh-sửa-desktop-lâu-đời-chỉ-để-tham-khảo\">2. Các trình chỉnh sửa desktop lâu đời: chỉ để tham khảo\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#3-engine\">3. Engine\u003c/a>\u003cul>\u003cli>\u003ca href=\"#3a-engine-gốc-trên-từng-nền-tảng\">3a. Engine gốc trên từng nền tảng\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#3b-các-lõi-đa-nền-tảng-dùng-chung\">3b. Các lõi đa nền tảng dùng chung\u003c/a>\u003c/li>\u003c/ul>\u003c/li>\u003cli>\u003ca href=\"#4-các-hướng-làm-ui-đa-nền-tảng\">4. Các hướng làm UI đa nền tảng\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#5-hướng-web-trình-chỉnh-sửa-web-bên-trong-một-vỏ-native\">5. Hướng web: trình chỉnh sửa web bên trong một vỏ native\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#6-các-khối-dựng-sẵn-cho-tính-năng-kiểu-capcut\">6. Các khối dựng sẵn cho tính năng kiểu CapCut\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#7-giấy-phép-kho-ứng-dụng-và-bằng-sáng-chế-codec\">7. Giấy phép, kho ứng dụng và bằng sáng chế codec\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#8-các-sdk-thương-mại-để-làm-mốc-so-sánh\">8. Các SDK thương mại, để làm mốc so sánh\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#9-nên-làm-gì-ba-hướng-đi\">9. Nên làm gì: ba hướng đi\u003c/a>\u003c/li>\u003c/ol>\u003c/details>\n\u003carticle class=\"prose\">\u003cp>\u003cstrong>Câu hỏi.\u003c/strong> Chúng tôi muốn làm một trình chỉnh sửa video kiểu CapCut (cắt và tách clip, timeline nhiều track, chữ và sticker, chuyển cảnh, bộ lọc, âm thanh, xuất file) chạy trên Android, iOS, Windows và macOS. Có những dự án mã nguồn mở nào để fork, xây dựng tiếp hoặc học hỏi?\u003c/p>\n\u003cp>\u003cstrong>Trả lời.\u003c/strong> Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng.\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Các trình chỉnh sửa lâu đời chỉ chạy trên desktop.\u003c/strong> Shotcut, Kdenlive và OpenShot dùng GPL và không có kế hoạch làm bản di động.\u003c/li>\n\u003cli>\u003cstrong>Một làn sóng dự án năm 2026 đã tiến gần, nhưng chúng mới vài tháng tuổi và về cơ bản mỗi dự án chỉ có một lập trình viên chính:\u003c/strong>\u003cul>\n\u003cli>\u003cstrong>Drift\u003c/strong>: GPL-3.0, Qt 6. Chạy trên Windows, macOS, Linux và Android (có trên Google Play). Không có iOS.\u003c/li>\n\u003cli>\u003cstrong>Concat\u003c/strong>: AGPL-3.0, hoặc giấy phép thương mại trả phí. Chạy trên cả bốn, nhưng iOS chỉ cài được bằng sideload.\u003c/li>\n\u003cli>\u003cstrong>FilmCraft\u003c/strong>: một engine Rust MIT/Apache cho desktop và web. Có một bản port Android do cộng đồng làm và không có iOS.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Với app của riêng bạn, có hai mô hình đã được chứng minh:\u003c/strong>\u003cul>\n\u003cli>\u003cstrong>Engine gốc của từng nền tảng, đặt sau một mô hình dự án chung.\u003c/strong> Media3 trên Android, AVFoundation trên iOS và macOS, và FFmpeg bản LGPL cùng các encoder của Windows trên Windows.\u003c/li>\n\u003cli>\u003cstrong>Một lõi Rust hoặc C++ dùng chung\u003c/strong>, xây trên wgpu (một API GPU đa nền tảng) và FFmpeg.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Quyết định giấy phép trước tiên.\u003c/strong> Bạn chỉ có thể tái sử dụng code GPL hoặc AGPL nếu app của bạn cũng là mã nguồn mở theo cùng giấy phép đó. Việc phát hành code GPL không thuộc sở hữu của bạn trên App Store của Apple vẫn đang gây tranh cãi về mặt pháp lý.\u003c/li>\n\u003c/ul>\n\u003cp>Mọi dữ kiện được kiểm tra ngày 2026-11-18 trừ khi dòng đó ghi khác. Số sao GitHub, ngày tạo và ngày push cuối cùng lấy từ \u003ccode>gh api repos/OWNER/REPO\u003c/code> vào hôm đó. Nghiên cứu gồm một lượt rà soát từ sáu góc độ, tiếp theo là một lượt kiểm chứng độc lập từng hàng, rồi một lượt rà soát độ đầy đủ. Các chỉnh sửa từ lượt kiểm chứng đã được đưa vào.\u003c/p>\n\u003cul>\n\u003cli>\u003ca href=\"#1-các-trình-chỉnh-sửa-đã-chạy-được-trên-vài-trong-bốn-nền-tảng\">1. Các trình chỉnh sửa đã chạy được trên vài trong bốn nền tảng\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#2-các-trình-chỉnh-sửa-desktop-lâu-đời-chỉ-để-tham-khảo\">2. Các trình chỉnh sửa desktop lâu đời: chỉ để tham khảo\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#3-engine\">3. Engine\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#4-các-hướng-làm-ui-đa-nền-tảng\">4. Các hướng làm UI đa nền tảng\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#5-hướng-web-trình-chỉnh-sửa-web-bên-trong-một-vỏ-native\">5. Hướng web: trình chỉnh sửa web bên trong một vỏ native\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#6-các-khối-dựng-sẵn-cho-tính-năng-kiểu-capcut\">6. Các khối dựng sẵn cho tính năng kiểu CapCut\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#7-giấy-phép-kho-ứng-dụng-và-bằng-sáng-chế-codec\">7. Giấy phép, kho ứng dụng và bằng sáng chế codec\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#8-các-sdk-thương-mại-để-làm-mốc-so-sánh\">8. Các SDK thương mại, để làm mốc so sánh\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#9-nên-làm-gì-ba-hướng-đi\">9. Nên làm gì: ba hướng đi\u003c/a>\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"1-các-trình-chỉnh-sửa-đã-chạy-được-trên-vài-trong-bốn-nền-tảng\">1. Các trình chỉnh sửa đã chạy được trên vài trong bốn nền tảng\u003c/h2>\n\u003cp>Đây là những trình chỉnh sửa mã nguồn mở duy nhất tìm được vượt ra ngoài desktop hoặc ra ngoài một nền tảng. Gần như tất cả đều ra đời năm 2026. Một số tăng sao nhanh bất thường: Concat có 18k trong chưa đầy ba tháng, FilmCraft 18.5k trong bảy tuần, OpenCut 98.8k. Hãy hiểu đó là sự chú ý, không phải chất lượng đã được chứng minh. Không dự án nào được cài hay chạy thử trên thiết bị cho ghi chú này.\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Dự án\u003c/th>\n\u003cth>Nền tảng có bản build thật\u003c/th>\n\u003cth>Giấy phép\u003c/th>\n\u003cth>Stack\u003c/th>\n\u003cth>Tuổi và tình trạng\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/CutWire-Studios/Drift\" target=\"_blank\" rel=\"noopener\">Drift\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux, Android (\u003ca href=\"https://play.google.com/store/apps/details?id=org.cutwire.drift\" target=\"_blank\" rel=\"noopener\">Google Play\u003c/a>, \u003ca href=\"https://apps.microsoft.com/detail/9PHHBZ07FRSZ\" target=\"_blank\" rel=\"noopener\">Microsoft Store\u003c/a>, Flathub). Không có iOS.\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>C++20, UI Qt 6 QML, compositor riêng dùng chung cho xem trước và xuất file, FFmpeg, Skia cho chữ, hình khối và Lottie, OpenGL\u003c/td>\n\u003ctd>Tạo ngày 2026-07-07. v0.9.2 ngày 2026-11-14. 2,450 sao. Chủ yếu do một lập trình viên làm.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/jub0t/Concat\" target=\"_blank\" rel=\"noopener\">Concat\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux, APK Android, IPA iOS/iPadOS (\u003ca href=\"https://github.com/jub0t/Concat/releases/tag/v0.2.11\" target=\"_blank\" rel=\"noopener\">asset của v0.2.11\u003c/a>). iOS được sideload, không có trên App Store.\u003c/td>\n\u003ctd>AGPL-3.0-or-later, hoặc giấy phép thương mại trả phí\u003c/td>\n\u003ctd>Rust, UI Slint, wgpu, FFmpeg, ONNX Runtime, whisper.cpp\u003c/td>\n\u003ctd>Tạo ngày 2026-08-25. v0.2.11 ngày 2026-11-13. 18,421 sao. Beta, về cơ bản do một lập trình viên làm.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/storytold/filmcraft\" target=\"_blank\" rel=\"noopener\">FilmCraft\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux, FreeBSD, web (WASM). Không có bản build di động riêng.\u003c/td>\n\u003ctd>MIT OR Apache-2.0. README nói nó không chứa code GPL hay LGPL nào.\u003c/td>\n\u003ctd>Thuần Rust: codec tự viết (không dùng FFmpeg), compositor wgpu, UI egui nằm trong một crate có thể thay thế\u003c/td>\n\u003ctd>Tạo ngày 2026-09-30. v0.20.1 ngày 2026-11-12. 18,504 sao. Alpha; tự đánh giá là &quot;~56% ready for real work&quot; (sẵn sàng ~56% cho công việc thật).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/artcraft-android/filmcraft-android\" target=\"_blank\" rel=\"noopener\">filmcraft-android\u003c/a>\u003c/td>\n\u003ctd>Android (APK beta)\u003c/td>\n\u003ctd>MIT OR Apache-2.0\u003c/td>\n\u003ctd>Engine Rust của FilmCraft với UI Kotlin/Compose\u003c/td>\n\u003ctd>Tạo ngày 2026-10-14. Tự nhận là bản làm lại app Android của Adobe Premiere, một rủi ro về nhãn hiệu.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/artcraft-android/capcraft-android\" target=\"_blank\" rel=\"noopener\">capcraft-android\u003c/a>\u003c/td>\n\u003ctd>Android (APK beta)\u003c/td>\n\u003ctd>AGPL-3.0-or-later\u003c/td>\n\u003ctd>Engine của Concat, Kotlin/Compose, FFmpeg, sherpa-onnx\u003c/td>\n\u003ctd>Tạo ngày 2026-10-18. Tự nhận là &quot;reimplementation of the CapCut android app&quot; (bản làm lại app CapCut trên Android) (rủi ro nhãn hiệu). Gần với CapCut nhất về tính năng trên điện thoại.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/mlm-games/miniter\" target=\"_blank\" rel=\"noopener\">Miniter\u003c/a>\u003c/td>\n\u003ctd>Android, Windows, macOS, Linux (cũng có trên F-Droid). Không có iOS.\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>UI Compose Multiplatform, lõi Rust, codec phần cứng trừ trên Windows\u003c/td>\n\u003ctd>Tạo ngày 2026-02-25. 96 sao. Tác giả nói nó chủ yếu ở chế độ bảo trì.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/SysAdminDoc/ClearCut\" target=\"_blank\" rel=\"noopener\">ClearCut\u003c/a>\u003c/td>\n\u003ctd>Chỉ Android\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Kotlin, Compose, Media3, GLSL tự viết, FFmpegKitNext làm phương án dự phòng\u003c/td>\n\u003ctd>Tạo ngày 2026-03-16. 124 sao. Trình chỉnh sửa MIT trên Media3 đầy đủ nhất: 37 chuyển cảnh, keyframe, LUT, phụ đề, undo. Chuyển cảnh không hiện khi xem trước trực tiếp, chỉ có khi xuất file.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/Augani/openreel-video\" target=\"_blank\" rel=\"noopener\">OpenReel Video\u003c/a>\u003c/td>\n\u003ctd>Web, cộng thêm Electron cho Windows, macOS và Linux (alpha)\u003c/td>\n\u003ctd>MIT, nhưng nạp lõi ffmpeg.wasm GPL-2.0+ làm phương án dự phòng\u003c/td>\n\u003ctd>Web stack, WebCodecs, FFmpeg native trong bản build Electron\u003c/td>\n\u003ctd>Tạo ngày 2026-01-19. 5,685 sao.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/AIEraDev/Clypra\" target=\"_blank\" rel=\"noopener\">Clypra\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux. README tuyên bố hỗ trợ iOS và Android qua Capacitor, nhưng không có bản build di động nào được phát hành.\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Tauri v2, React, Rust với FFmpeg\u003c/td>\n\u003ctd>3,369 sao, v1.6.6 ngày 2026-11-17\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/b-editor/beutl\" target=\"_blank\" rel=\"noopener\">Beutl\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux\u003c/td>\n\u003ctd>MIT. Tiến trình worker FFmpeg tách riêng là GPL-3.0 và giao tiếp với app qua IPC.\u003c/td>\n\u003ctd>.NET, Avalonia, Vulkan\u003c/td>\n\u003ctd>Có từ 2020. 1,248 sao. v2.0.0-preview.13.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/OpenCut-app/OpenCut\" target=\"_blank\" rel=\"noopener\">OpenCut\u003c/a>\u003c/td>\n\u003ctd>Chỉ web. Trình chỉnh sửa dùng được là \u003ca href=\"https://github.com/opencut-app/opencut-classic\" target=\"_blank\" rel=\"noopener\">repo classic đã được lưu trữ\u003c/a> (lưu trữ ngày 2026-05-17), vẫn đang chạy tại opencut.app.\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Đang được viết lại với lõi Rust &quot;for desktop, mobile and browser&quot; (cho desktop, di động và trình duyệt). App desktop là một vỏ GPUI chưa có tính năng nào.\u003c/td>\n\u003ctd>98,776 sao. Commit cuối ngày 2026-09-24, nên bản viết lại đã im ắng tám tuần.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/gyroflow/gyroflow\" target=\"_blank\" rel=\"noopener\">Gyroflow\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux, Android, và iOS/Mac App Store (mã listing 6447994244)\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>Lõi Rust, UI Qt QML, wgpu, ffmpeg-next\u003c/td>\n\u003ctd>Là công cụ chống rung, không phải trình chỉnh sửa. Được đưa vào vì nó chứng minh một codebase Rust + Qt có thể phát hành trên cả năm nền tảng, kể cả App Store. Các tác giả nắm bản quyền, điều mà một bản fork sẽ không có.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Điều này có nghĩa là:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Nếu muốn sớm phát hành trên cả bốn nền tảng và chấp nhận mở mã nguồn:\u003c/strong> fork Drift (thiếu iOS) hoặc Concat (iOS không có trên App Store) là đường ngắn nhất.\u003c/li>\n\u003cli>\u003cstrong>Với app mã nguồn đóng:\u003c/strong> chỉ FilmCraft (MIT/Apache) và ClearCut (MIT, chỉ Android) là tái sử dụng tự do được. Concat có bán giấy phép thương mại.\u003c/li>\n\u003cli>\u003cstrong>Độ tin cậy:\u003c/strong> không thứ gì trong mục này có thành tích lâu dài. Hãy đọc code và chạy các bản build trên thiết bị thật trước khi đặt cược vào bất kỳ dự án nào.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"2-các-trình-chỉnh-sửa-desktop-lâu-đời-chỉ-để-tham-khảo\">2. Các trình chỉnh sửa desktop lâu đời: chỉ để tham khảo\u003c/h2>\n\u003cp>Không trình chỉnh sửa lâu đời nào có bản build Android hay iOS chính thức, và không cái nào có kế hoạch làm.\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Dự án\u003c/th>\n\u003cth>Nền tảng\u003c/th>\n\u003cth>Giấy phép\u003c/th>\n\u003cth>Engine và UI\u003c/th>\n\u003cth>Ghi chú\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/mltframework/shotcut\" target=\"_blank\" rel=\"noopener\">Shotcut\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>Engine MLT, Qt 6 Widgets + QML\u003c/td>\n\u003ctd>v26.11.15 ngày 2026-11-16, phát triển rất tích cực. Ngày 2024-01-17 dự án \u003ca href=\"https://forum.shotcut.org/t/was-a-version-of-the-application-ever-recently-considered-for-android-devices/42534\" target=\"_blank\" rel=\"noopener\">đã nói\u003c/a> &quot;We are not currently working on mobile UIs&quot; (Hiện chúng tôi không làm UI cho di động). Bản di động sẽ &quot;basically useless without end-to-end hardware codec and GPU processing in the engine&quot; (về cơ bản vô dụng nếu engine không có codec phần cứng và xử lý GPU xuyên suốt).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://invent.kde.org/multimedia/kdenlive\" target=\"_blank\" rel=\"noopener\">Kdenlive\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>MLT, Qt 6 + KDE Frameworks 6\u003c/td>\n\u003ctd>Đang hoạt động (26.08.3). \u003ca href=\"https://invent.kde.org/multimedia/kdenlive/-/blob/master/.gitlab-ci.yml\" target=\"_blank\" rel=\"noopener\">CI\u003c/a> không có job Android, và \u003ca href=\"https://kdenlive.org/roadmap/\" target=\"_blank\" rel=\"noopener\">lộ trình\u003c/a> không có hạng mục di động nào. Nó phụ thuộc quá nhiều vào KDE Frameworks để có thể port.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/OpenShot/openshot-qt\" target=\"_blank\" rel=\"noopener\">OpenShot\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>libopenshot, UI Python/PySide6\u003c/td>\n\u003ctd>Đang hoạt động (v4.1.1). Engine của nó trên thực tế là GPL (xem §3).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/olive-editor/olive\" target=\"_blank\" rel=\"noopener\">Olive\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>Qt 5, OpenGL, dựa trên node\u003c/td>\n\u003ctd>\u003cstrong>Đình trệ.\u003c/strong> Code thực sự cuối cùng là từ năm 2023; binary duy nhất là bản nightly 0.2.0 được đăng lại ngày 2024-12-05. Có hai bản tiếp nối không chính thức: \u003ca href=\"https://github.com/OakVideoEditorCommunity/oak\" target=\"_blank\" rel=\"noopener\">Oak\u003c/a>, viết lại bằng Rust (v0.5.2-alpha, 2026-10-25), và \u003ca href=\"https://github.com/baptisterajaut/amber\" target=\"_blank\" rel=\"noopener\">Amber\u003c/a>, Olive 0.1 trên Qt 6 RHI.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/jliljebl/flowblade\" target=\"_blank\" rel=\"noopener\">Flowblade\u003c/a>\u003c/td>\n\u003ctd>Chỉ Linux\u003c/td>\n\u003ctd>GPL-3.0\u003c/td>\n\u003ctd>MLT, Python + GTK 3\u003c/td>\n\u003ctd>Đang hoạt động\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://gitlab.gnome.org/GNOME/pitivi\" target=\"_blank\" rel=\"noopener\">Pitivi\u003c/a>\u003c/td>\n\u003ctd>Chỉ Linux\u003c/td>\n\u003ctd>LGPL-2.1+\u003c/td>\n\u003ctd>GStreamer Editing Services (GES), Python + GTK 3\u003c/td>\n\u003ctd>Không có bản phát hành nào kể từ 2023.03. Engine GES của nó mới là phần hữu ích (xem §3).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://projects.blender.org/blender/blender\" target=\"_blank\" rel=\"noopener\">Blender VSE\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux\u003c/td>\n\u003ctd>GPL-2.0+\u003c/td>\n\u003ctd>Một phần của Blender\u003c/td>\n\u003ctd>Bản port cho iPad công bố tháng 7 năm 2025 đã bị tạm dừng vào tháng 1 năm 2026 (\u003ca href=\"https://www.macrumors.com/2026/02/27/blender-ipad-pro-app-development-halted/\" target=\"_blank\" rel=\"noopener\">MacRumors\u003c/a>). Một bản build cho máy tính bảng Android được trình diễn vào tháng 9 năm 2026, nhắm tới nửa đầu năm 2027 (\u003ca href=\"https://9to5google.com/2026/09/30/blender-android-app-2027/\" target=\"_blank\" rel=\"noopener\">9to5Google\u003c/a>).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/mifi/lossless-cut\" target=\"_blank\" rel=\"noopener\">LosslessCut\u003c/a>\u003c/td>\n\u003ctd>Windows, macOS, Linux (cũng có trên Mac App Store và Microsoft Store)\u003c/td>\n\u003ctd>GPL-2.0\u003c/td>\n\u003ctd>Electron + FFmpeg\u003c/td>\n\u003ctd>46k sao. Tham khảo tốt cho tính năng &quot;cắt nhanh&quot; (quick trim) có nhận biết keyframe, không cần mã hoá lại.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/NatronGitHub/Natron\" target=\"_blank\" rel=\"noopener\">Natron\u003c/a>, \u003ca href=\"https://github.com/mean00/avidemux2\" target=\"_blank\" rel=\"noopener\">Avidemux\u003c/a>, \u003ca href=\"https://cinelerra-gg.org/\" target=\"_blank\" rel=\"noopener\">Cinelerra-GG\u003c/a>, \u003ca href=\"https://github.com/salsaman/LiVES\" target=\"_blank\" rel=\"noopener\">LiVES\u003c/a>\u003c/td>\n\u003ctd>Desktop\u003c/td>\n\u003ctd>GPL\u003c/td>\n\u003ctd>—\u003c/td>\n\u003ctd>Chỉ để lấy ý tưởng. LiVES không có commit nào kể từ 2024-08.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003ch2 id=\"3-engine\">3. Engine\u003c/h2>\n\u003ch3 id=\"3a-engine-gốc-trên-từng-nền-tảng\">3a. Engine gốc trên từng nền tảng\u003c/h3>\n\u003cp>Đây là thứ mà hầu hết các trình chỉnh sửa di động mới đều dùng. Nó cho bạn codec phần cứng, H.264 và HEVC có giấy phép đi kèm hệ điều hành, và điều khoản giấy phép dễ dãi (permissive). Bạn tự xây timeline, hiệu ứng, chữ và chuyển cảnh.\u003c/p>\n\u003cp>\u003cstrong>Android: \u003ca href=\"https://github.com/androidx/media\" target=\"_blank\" rel=\"noopener\">Jetpack Media3\u003c/a> Transformer, Composition và CompositionPlayer\u003c/strong> (Apache-2.0, v1.11.1, 2026-09-11)\u003c/p>\n\u003cp>Những gì nó cho bạn:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Một mô hình timeline.\u003c/strong> Một \u003ccode>Composition\u003c/code> chứa các \u003ccode>EditedMediaItemSequence\u003c/code>. Google \u003ca href=\"https://developer.android.com/media/media3/transformer/composition\" target=\"_blank\" rel=\"noopener\">mô tả\u003c/a> chúng là &quot;similar to a track or layer in a multi-track video editing timeline&quot; (tương tự một track hay layer trong timeline chỉnh sửa video nhiều track).\u003c/li>\n\u003cli>\u003cstrong>Một nguồn duy nhất cho xem trước và xuất file.\u003c/strong> Cùng một Composition điều khiển \u003ccode>CompositionPlayer\u003c/code> để xem trước và \u003ccode>Transformer\u003c/code> để xuất file.\u003c/li>\n\u003cli>\u003cstrong>Các thao tác chỉnh sửa:\u003c/strong> cắt, tốc độ theo từng clip (giữ nguyên cao độ từ bản 1.11), trộn âm thanh, LUT, crop, màu, làm mờ, chữ, overlay bitmap và Lottie.\u003c/li>\n\u003cli>\u003cstrong>Codec và đầu ra:\u003c/strong> codec phần cứng MediaCodec, đầu ra MP4, HDR trên API 33+.\u003c/li>\n\u003c/ul>\n\u003cp>Những gì bạn phải tự xây:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Chuyển cảnh.\u003c/strong> Crossfade được liệt kê là \u003ca href=\"https://developer.android.com/media/media3/transformer/composition\" target=\"_blank\" rel=\"noopener\">không hỗ trợ\u003c/a>. Cách lách của nhóm Media3 là các sequence chồng lên nhau cộng một compositor tự viết (\u003ca href=\"https://github.com/androidx/media/issues/2376#issuecomment-2845050214\" target=\"_blank\" rel=\"noopener\">issue #2376\u003c/a>).\u003c/li>\n\u003cli>\u003cstrong>Phần còn lại của trình chỉnh sửa:\u003c/strong> animation theo keyframe, sticker động (GIF chỉ giải mã ra một khung hình), blend mode thực thụ, phát ngược, cùng mô hình dự án, UI timeline và undo.\u003c/li>\n\u003c/ul>\n\u003cp>Rủi ro:\u003c/p>\n\u003cul>\n\u003cli>Transformer là \u003ccode>@UnstableApi\u003c/code>, còn CompositionPlayer là \u003ccode>@ExperimentalApi\u003c/code>, vẫn ở giai đoạn &quot;early preview&quot; (bản xem trước sớm) (\u003ca href=\"https://developer.android.com/media/media3/transformer/compositionplayer\" target=\"_blank\" rel=\"noopener\">tài liệu\u003c/a>).\u003c/li>\n\u003cli>Xem trước nhiều layer vẫn còn các lỗi đang mở được báo trong tháng 11 năm 2026: \u003ca href=\"https://github.com/androidx/media/issues/3541\" target=\"_blank\" rel=\"noopener\">#3541\u003c/a>, \u003ca href=\"https://github.com/androidx/media/issues/3542\" target=\"_blank\" rel=\"noopener\">#3542\u003c/a> và \u003ca href=\"https://github.com/androidx/media/issues/3533\" target=\"_blank\" rel=\"noopener\">#3533\u003c/a>.\u003c/li>\n\u003c/ul>\n\u003cp>Tham khảo:\u003c/p>\n\u003cul>\n\u003cli>\u003ca href=\"https://github.com/android/socialite\" target=\"_blank\" rel=\"noopener\">SociaLite\u003c/a> (Apache-2.0) là mẫu của chính Google về một màn hình chỉnh sửa trên CompositionPlayer và Transformer.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/devhyper/open-video-editor\" target=\"_blank\" rel=\"noopener\">Open Video Editor\u003c/a> (GPL-3.0) là một ví dụ nhỏ cho một clip; code của nó đã đóng băng từ 2024-09.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/linkedin/LiTr\" target=\"_blank\" rel=\"noopener\">LiTr\u003c/a> (BSD-2) là một bộ chuyển mã MediaCodec + GL đời cũ hơn, có 40 bộ lọc.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>iOS và macOS: \u003ca href=\"https://developer.apple.com/documentation/avfoundation/avmutablecomposition\" target=\"_blank\" rel=\"noopener\">AVFoundation\u003c/a>\u003c/strong> (SDK của Apple, miễn phí, mã nguồn đóng)\u003c/p>\n\u003cp>Những gì nó cho bạn:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Chỉnh sửa và xem trước.\u003c/strong> \u003ccode>AVMutableComposition\u003c/code> làm được chèn, xoá và co giãn trên nhiều track, đủ cho cắt, tách, ghép và đổi tốc độ. Compositor có sẵn xử lý các đường chuyển (ramp) transform, opacity và crop, còn \u003ccode>AVAudioMix\u003c/code> xử lý đường chuyển âm lượng. AVPlayer phát composition theo thời gian thực.\u003c/li>\n\u003cli>\u003cstrong>Xuất file.\u003c/strong> Xuất bằng phần cứng qua VideoToolbox với các preset lên tới HEVC 7680×4320, cùng thumbnail.\u003c/li>\n\u003c/ul>\n\u003cp>Ưu điểm then chốt là một compositor dùng ở mọi nơi:\u003c/p>\n\u003cul>\n\u003cli>Một compositor \u003ccode>AVVideoCompositing\u003c/code> tự viết duy nhất được dùng cho xem trước, xuất file và thumbnail, nên cả ba render giống hệt nhau.\u003c/li>\n\u003cli>Mọi trình chỉnh sửa mã nguồn mở gần đây trên nền Apple đều dùng thiết kế này: \u003ca href=\"https://github.com/palmier-io/palmier-pro/blob/last-gpl-source/Sources/PalmierPro/Compositing/CustomVideoCompositor.swift\" target=\"_blank\" rel=\"noopener\">Palmier Pro\u003c/a>, \u003ca href=\"https://github.com/dongnguyenvie/BashCut/blob/main/docs/specs/03-architecture.md\" target=\"_blank\" rel=\"noopener\">BashCut\u003c/a> (MIT, có tài liệu kiến trúc viết tốt) và \u003ca href=\"https://github.com/antirez/YouRecApp\" target=\"_blank\" rel=\"noopener\">YouRec\u003c/a> (MIT, có trên App Store).\u003c/li>\n\u003c/ul>\n\u003cp>Những gì bạn phải tự xây:\u003c/p>\n\u003cul>\n\u003cli>Compositor hiệu ứng bằng Core Image hoặc Metal.\u003c/li>\n\u003cli>Chữ và sticker khớp nhau giữa xem trước và xuất file. \u003ccode>AVVideoCompositionCoreAnimationTool\u003c/code> chỉ dùng cho xuất file (\u003ca href=\"https://developer.apple.com/documentation/avfoundation/avvideocomposition/animationtool\" target=\"_blank\" rel=\"noopener\">tài liệu\u003c/a>), nên hãy vẽ chữ bên trong compositor.\u003c/li>\n\u003cli>Keyframe, proxy, dạng sóng âm thanh (waveform) và mô hình dự án.\u003c/li>\n\u003c/ul>\n\u003cp>Ngừng hỗ trợ (deprecation):\u003c/p>\n\u003cul>\n\u003cli>Trong SDK iOS/macOS 26, chỉ các lớp \u003cem>video-composition\u003c/em> dạng mutable bị deprecated: \u003ccode>AVMutableVideoComposition\u003c/code> và các lớp instruction của nó. Chúng được thay bằng \u003ccode>AVVideoComposition.Configuration\u003c/code>, và \u003ca href=\"https://developer.apple.com/documentation/avfoundation/processing-spatial-video-with-a-custom-video-compositor\" target=\"_blank\" rel=\"noopener\">mẫu compositor cho video không gian\u003c/a> của Apple là khuôn mẫu hiện đại.\u003c/li>\n\u003cli>Bản thân \u003ccode>AVMutableComposition\u003c/code> không bị deprecated.\u003c/li>\n\u003c/ul>\n\u003cp>Các thư viện cũ hơn:\u003c/p>\n\u003cul>\n\u003cli>Giờ chỉ còn là thiết kế để tham khảo: \u003ca href=\"https://github.com/ruanjx/VideoLab\" target=\"_blank\" rel=\"noopener\">VideoLab\u003c/a> và \u003ca href=\"https://github.com/VideoFlint/Cabbage\" target=\"_blank\" rel=\"noopener\">Cabbage\u003c/a> (MIT, cả hai cập nhật lần cuối năm 2022), và \u003ca href=\"https://github.com/MetalPetal/MetalPetal\" target=\"_blank\" rel=\"noopener\">MetalPetal\u003c/a> (MIT, 2023).\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/yangKJ/Harbeth\" target=\"_blank\" rel=\"noopener\">Harbeth\u003c/a> (MIT, đang hoạt động) là thư viện bộ lọc Metal còn được bảo trì.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Windows: không có câu trả lời duy nhất.\u003c/strong> Có hai lựa chọn:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>\u003ca href=\"https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/media-compositions-and-editing\" target=\"_blank\" rel=\"noopener\">\u003ccode>Windows.Media.Editing.MediaComposition\u003c/code>\u003c/a>:\u003c/strong> một API chỉnh sửa WinRT dựa trên codec của hệ điều hành, được bảo trì chậm chạp.\u003c/li>\n\u003cli>\u003cstrong>FFmpeg bản LGPL với các encoder phần cứng Media Foundation và D3D12.\u003c/strong> Đây là cách hầu hết app đa nền tảng làm; xem 3b.\u003c/li>\n\u003c/ul>\n\u003cp>Cái giá của hướng này là ba backend render (Media3, AVFoundation, FFmpeg). Mỗi backend cần hiệu ứng, chữ và chuyển cảnh riêng, nên tài sản dùng chung chủ yếu là một mô hình dự án trung lập với nền tảng. Ngay cả trên một nền tảng, xem trước và xuất file cũng có thể khác nhau:\u003c/p>\n\u003cul>\n\u003cli>Một app Media3 chỉ có một clip thì có xem trước và xuất file giống hệt nhau mà không tốn công.\u003c/li>\n\u003cli>App Media3 nhiều track thì không, vì xem trước và xuất file đi theo hai đường khác nhau. ClearCut hiện cắt cứng khi xem trước ở những chỗ mà bản xuất có render chuyển cảnh. Klipp xem trước các layer phía trên bằng các player riêng.\u003c/li>\n\u003c/ul>\n\u003ch3 id=\"3b-các-lõi-đa-nền-tảng-dùng-chung\">3b. Các lõi đa nền tảng dùng chung\u003c/h3>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Engine\u003c/th>\n\u003cth>Bản build di động chính thức\u003c/th>\n\u003cth>Giấy phép\u003c/th>\n\u003cth>Mô hình chỉnh sửa\u003c/th>\n\u003cth>Đánh giá\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/FFmpeg/FFmpeg\" target=\"_blank\" rel=\"noopener\">FFmpeg\u003c/a>\u003c/td>\n\u003ctd>Không; FFmpeg \u003ca href=\"https://ffmpeg.org/download.html\" target=\"_blank\" rel=\"noopener\">chỉ cung cấp mã nguồn\u003c/a>.\u003c/td>\n\u003ctd>Mặc định là LGPL-2.1+. Trở thành GPL khi dùng \u003ccode>--enable-gpl\u003c/code> (x264, x265, vid.stab, rubberband…).\u003c/td>\n\u003ctd>Không có. Nó giải mã, mã hoá, mux và lọc.\u003c/td>\n\u003ctd>Lớp I/O bên dưới mọi lõi dùng chung. Các wrapper của nó chạm tới phần cứng: MediaCodec, VideoToolbox, Media Foundation, D3D12VA (\u003ca href=\"https://github.com/FFmpeg/FFmpeg/blob/master/Changelog\" target=\"_blank\" rel=\"noopener\">Changelog\u003c/a>). Bản mới nhất là 9.0.2, ngày 2026-09-18.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://gstreamer.freedesktop.org/download/\" target=\"_blank\" rel=\"noopener\">GStreamer\u003c/a> + \u003ca href=\"https://gstreamer.freedesktop.org/documentation/gst-editing-services/index.html\" target=\"_blank\" rel=\"noopener\">GES\u003c/a>\u003c/td>\n\u003ctd>\u003cstrong>Có.\u003c/strong> Dự án phát hành binary cho Android, iOS/tvOS, Windows và macOS (1.28.x).\u003c/td>\n\u003ctd>LGPL-2.1+\u003c/td>\n\u003ctd>Có: timeline nhiều track với chuyển cảnh và hiệu ứng\u003c/td>\n\u003ctd>Engine mở trưởng thành duy nhất có cả lớp chỉnh sửa lẫn binary di động do chính dự án bảo trì. \u003ca href=\"https://gitlab.freedesktop.org/gstreamer/cerbero/-/raw/main/packages/gstreamer-1.0/gstreamer-1.0.package\" target=\"_blank\" rel=\"noopener\">Công thức Cerbero\u003c/a> đưa package chỉnh sửa vào mọi target (chưa kiểm tra các archive dựng sẵn). Nhưng không tìm thấy app di động nào đã phát hành dùng GES, và GES không có tài liệu cho Android (\u003ca href=\"https://gitlab.freedesktop.org/gstreamer/gst-editing-services/-/issues/135\" target=\"_blank\" rel=\"noopener\">issue #135\u003c/a>).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/mltframework/mlt\" target=\"_blank\" rel=\"noopener\">MLT\u003c/a>\u003c/td>\n\u003ctd>Không. Android &quot;not supported by the core developers&quot; (không được các lập trình viên lõi hỗ trợ) (\u003ca href=\"https://github.com/mltframework/mlt/blob/master/NEWS\" target=\"_blank\" rel=\"noopener\">NEWS\u003c/a>), dù các bản sửa lỗi build Android vẫn tiếp tục được đưa vào (7.42.0). \u003ca href=\"https://github.com/mltframework/mlt/pull/961\" target=\"_blank\" rel=\"noopener\">Krita\u003c/a> đóng gói MLT trong app Android của mình để đồng bộ animation.\u003c/td>\n\u003ctd>Lõi LGPL-2.1. Các module GPL \u003cstrong>bật theo mặc định\u003c/strong>; hãy build với \u003ccode>-DGPL=OFF -DGPL3=OFF\u003c/code>.\u003c/td>\n\u003ctd>Có: engine đằng sau Shotcut và Kdenlive\u003c/td>\n\u003ctd>Đã được chứng minh trên desktop, chưa được chứng minh trên di động. 7.42.0 (2026-10-03) thêm một module GPU libplacebo (D3D11, Vulkan, OpenGL) bên cạnh Movit vốn chỉ dùng OpenGL.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/OpenShot/libopenshot\" target=\"_blank\" rel=\"noopener\">libopenshot\u003c/a>\u003c/td>\n\u003ctd>Không\u003c/td>\n\u003ctd>LGPL-3.0, nhưng nó cần \u003ca href=\"https://github.com/OpenShot/libopenshot-audio\" target=\"_blank\" rel=\"noopener\">libopenshot-audio\u003c/a>, vốn là GPL-3.0 hoặc thương mại\u003c/td>\n\u003ctd>Có\u003c/td>\n\u003ctd>Trên thực tế là GPL. Chỉ có desktop.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Engine FilmCraft\u003c/td>\n\u003ctd>Không có bản build chính thức (chỉ có bản port Android của cộng đồng)\u003c/td>\n\u003ctd>MIT/Apache\u003c/td>\n\u003ctd>Có: một NLE đầy đủ\u003c/td>\n\u003ctd>Engine giấy phép dễ dãi tốt nhất, nhưng còn ở giai đoạn alpha. Chưa có đường đi qua MediaCodec hay VideoToolbox trên iOS. Các encoder H.264/HEVC phần mềm tự viết của nó vẫn đặt ra câu hỏi về bằng sáng chế.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/AcademySoftwareFoundation/OpenTimelineIO\" target=\"_blank\" rel=\"noopener\">OpenTimelineIO\u003c/a>\u003c/td>\n\u003ctd>Lõi C++, cộng \u003ca href=\"https://github.com/OpenTimelineIO/OpenTimelineIO-Swift-Bindings\" target=\"_blank\" rel=\"noopener\">binding Swift\u003c/a>\u003c/td>\n\u003ctd>Apache-2.0\u003c/td>\n\u003ctd>Chỉ có mô hình dữ liệu và thời gian dạng phân số hữu tỉ, không render\u003c/td>\n\u003ctd>Nền tảng tốt cho mô hình dự án trung lập với nền tảng, và cho việc nhập/xuất với các trình chỉnh sửa desktop. Hỗ trợ FCPXML và EDL nằm trong các adapter Python riêng, nên app native phải tự viết phần đó.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>\u003cstrong>Lớp GPU cho một compositor dùng chung\u003c/strong> (đều có giấy phép dễ dãi, đều chạy được trên bốn nền tảng):\u003c/p>\n\u003cul>\n\u003cli>\u003ca href=\"https://github.com/gfx-rs/wgpu\" target=\"_blank\" rel=\"noopener\">wgpu\u003c/a> (MIT/Apache, v30.0.2): Metal, Vulkan, DX12, GL và WebGPU. Được Concat, FilmCraft và Gyroflow sử dụng.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/google/dawn\" target=\"_blank\" rel=\"noopener\">Dawn\u003c/a> (BSD-3): WebGPU bằng C++.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/bkaradzic/bgfx\" target=\"_blank\" rel=\"noopener\">bgfx\u003c/a> (BSD-2).\u003c/li>\n\u003cli>\u003ca href=\"https://skia.org/\" target=\"_blank\" rel=\"noopener\">Skia\u003c/a> (BSD-3): chữ, hình khối và Lottie. Flutter vốn đã chạy trên nó.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/google/filament\" target=\"_blank\" rel=\"noopener\">Filament\u003c/a> (Apache-2.0). Package CocoaPods của nó đã cũ, dừng ở 1.72.0; hãy dùng bản phát hành trên GitHub.\u003c/li>\n\u003cli>\u003ca href=\"https://code.videolan.org/videolan/libplacebo\" target=\"_blank\" rel=\"noopener\">libplacebo\u003c/a> (LGPL): màu, LUT và HDR.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Đưa FFmpeg lên điện thoại sau thời ffmpeg-kit\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003ca href=\"https://github.com/arthenica/ffmpeg-kit\" target=\"_blank\" rel=\"noopener\">ffmpeg-kit\u003c/a> thông báo ngừng phát triển ngày 2025-01-06 (\u003ca href=\"https://github.com/arthenica/ffmpeg-kit/commit/08c0f60691d934d4186d6460ab7d7cc06865b06a\" target=\"_blank\" rel=\"noopener\">commit\u003c/a>). Repo giờ đã được lưu trữ (archived).\u003c/li>\n\u003cli>Các binary của nó đã biến mất:\u003cul>\n\u003cli>Các phiên bản dưới 6.0 bị gỡ trước 2025-02-01, và bản 6.0 bị gỡ trước 2025-04-01.\u003c/li>\n\u003cli>Các bản phát hành trên GitHub có 0 asset. Các đường dẫn Maven Central trả về 404, và file zip CocoaPods 6.0 trả về 404.\u003c/li>\n\u003cli>Các app phụ thuộc vào nó bị hỏng, ví dụ \u003ca href=\"https://github.com/devhyper/open-video-editor/issues/119\" target=\"_blank\" rel=\"noopener\">Open Video Editor #119\u003c/a>.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/arthenica/ffmpeg-kit-next\" target=\"_blank\" rel=\"noopener\">FFmpegKitNext\u003c/a> là bản tiếp nối chính thức của cùng tác giả (tạo ngày 2026-06-01, LGPL-3.0, v9.0.2 ngày 2026-10-24).\u003cul>\n\u003cli>Nó \u003cstrong>chỉ có mã nguồn\u003c/strong>: không có package Maven, CocoaPods, pub.dev hay npm, và bạn build nó bằng Nix (MSYS2 trên Windows).\u003c/li>\n\u003cli>Nó bao phủ Android, iOS, macOS, Windows, Linux và web.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>Các bản fork còn được bảo trì có phát hành binary:\u003cul>\n\u003cli>\u003ca href=\"https://github.com/sk3llo/ffmpeg_kit_flutter\" target=\"_blank\" rel=\"noopener\">ffmpeg_kit_flutter_new\u003c/a> (Flutter, 4.7.2 ngày 2026-11-17, FFmpeg 8.1.2). Bao phủ Android, iOS, macOS, Windows x64 và Linux x64; phần native cho Android có trên Maven Central dưới tên \u003ccode>com.antonkarpenko:ffmpeg-kit-*\u003c/code>. Các biến thể \u003ccode>_gpl\u003c/code> là GPL; \u003ccode>_min\u003c/code>, \u003ccode>_https\u003c/code>, \u003ccode>_audio\u003c/code>, \u003ccode>_video\u003c/code> và \u003ccode>_full\u003c/code> vẫn là LGPL.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/kingslay/FFmpegKit\" target=\"_blank\" rel=\"noopener\">kingslay/FFmpegKit\u003c/a> (Apple SPM, GPL; bản build LGPL phải trả phí).\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/Javernaut/ffmpeg-android-maker\" target=\"_blank\" rel=\"noopener\">ffmpeg-android-maker\u003c/a> (script build, MIT).\u003c/li>\n\u003cli>Qt 6.12 Multimedia kèm sẵn các thư viện FFmpeg 9.0.1 bản LGPL cho Android và iOS (\u003ca href=\"https://doc.qt.io/qt-6/qtmultimedia-index.html\" target=\"_blank\" rel=\"noopener\">tài liệu\u003c/a>).\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Player không phải là engine chỉnh sửa.\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003ca href=\"https://code.videolan.org/videolan/vlc\" target=\"_blank\" rel=\"noopener\">libVLC\u003c/a> (LGPL-2.1) có package chính thức cho Android và iOS: libvlc-all 3.7.7 và MobileVLCKit 3.7.5.\u003c/li>\n\u003cli>mpv không có thư viện cho Android (mpv-android là một app) và chỉ có bản build iOS của bên thứ ba.\u003c/li>\n\u003cli>Cả hai đều ổn cho trình duyệt media hoặc xem trước, nhưng không dùng cho timeline được.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"4-các-hướng-làm-ui-đa-nền-tảng\">4. Các hướng làm UI đa nền tảng\u003c/h2>\n\u003cp>Chưa có trình chỉnh sửa kiểu CapCut mã nguồn mở trưởng thành nào trên Flutter, React Native, Compose Multiplatform, .NET hay Tauri chạy được trên cả bốn nền tảng. Các package media của mỗi framework đều để hở một chỗ nào đó.\u003c/p>\n\u003cp>\u003cstrong>Flutter.\u003c/strong> Bản thân UI bao phủ cả bốn nền tảng: Flutter 3.50 hỗ trợ Android 24–37, iOS 15–27, Windows 10/11 và macOS 12–27 (\u003ca href=\"https://docs.flutter.dev/reference/supported-platforms\" target=\"_blank\" rel=\"noopener\">tài liệu\u003c/a>).\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Package\u003c/th>\n\u003cth>Chức năng\u003c/th>\n\u003cth>Nền tảng\u003c/th>\n\u003cth>Giấy phép, tình trạng\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/hm21/pro_video_editor\" target=\"_blank\" rel=\"noopener\">pro_video_editor\u003c/a>\u003c/td>\n\u003ctd>Engine render và xuất file đầy đủ nhất của Flutter: layer, keyframe, mask, blend mode, chroma key, 20 chuyển cảnh, hiệu ứng, track âm thanh có ducking. Nó chạy trên Media3 ở Android và trên AVFoundation + Core Image ở Apple.\u003c/td>\n\u003ctd>Android, iOS, macOS. \u003cstrong>Windows chỉ có metadata\u003c/strong>, và chỉnh sửa trên Windows/Linux vẫn đang &quot;planned&quot; (trong kế hoạch).\u003c/td>\n\u003ctd>BSD-3-Clause. v2.53.2 ngày 2026-11-17. 99 sao, một người bảo trì chính.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/sbis04/video_trimmer\" target=\"_blank\" rel=\"noopener\">video_trimmer\u003c/a>\u003c/td>\n\u003ctd>UI cắt và xuất đoạn đã cắt (Media3, AVFoundation, Mediabunny trên web)\u003c/td>\n\u003ctd>Android, iOS, macOS, web\u003c/td>\n\u003ctd>MIT, đang hoạt động\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/iawtk2302/easy_video_editor\" target=\"_blank\" rel=\"noopener\">easy_video_editor\u003c/a>\u003c/td>\n\u003ctd>Cắt, ghép và đổi tốc độ trên Media3 + AVFoundation\u003c/td>\n\u003ctd>Android, iOS\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/LeGoffMael/video_editor\" target=\"_blank\" rel=\"noopener\">video_editor\u003c/a>\u003c/td>\n\u003ctd>Màn hình cắt và crop cho một clip\u003c/td>\n\u003ctd>Android, iOS\u003c/td>\n\u003ctd>MIT. Đã cũ: bản phát hành cuối là năm 2023.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/sk3llo/ffmpeg_kit_flutter\" target=\"_blank\" rel=\"noopener\">ffmpeg_kit_flutter_new\u003c/a>\u003c/td>\n\u003ctd>FFmpeg dựng sẵn; có thể lấp khoảng trống Windows của pro_video_editor\u003c/td>\n\u003ctd>Android, iOS, macOS, Windows, Linux\u003c/td>\n\u003ctd>LGPL, hoặc GPL với các package \u003ccode>_gpl\u003c/code>\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/media-kit/media-kit\" target=\"_blank\" rel=\"noopener\">media_kit\u003c/a>\u003c/td>\n\u003ctd>Player để xem trước (libmpv)\u003c/td>\n\u003ctd>Cả bốn + Linux + web\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/wang-bin/fvp\" target=\"_blank\" rel=\"noopener\">fvp\u003c/a>\u003c/td>\n\u003ctd>Backend cho \u003ccode>video_player\u003c/code> chính thức, bổ sung Windows và Linux\u003c/td>\n\u003ctd>Cả bốn + Linux\u003c/td>\n\u003ctd>Plugin BSD-3. libmdk bên dưới là độc quyền, miễn phí cho app Flutter.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/fzyzcjy/flutter_rust_bridge\" target=\"_blank\" rel=\"noopener\">flutter_rust_bridge\u003c/a>\u003c/td>\n\u003ctd>Cho phép UI Flutter điều khiển một lõi Rust dùng chung\u003c/td>\n\u003ctd>Cả bốn\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Trong hướng Flutter, \u003cstrong>Windows là nền tảng yếu nhất\u003c/strong>. \u003ccode>video_player\u003c/code> chính thức không hỗ trợ Windows (\u003ca href=\"https://pub.dev/packages/video_player\" target=\"_blank\" rel=\"noopener\">pub.dev\u003c/a>), và chưa có engine chỉnh sửa Flutter nào render được trên Windows.\u003c/p>\n\u003cp>\u003cstrong>Các framework khác\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>React Native / Expo:\u003c/strong> các module chỉnh sửa chỉ dành cho di động. Ví dụ: \u003ca href=\"https://github.com/maitrungduc1410/react-native-video-trim\" target=\"_blank\" rel=\"noopener\">react-native-video-trim\u003c/a> (MIT) và \u003ca href=\"https://github.com/AzzappApp/react-native-skia-video\" target=\"_blank\" rel=\"noopener\">@azzapp/react-native-skia-video\u003c/a> (MIT, beta). React Native cho Windows và macOS có tồn tại, nhưng không module chỉnh sửa nào hỗ trợ nó. Hỗ trợ Windows của react-native-video chỉ có ở dòng v6.\u003c/li>\n\u003cli>\u003cstrong>Compose Multiplatform:\u003c/strong> ổn định trên Android, iOS và desktop JVM. Nó có một player tốt cho cả bốn nền tảng, \u003ca href=\"https://github.com/kdroidFilter/ComposeMediaPlayer\" target=\"_blank\" rel=\"noopener\">ComposeMediaPlayer\u003c/a> (MIT), nhưng không có thư viện chỉnh sửa thực sự nào.\u003c/li>\n\u003cli>\u003cstrong>.NET (MAUI, Avalonia, \u003ca href=\"https://github.com/unoplatform/uno\" target=\"_blank\" rel=\"noopener\">Uno\u003c/a>):\u003c/strong> các vỏ ứng dụng chạy được trên cả bốn nền tảng, nhưng các mảnh media lại không bao phủ cùng những nền tảng đó:\u003cul>\n\u003cli>LibVLCSharp.MAUI không hỗ trợ Mac Catalyst.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/Ruslan-B/FFmpeg.AutoGen\" target=\"_blank\" rel=\"noopener\">FFmpeg.AutoGen\u003c/a> (nay là MIT) chỉ có tài liệu cho binary desktop.\u003c/li>\n\u003cli>Các trình chỉnh sửa mã nguồn mở trên .NET (Beutl, FramePFX) chỉ chạy trên desktop.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Qt 6:\u003c/strong> Qt Multimedia dùng FFmpeg trên Android, iOS, Windows và macOS, nhưng không có API chỉnh sửa hay composition. Drift và Gyroflow cho thấy Qt QML có thể đưa một trình chỉnh sửa lên di động. The Qt Company \u003ca href=\"https://www.qt.io/licensing/open-source-lgpl-obligations\" target=\"_blank\" rel=\"noopener\">cảnh báo\u003c/a> rằng các kho ứng dụng có thể xung đột với lựa chọn giấy phép LGPL của Qt.\u003c/li>\n\u003cli>\u003cstrong>\u003ca href=\"https://github.com/slint-ui/slint\" target=\"_blank\" rel=\"noopener\">Slint\u003c/a>\u003c/strong> (Concat đang dùng): GPL-3.0, hoặc một giấy phép miễn phí bản quyền cho phép làm app desktop, di động và web độc quyền. Điều đó khiến lõi Rust + Slint trở thành một hướng đi bốn nền tảng có thể cấp phép được.\u003c/li>\n\u003cli>\u003cstrong>Tauri v2\u003c/strong> thêm Android và iOS trong bản 2.0 (2024-10-02), kèm lưu ý về mức hỗ trợ plugin trên di động (\u003ca href=\"https://v2.tauri.app/blog/tauri-20/\" target=\"_blank\" rel=\"noopener\">blog\u003c/a>).\u003c/li>\n\u003cli>\u003cstrong>Capacitor\u003c/strong> chỉ bao phủ di động và web; nền tảng Electron do cộng đồng làm của nó không còn được bảo trì.\u003c/li>\n\u003cli>\u003cstrong>Electron\u003c/strong> chỉ dành cho desktop.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"5-hướng-web-trình-chỉnh-sửa-web-bên-trong-một-vỏ-native\">5. Hướng web: trình chỉnh sửa web bên trong một vỏ native\u003c/h2>\n\u003cp>Một trình chỉnh sửa web được bọc trong Tauri, Capacitor hoặc Electron có thể chạy trên cả bốn nền tảng. Đây là hướng rủi ro nhất đối với iOS.\u003c/p>\n\u003cp>\u003cstrong>WebCodecs\u003c/strong>, API trình duyệt cho mã hoá và giải mã bằng phần cứng, theo từng WebView (từ \u003ca href=\"https://github.com/mdn/browser-compat-data/blob/main/api/VideoEncoder.json\" target=\"_blank\" rel=\"noopener\">MDN browser-compat-data\u003c/a> và \u003ca href=\"https://caniuse.com/webcodecs\" target=\"_blank\" rel=\"noopener\">caniuse\u003c/a>):\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>WebView\u003c/th>\n\u003cth>Mã hoá/giải mã video\u003c/th>\n\u003cth>Mã hoá/giải mã âm thanh\u003c/th>\n\u003cth>Phần cứng\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>Android System WebView\u003c/td>\n\u003ctd>94+\u003c/td>\n\u003ctd>94+\u003c/td>\n\u003ctd>MediaCodec (\u003ca href=\"https://chromium.googlesource.com/chromium/src/+/refs/heads/main/media/gpu/android/ndk_video_encode_accelerator.cc\" target=\"_blank\" rel=\"noopener\">mã nguồn Chromium\u003c/a>)\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Windows WebView2\u003c/td>\n\u003ctd>94+\u003c/td>\n\u003ctd>94+\u003c/td>\n\u003ctd>Media Foundation\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>iOS/iPadOS WKWebView\u003c/td>\n\u003ctd>16.4+\u003c/td>\n\u003ctd>\u003cstrong>26+\u003c/strong>\u003c/td>\n\u003ctd>VideoToolbox (\u003ca href=\"https://github.com/WebKit/WebKit/tree/main/Source/WebCore/platform/video-codecs/cocoa\" target=\"_blank\" rel=\"noopener\">mã nguồn WebKit\u003c/a>)\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>macOS WKWebView\u003c/td>\n\u003ctd>16.4+\u003c/td>\n\u003ctd>26+ (Safari 26 cần macOS Sonoma trở lên)\u003c/td>\n\u003ctd>VideoToolbox\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Cạm bẫy:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Hầu hết trình chỉnh sửa web chỉ xuất file được trên Chromium.\u003c/strong> Trong đó có Twick, WebAV, FreeCut, Velocut và OpenReel. Trình render phía client của Remotion ghi trong tài liệu là hỗ trợ Safari 26+.\u003c/li>\n\u003cli>\u003cstrong>Android WebView không có SharedArrayBuffer\u003c/strong> và không thể cách ly cross-origin (\u003ca href=\"https://issues.chromium.org/issues/40914606\" target=\"_blank\" rel=\"noopener\">Chromium issue 40914606\u003c/a>). Vì vậy lõi đa luồng của ffmpeg.wasm không chạy được ở đó.\u003c/li>\n\u003cli>\u003cstrong>ffmpeg.wasm chậm, hạn chế và là GPL.\u003c/strong> Tốc độ chỉ bằng 0.04–0.08× bản native, file bị giới hạn 2 GB (\u003ca href=\"https://ffmpegwasm.netlify.app/docs/performance\" target=\"_blank\" rel=\"noopener\">benchmark\u003c/a>, \u003ca href=\"https://ffmpegwasm.netlify.app/docs/faq\" target=\"_blank\" rel=\"noopener\">FAQ\u003c/a>), và lõi của nó là GPL-2.0+.\u003c/li>\n\u003cli>\u003cstrong>Các khoảng trống riêng của Safari.\u003c/strong> \u003ccode>filter\u003c/code> của Canvas 2D bị tắt trong WebKit. WebGPU cần iOS 26+. Canvas bị giới hạn ở 8192×8192 trên iOS.\u003c/li>\n\u003cli>\u003cstrong>Lưu trữ trong app WKWebView.\u003c/strong> Mỗi site được dùng tối đa 15% dung lượng đĩa (\u003ca href=\"https://webkit.org/blog/14403/updates-to-storage-policy/\" target=\"_blank\" rel=\"noopener\">WebKit\u003c/a>), và không có \u003ccode>showSaveFilePicker\u003c/code>.\u003c/li>\n\u003cli>\u003cstrong>iOS có thể kill tiến trình WebView khi bộ nhớ sắp cạn.\u003c/strong> App phải tự khôi phục được.\u003c/li>\n\u003c/ul>\n\u003cp>Dự án:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Engine và trình chỉnh sửa web có giấy phép dễ dãi:\u003c/strong>\u003cul>\n\u003cli>\u003ca href=\"https://github.com/Vanilagy/mediabunny\" target=\"_blank\" rel=\"noopener\">Mediabunny\u003c/a> (MPL-2.0) là lớp media I/O mà hầu hết trình chỉnh sửa web 2025–26 dùng. Target streaming của nó giữ bộ nhớ ổn định khi xuất file dài.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/omni-media/omniclip\" target=\"_blank\" rel=\"noopener\">Omniclip\u003c/a> (MIT).\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/walterlow/freecut\" target=\"_blank\" rel=\"noopener\">FreeCut\u003c/a> (MIT; Chrome/Edge 113+).\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/WebAV-Tech/WebAV\" target=\"_blank\" rel=\"noopener\">WebAV\u003c/a> (MIT; không có hoạt động nào kể từ 2026-01-10).\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/msgbyte/cutia\" target=\"_blank\" rel=\"noopener\">Cutia\u003c/a> (MIT, tiếp nối OpenCut thời kỳ đầu).\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Bẫy giấy phép:\u003c/strong>\u003cul>\n\u003cli>\u003ca href=\"https://github.com/remotion-dev/remotion/blob/main/LICENSE.md\" target=\"_blank\" rel=\"noopener\">Remotion\u003c/a> là source-available (công khai mã nguồn nhưng không phải mã nguồn mở). Công ty trên 3 người phải trả phí; app kiểu trình chỉnh sửa trả $0.01 mỗi lần render với mức tối thiểu $100/tháng (\u003ca href=\"https://www.remotion.dev/docs/license/pricing\" target=\"_blank\" rel=\"noopener\">bảng giá\u003c/a>).\u003c/li>\n\u003cli>Diffusion Studio Core chỉ là MPL-2.0 đến tag v1.1.1. Các bản v2.0.0–3.8.3 dùng giấy phép phi thương mại, và v4 gắn watermark nếu không có key trả phí.\u003c/li>\n\u003cli>Twick dùng &quot;Sustainable Use License&quot;.\u003c/li>\n\u003cli>Shotstack Studio SDK dùng PolyForm Shield.\u003c/li>\n\u003cli>OpenReel, Cutia và Omniclip là MIT, nhưng chúng nạp lõi ffmpeg.wasm GPL.\u003c/li>\n\u003cli>\u003ca href=\"https://github.com/Yahweasel/libav.js\" target=\"_blank\" rel=\"noopener\">libav.js\u003c/a> là một lựa chọn thay thế theo LGPL.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"6-các-khối-dựng-sẵn-cho-tính-năng-kiểu-capcut\">6. Các khối dựng sẵn cho tính năng kiểu CapCut\u003c/h2>\n\u003cp>Đây là các module bạn có thể thả vào bất kỳ hướng nào bạn chọn. Tất cả đều đa nền tảng, trừ khi có ghi chú.\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Tính năng\u003c/th>\n\u003cth>Lựa chọn\u003c/th>\n\u003cth>Giấy phép\u003c/th>\n\u003cth>Ghi chú\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>Chuyển cảnh\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/gl-transitions/gl-transitions\" target=\"_blank\" rel=\"noopener\">gl-transitions\u003c/a>\u003c/td>\n\u003ctd>MIT cho từng chuyển cảnh\u003c/td>\n\u003ctd>Mã nguồn GLSL port được sang Metal, shader GL của Media3, WGSL và WebGL. Có package cho Swift và Android.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Bộ lọc và LUT (Apple)\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/yangKJ/Harbeth\" target=\"_blank\" rel=\"noopener\">Harbeth\u003c/a>\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Thư viện bộ lọc Metal đang hoạt động, dùng cho một compositor AVFoundation tự viết\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Bộ lọc làm đẹp và màu\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/pixpark/gpupixel\" target=\"_blank\" rel=\"noopener\">GPUPixel\u003c/a>\u003c/td>\n\u003ctd>Apache-2.0\u003c/td>\n\u003ctd>C++/GLES. Bộ lọc làm đẹp khuôn mặt chỉ được hỗ trợ đầy đủ trên di động và Mac.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Sticker động, mẫu chữ\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/Tencent/libpag\" target=\"_blank\" rel=\"noopener\">libpag\u003c/a> (Tencent PAG)\u003c/td>\n\u003ctd>Apache-2.0\u003c/td>\n\u003ctd>Mẫu After Effects được render giống nhau trên mọi nền tảng. Lấp khoảng trống về mẫu (template) mà không engine nào có.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Sticker và tiêu đề Lottie\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/thorvg/thorvg\" target=\"_blank\" rel=\"noopener\">ThorVG\u003c/a> (MIT), Skia Skottie, \u003ca href=\"https://github.com/airbnb/lottie-android\" target=\"_blank\" rel=\"noopener\">lottie-android\u003c/a>\u003c/td>\n\u003ctd>dễ dãi (permissive)\u003c/td>\n\u003ctd>Media3 có LottieOverlay\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Phụ đề tự động\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/ggml-org/whisper.cpp\" target=\"_blank\" rel=\"noopener\">whisper.cpp\u003c/a> (MIT, 55k sao), \u003ca href=\"https://github.com/k2-fsa/sherpa-onnx\" target=\"_blank\" rel=\"noopener\">sherpa-onnx\u003c/a> (Apache-2.0)\u003c/td>\n\u003ctd>dễ dãi (permissive)\u003c/td>\n\u003ctd>Cả hai chạy offline trên cả bốn nền tảng và có package Flutter. sherpa-onnx có sẵn các model zipformer tiếng Việt.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Nhận dạng giọng nói tiếng Việt\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/VinAIResearch/PhoWhisper\" target=\"_blank\" rel=\"noopener\">PhoWhisper\u003c/a> (VinAI, BSD-3)\u003c/td>\n\u003ctd>dễ dãi (permissive)\u003c/td>\n\u003ctd>Độ chính xác tiếng Việt tốt nhất đã được công bố (WER 4.67 trên VIVOS). Đầu ra không có dấu câu, nên phụ đề cần thêm một bước khôi phục dấu câu.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Render phụ đề\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/libass/libass\" target=\"_blank\" rel=\"noopener\">libass\u003c/a>\u003c/td>\n\u003ctd>ISC\u003c/td>\n\u003ctd>Phụ đề có định dạng và animation, trông giống nhau khi xem trước và khi xuất bằng FFmpeg\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Lồng tiếng (TTS)\u003c/td>\n\u003ctd>xem \u003ca href=\"https://bauloc.github.io/artifact/pszgzg1k.html\" target=\"_top\">ghi chú về giọng nói ngày 2026-11-15\u003c/a>\u003c/td>\n\u003ctd>—\u003c/td>\n\u003ctd>VieNeu-TTS (Apache-2.0, chạy cục bộ) cho tiếng Việt\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Xoá nền, hiệu ứng khuôn mặt\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/google-ai-edge/mediapipe\" target=\"_blank\" rel=\"noopener\">MediaPipe\u003c/a> (Apache-2.0), \u003ca href=\"https://github.com/Tencent/ncnn\" target=\"_blank\" rel=\"noopener\">ncnn\u003c/a> (BSD-3), MNN (Apache-2.0), ONNX Runtime\u003c/td>\n\u003ctd>dễ dãi (permissive)\u003c/td>\n\u003ctd>MediaPipe không có hướng dẫn native cho Windows hay macOS. \u003ca href=\"https://github.com/PeterL1n/RobustVideoMatting\" target=\"_blank\" rel=\"noopener\">Robust Video Matting\u003c/a> ổn định hơn theo thời gian nhưng là GPL-3.0.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Tăng độ phân giải, slow motion\u003c/td>\n\u003ctd>Real-ESRGAN-ncnn-vulkan, rife-ncnn-vulkan\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Không có bản build iOS; không ổn định giữa các khung hình\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Nhập/xuất và trộn âm thanh\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/mackron/miniaudio\" target=\"_blank\" rel=\"noopener\">miniaudio\u003c/a> (public domain / MIT-0), Oboe trên Android\u003c/td>\n\u003ctd>dễ dãi (permissive)\u003c/td>\n\u003ctd>\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>UI dạng sóng âm (vỏ web)\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/katspaugh/wavesurfer.js\" target=\"_blank\" rel=\"noopener\">wavesurfer.js\u003c/a>\u003c/td>\n\u003ctd>BSD-3\u003c/td>\n\u003ctd>\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Widget timeline (vỏ web)\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/xzdarcy/react-timeline-editor\" target=\"_blank\" rel=\"noopener\">react-timeline-editor\u003c/a>\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Trao đổi dự án\u003c/td>\n\u003ctd>OTIO; \u003ca href=\"https://github.com/WyattBlue/auto-editor\" target=\"_blank\" rel=\"noopener\">auto-editor\u003c/a> (Unlicense) ghi ra FCPXML, Premiere, Resolve, Shotcut, Kdenlive và EDL\u003c/td>\n\u003ctd>dễ dãi (permissive)\u003c/td>\n\u003ctd>\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Định dạng dự án CapCut\u003c/td>\n\u003ctd>\u003ca href=\"https://github.com/GuanYixuan/pyJianYingDraft\" target=\"_blank\" rel=\"noopener\">pyJianYingDraft\u003c/a>\u003c/td>\n\u003ctd>Apache-2.0\u003c/td>\n\u003ctd>Schema dự án CapCut/JianYing được dịch ngược (reverse-engineer): tài liệu tham khảo cho track, segment và keyframe, hoặc cho một tính năng &quot;nhập bản nháp CapCut&quot; sau này\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Cũng đã kiểm tra nhưng loại ra:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Các công cụ cắt clip bằng AI của Trung Quốc đều là Python chạy trên desktop hoặc server, nên chỉ để lấy ý tưởng:\u003c/strong> VideoLingo, NarratoAI, FunClip, autocut.\u003c/li>\n\u003cli>\u003cstrong>\u003ca href=\"https://github.com/juntaosun/ComeCut\" target=\"_blank\" rel=\"noopener\">ComeCut\u003c/a> không thực sự là mã nguồn mở.\u003c/strong> Nó gắn nhãn AGPL-3.0 nhưng chỉ công bố output build đã minify.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"7-giấy-phép-kho-ứng-dụng-và-bằng-sáng-chế-codec\">7. Giấy phép, kho ứng dụng và bằng sáng chế codec\u003c/h2>\n\u003cp>Mục này thuật lại những gì các giấy phép, điều khoản của kho ứng dụng và các nhóm bằng sáng chế (patent pool) nói. Đây không phải tư vấn pháp lý.\u003c/p>\n\u003cp>\u003cstrong>GPL trên các kho ứng dụng\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Quan điểm của FSF:\u003c/strong> quy tắc sử dụng của App Store thêm vào những hạn chế mà GPL cấm. Apple đã gỡ GNU Go năm 2010 sau khi FSF khiếu nại (\u003ca href=\"https://www.fsf.org/blogs/licensing/more-about-the-app-store-gpl-enforcement\" target=\"_blank\" rel=\"noopener\">FSF\u003c/a>).\u003c/li>\n\u003cli>\u003cstrong>Chuyện đã xảy ra với VLC:\u003c/strong>\u003cul>\n\u003cli>Apple gỡ VLC for iOS ngày 2011-01-07, sau khiếu nại của một lập trình viên VLC (\u003ca href=\"https://9to5mac.com/2011/01/07/vlc-for-ios-removed-from-the-app-store/\" target=\"_blank\" rel=\"noopener\">9to5Mac\u003c/a>).\u003c/li>\n\u003cli>VideoLAN chuyển giấy phép của libVLC sang LGPL trong giai đoạn 2011–2012 (\u003ca href=\"https://videolan.org/press/lgpl-libvlc.html\" target=\"_blank\" rel=\"noopener\">thông cáo\u003c/a>). Các module streaming và chuyển mã vẫn là GPL.\u003c/li>\n\u003cli>VLC quay lại năm 2013 theo giấy phép MPL-2.0/GPL (\u003ca href=\"https://www.videolan.org/press/ios2out.html\" target=\"_blank\" rel=\"noopener\">thông cáo\u003c/a>).\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Điều vẫn làm được ngày nay:\u003c/strong> chủ sở hữu bản quyền vẫn phát hành app copyleft trên App Store; Signal (AGPL) và VLC đều có mặt ở đó. Rủi ro nằm ở việc phát hành code GPL do người khác sở hữu, mà đó lại đúng là trường hợp của một bản fork Shotcut, Drift hay Concat.\u003c/li>\n\u003cli>\u003cstrong>Google Play\u003c/strong> không có hạn chế nào với mã nguồn mở (\u003ca href=\"https://play.google/intl/en_us/developer-distribution-agreement.html\" target=\"_blank\" rel=\"noopener\">Developer Distribution Agreement\u003c/a>), và VLC for Android (GPL) có mặt trên đó.\u003c/li>\n\u003cli>\u003cstrong>Microsoft Store\u003c/strong> chấp nhận phần mềm tự do nguồn mở (FOSS). Mục 4(b) và 4(c) của Developer Agreement v8.11 để nhà phát triển tự chịu trách nhiệm tuân thủ giấy phép (\u003ca href=\"https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/store/documents/legal/ada/fy26/MS.Store.ADAv8.11.US.EN.pdf\" target=\"_blank\" rel=\"noopener\">PDF\u003c/a>).\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>LGPL trong một app\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Quy tắc:\u003c/strong> một app mã nguồn đóng có thể dùng thư viện LGPL nếu người dùng có thể liên kết lại (relink) nó. Nghĩa là phải có hoặc một thư viện chia sẻ (shared library) mà họ thay được, hoặc các file object của app (\u003ca href=\"https://spdx.org/licenses/LGPL-2.1-only.html\" target=\"_blank\" rel=\"noopener\">LGPL-2.1 §6\u003c/a>, \u003ca href=\"https://www.gnu.org/licenses/gpl-faq.html#LGPLStaticVsDynamic\" target=\"_blank\" rel=\"noopener\">FSF FAQ\u003c/a>).\u003c/li>\n\u003cli>\u003cstrong>iOS:\u003c/strong> dynamic framework được phép từ iOS 8, nên hãy phát hành FFmpeg hoặc GStreamer dưới dạng embedded framework. Người dùng có thể ký lại một bản build đã relink bằng tài khoản Apple miễn phí (profile 7 ngày, 3 thiết bị). Việc đó có thoả mãn LGPL hay không thì chưa bao giờ được kiểm nghiệm trước toà.\u003c/li>\n\u003cli>\u003cstrong>Android:\u003c/strong> các file \u003ccode>.so\u003c/code> riêng trong APK đáp ứng hướng thư viện chia sẻ.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Danh sách kiểm tra của FFmpeg\u003c/strong> (\u003ca href=\"https://ffmpeg.org/legal.html\" target=\"_blank\" rel=\"noopener\">pháp lý\u003c/a>)\u003c/p>\n\u003cul>\n\u003cli>Build không có \u003ccode>--enable-gpl\u003c/code>.\u003c/li>\n\u003cli>Liên kết động.\u003c/li>\n\u003cli>Công bố đúng mã nguồn và dòng lệnh configure.\u003c/li>\n\u003cli>Ghi công LGPL trong hộp About.\u003c/li>\n\u003cli>Không cấm dịch ngược trong EULA của bạn.\u003c/li>\n\u003cli>Không dùng x264 hay x265.\u003c/li>\n\u003cli>Ghi chú:\u003cul>\n\u003cli>fdk-aac cần \u003ccode>--enable-nonfree\u003c/code>, cờ khiến binary không được phân phối lại, nhưng chỉ khi kết hợp với \u003ccode>--enable-gpl\u003c/code> (theo \u003ccode>configure\u003c/code> hiện tại). Encoder \u003ccode>aac\u003c/code> có sẵn của FFmpeg không cần cờ nào trong hai cờ đó.\u003c/li>\n\u003cli>FFmpeg không có giấy phép thương mại.\u003c/li>\n\u003cli>Thay vào đó, hãy dùng encoder phần cứng của hệ điều hành qua các wrapper của FFmpeg: \u003ccode>h264_videotoolbox\u003c/code> và \u003ccode>hevc_videotoolbox\u003c/code>, \u003ccode>h264_mediacodec\u003c/code>, \u003ccode>h264_mf\u003c/code> và \u003ccode>hevc_mf\u003c/code> (\u003ca href=\"https://github.com/FFmpeg/FFmpeg/blob/master/doc/encoders.texi\" target=\"_blank\" rel=\"noopener\">encoders.texi\u003c/a>).\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Bằng sáng chế codec\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Dùng encoder của hệ điều hành.\u003c/strong> Một app chỉ gọi MediaCodec, VideoToolbox hoặc Media Foundation không phát hành &quot;unit&quot; (đơn vị) codec nào của riêng nó. Apple, Google và Microsoft đều có tên trong \u003ca href=\"https://www.via-la.com/licensing-programs/avc-h-264/\" target=\"_blank\" rel=\"noopener\">danh sách bên được cấp phép AVC của Via LA\u003c/a>. Cách hiểu thông thường là app không nợ phí bản quyền theo đơn vị, nhưng Via LA nói mỗi công ty phải &quot;determine its own licensing needs&quot; (tự xác định nhu cầu cấp phép của mình).\u003c/li>\n\u003cli>\u003cstrong>Nếu bạn phát hành encoder H.264 của riêng mình\u003c/strong> (FilmCraft làm vậy): Via LA AVC miễn phí cho 100,000 đơn vị đầu tiên mỗi năm, sau đó $0.20 mỗi đơn vị cho đến 5M và $0.10 khi vượt mức đó, với mức trần $9.75M mỗi năm.\u003c/li>\n\u003cli>\u003cstrong>HEVC có hai nhóm bằng sáng chế:\u003c/strong>\u003cul>\n\u003cli>\u003ca href=\"https://www.via-la.com/licensing-programs/hevc-vvc/\" target=\"_blank\" rel=\"noopener\">Via LA\u003c/a>: miễn phí 100k đơn vị đầu tiên, sau đó $0.30/$0.20.\u003c/li>\n\u003cli>\u003ca href=\"https://accessadvance.com/wp-content/uploads/2025/07/HEVC-Advance-Program-Overview-July-2026.pdf\" target=\"_blank\" rel=\"noopener\">Access Advance\u003c/a>: phần mềm HEVC bán riêng trả $1.00/$0.50 theo mức giá ưu đãi, cao hơn theo mức giá tiêu chuẩn. Nhóm này còn bao gồm cả dịch vụ cloud, nên một phương án dự phòng render HEVC phía server có thể rơi vào phạm vi.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>AAC không có mức miễn phí.\u003c/strong> \u003ca href=\"https://www.via-la.com/licensing-programs/aac/\" target=\"_blank\" rel=\"noopener\">Via LA AAC\u003c/a> thu từ $0.98 mỗi đơn vị. Vì vậy hãy dùng encoder AAC của hệ điều hành.\u003c/li>\n\u003cli>\u003cstrong>OpenH264 không phải đường tắt miễn phí trên iOS.\u003c/strong> Cisco chỉ chi trả phí bản quyền khi thiết bị của người dùng cuối tải binary của Cisco về riêng (\u003ca href=\"https://www.openh264.org/BINARY_LICENSE.txt\" target=\"_blank\" rel=\"noopener\">giấy phép\u003c/a>). Hướng dẫn 2.5.2 của App Store cấm tải code về, nên bạn sẽ phải đóng gói nó kèm app, và bản đóng gói kèm thì không được chi trả.\u003c/li>\n\u003cli>\u003cstrong>Codec miễn phí bản quyền, kèm một lưu ý.\u003c/strong> AV1 (\u003ca href=\"https://aomedia.org/license/patent-license/\" target=\"_blank\" rel=\"noopener\">giấy phép bằng sáng chế AOM\u003c/a>), VP8/VP9 và Opus đều miễn phí bản quyền. Nhưng Sisvel vận hành các nhóm bằng sáng chế đòi phí bản quyền trên thiết bị tiêu dùng có dùng AV1 và VP9.\u003c/li>\n\u003cli>\u003cstrong>Hỗ trợ phần cứng:\u003c/strong>\u003cul>\n\u003cli>\u003cstrong>Apple:\u003c/strong> phần cứng AV1 chỉ giải mã (từ A17 Pro).\u003c/li>\n\u003cli>\u003cstrong>Android:\u003c/strong> encoder AV1 chỉ bắt buộc từ Android 14, và có thể là encoder phần mềm. Không đảm bảo có encoder HEVC (\u003ca href=\"https://developer.android.com/media/platform/supported-formats\" target=\"_blank\" rel=\"noopener\">các định dạng được hỗ trợ\u003c/a>).\u003c/li>\n\u003cli>\u003cstrong>Windows:\u003c/strong> encoder H.264 có sẵn, nhưng mã hoá HEVC có thể cần HEVC Video Extensions trả phí.\u003c/li>\n\u003cli>\u003cstrong>Mặc định an toàn:\u003c/strong> xuất H.264 hoặc HEVC qua encoder của hệ điều hành, với AV1 là tuỳ chọn ở những nơi phần cứng hỗ trợ.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Giấy phép của từng ứng viên có ý nghĩa gì với một app mã nguồn đóng\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Chỉ fork được nếu app cũng là GPL hoặc AGPL:\u003c/strong> Shotcut, Kdenlive, OpenShot, Olive/Oak/Amber, Drift, Miniter (GPL); Concat, capcraft-android (AGPL, hoặc giấy phép trả phí của Concat).\u003c/li>\n\u003cli>\u003cstrong>Dùng được nếu theo quy tắc LGPL (liên kết động, có thông báo, relink được):\u003c/strong> FFmpeg (bản build LGPL), GStreamer/GES (bỏ các plugin &quot;ugly&quot; và mọi plugin bọc thư viện GPL), MLT build với \u003ccode>GPL=OFF\u003c/code>, libVLC.\u003c/li>\n\u003cli>\u003cstrong>Dùng tự do được:\u003c/strong> Media3, OTIO, FilmCraft, ClearCut, pro_video_editor, wgpu, Skia, Mediabunny (MPL-2.0: bạn chỉ phải chia sẻ các thay đổi trên chính các file của nó).\u003c/li>\n\u003cli>\u003cstrong>Không phải mã nguồn mở:\u003c/strong> Remotion, Twick, Shotstack Studio SDK, Diffusion Studio v2+.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"8-các-sdk-thương-mại-để-làm-mốc-so-sánh\">8. Các SDK thương mại, để làm mốc so sánh\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>SDK\u003c/th>\n\u003cth>Nền tảng\u003c/th>\n\u003cth>Giá (có công khai không?)\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://img.ly/products/creative-sdk\" target=\"_blank\" rel=\"noopener\">IMG.LY CE.SDK\u003c/a>\u003c/td>\n\u003ctd>Web, iOS, Android; desktop chỉ qua bản build web trong Electron. macOS native và Mac Catalyst có engine nhưng không có UI trình chỉnh sửa dựng sẵn, và &quot;no standalone Windows application SDK&quot; (không có SDK ứng dụng Windows độc lập).\u003c/td>\n\u003ctd>Chỉ báo giá theo yêu cầu\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://www.banuba.com/video-editor-sdk\" target=\"_blank\" rel=\"noopener\">Banuba Video Editor SDK\u003c/a>\u003c/td>\n\u003ctd>iOS, Android (có wrapper Flutter và React Native). Nó kèm bản build FFmpeg riêng.\u003c/td>\n\u003ctd>Tính giá theo số người dùng hoạt động hằng tháng, chỉ báo giá theo yêu cầu\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://docs.byteplus.com/en/docs/video-editor-sdk/docs-overview\" target=\"_blank\" rel=\"noopener\">BytePlus VE SDK\u003c/a>\u003c/td>\n\u003ctd>iOS, Android. BytePlus nói đây là engine được dùng trong TikTok và CapCut.\u003c/td>\n\u003ctd>Giấy phép theo năm, chỉ báo giá theo yêu cầu\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://www.tencentcloud.com/document/product/1069/39093\" target=\"_blank\" rel=\"noopener\">Tencent Cloud UGSV\u003c/a>\u003c/td>\n\u003ctd>iOS, Android\u003c/td>\n\u003ctd>$1,899 / $9,999 / $49,999 / $79,999 mỗi năm cho mỗi app\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://www.alibabacloud.com/help/en/vod/developer-reference/introduction\" target=\"_blank\" rel=\"noopener\">Alibaba Cloud Short Video SDK\u003c/a>\u003c/td>\n\u003ctd>iOS, Android\u003c/td>\n\u003ctd>CNY 1,800 / 30,000 / 50,000 mỗi năm cho mỗi cặp app\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://en.meishesdk.com/\" target=\"_blank\" rel=\"noopener\">Meishe SDK\u003c/a>\u003c/td>\n\u003ctd>Di động, PC (không nêu hệ điều hành), web, HarmonyOS\u003c/td>\n\u003ctd>Chỉ báo giá theo yêu cầu\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://rendleysdk.com/\" target=\"_blank\" rel=\"noopener\">Rendley SDK\u003c/a>, \u003ca href=\"https://shotstack.io/pricing/\" target=\"_blank\" rel=\"noopener\">Shotstack\u003c/a>\u003c/td>\n\u003ctd>Web / render trên cloud\u003c/td>\n\u003ctd>Shotstack từ $39/tháng\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Mọi SDK di động, trừ IMG.LY, đều dừng ở di động, nên một app bốn nền tảng vẫn cần trình chỉnh sửa desktop của riêng mình.\u003c/p>\n\u003ch2 id=\"9-nên-làm-gì-ba-hướng-đi\">9. Nên làm gì: ba hướng đi\u003c/h2>\n\u003cp>Chọn dựa trên hai điều: giấy phép bạn chấp nhận được, và iOS có bắt buộc phải lên App Store ngay từ ngày đầu hay không.\u003c/p>\n\u003col>\n\u003cli>\u003cstrong>Engine gốc, một UI, một mô hình dự án.\u003c/strong> Đây là hướng ít rủi ro, giấy phép dễ dãi.\u003cul>\n\u003cli>\u003cstrong>UI:\u003c/strong> Flutter, để một codebase bao phủ cả bốn nền tảng.\u003c/li>\n\u003cli>\u003cstrong>Mô hình dự án:\u003c/strong> trung lập với nền tảng, tính thời gian theo tick số nguyên và tương thích OTIO. Mô hình dự án và UI timeline là phần code dùng chung duy nhất.\u003c/li>\n\u003cli>\u003cstrong>Engine render:\u003c/strong>\u003cul>\n\u003cli>Media3 trên Android và AVFoundation trên iOS và macOS. Bắt đầu từ pro_video_editor (BSD-3), vốn đã làm được cả hai.\u003c/li>\n\u003cli>Trên Windows, thêm FFmpeg bản LGPL với các encoder Media Foundation. Bạn có thể lấy binary dựng sẵn từ các biến thể LGPL của ffmpeg_kit_flutter_new hoặc tự build bằng FFmpegKitNext.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Hiệu ứng:\u003c/strong> dùng chung shader gl-transitions cho mọi backend, và dùng libpag hoặc Lottie cho sticker.\u003c/li>\n\u003cli>\u003cstrong>Phụ đề:\u003c/strong> whisper.cpp hoặc sherpa-onnx cho tiếng Việt.\u003c/li>\n\u003cli>\u003cstrong>Cái giá:\u003c/strong>\u003cul>\n\u003cli>Ba backend render phải giữ cho giống nhau về mặt hình ảnh.\u003c/li>\n\u003cli>Xem trước composition của Media3 vẫn đang ở mức thử nghiệm.\u003c/li>\n\u003cli>Windows tốn công nhất.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Một lõi dùng chung (mô hình của năm 2026).\u003c/strong>\u003cul>\n\u003cli>\u003cstrong>Lõi:\u003c/strong> một lõi Rust (hoặc C++) với compositor wgpu và FFmpeg bản LGPL dùng codec phần cứng. Hoặc mượn các crate engine MIT/Apache của FilmCraft, hoặc làm theo hình mẫu của Concat, Drift và Gyroflow.\u003c/li>\n\u003cli>\u003cstrong>UI:\u003c/strong> Flutter qua flutter_rust_bridge, Slint (miễn phí bản quyền), hoặc Qt QML.\u003c/li>\n\u003cli>\u003cstrong>Lợi ích:\u003c/strong> chỉ một compositor, nên xem trước và xuất file trông giống nhau ở mọi nơi.\u003c/li>\n\u003cli>\u003cstrong>Cái giá:\u003c/strong>\u003cul>\n\u003cli>Phần khó là giải mã phần cứng zero-copy vào texture GPU trên từng nền tảng: MediaCodec, VideoToolbox, D3D11.\u003c/li>\n\u003cli>FilmCraft chưa có đường codec cho di động và vẫn còn là alpha.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Fork nguyên một trình chỉnh sửa.\u003c/strong> Nhanh nhất để có một app chạy được, nhưng app sẽ phải là GPL hoặc AGPL.\u003cul>\n\u003cli>\u003cstrong>Drift:\u003c/strong> Qt, đã có trên Google Play và Microsoft Store. Thiếu iOS, và renderer của nó dùng OpenGL, thứ mà Apple đã deprecated.\u003c/li>\n\u003cli>\u003cstrong>Concat:\u003c/strong> build được cho cả bốn. AGPL của nó có thể được gỡ bỏ bằng cách mua giấy phép thương mại.\u003c/li>\n\u003cli>\u003cstrong>Ràng buộc:\u003c/strong> iOS App Store vẫn có rủi ro pháp lý với code không thuộc sở hữu của bạn.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ol>\n\u003cp>Hướng web (§5) phù hợp cho một phiên bản web hoặc một bản build Electron cho desktop, không phải cho app di động chính. Mua một SDK (§8) giải quyết được phần di động với khoảng $2k–80k mỗi năm nhưng để ngỏ phần desktop.\u003c/p>\n\u003cp>Chưa làm, và nên làm trước khi chọn:\u003c/p>\n\u003cul>\n\u003cli>Cài Drift, Concat, FilmCraft (desktop và web), ClearCut và app ví dụ của pro_video_editor trên một điện thoại Android thật, một iPhone, một PC Windows và một máy Mac.\u003c/li>\n\u003cli>Đo độ mượt khi xem trước với ba layer trở lên và thời gian xuất một clip 1080p dài một phút.\u003c/li>\n\u003c/ul>\n\u003cp>Các nguồn không truy cập được ngày 2026-11-18:\u003c/p>\n\u003cul>\n\u003cli>blender.org (403), nên tình trạng bản cho máy tính bảng của Blender dựa vào tin tức báo chí.\u003c/li>\n\u003cli>Bài Medium &quot;Saying Goodbye to FFmpegKit&quot;, nên lý do ngừng phát triển không được đưa vào.\u003c/li>\n\u003cli>FAQ của Via LA về các app chỉ gọi codec của hệ điều hành (404).\u003c/li>\n\u003c/ul>\n\u003c/article>\n\n\n\u003c/main>\n\u003cfooter>\u003cdiv class=\"wrap\">\u003cspan>Ghi chú gốc: \u003ccode>research/2026-11-18-open-source-cross-platform-video-editor.md\u003c/code>\u003c/span>\u003ca href=\"https://bauloc.github.io/artifact/5lbcr8a0.html\" target=\"_top\">Mục lục nghiên cứu\u003c/a>\u003c/div>\u003c/footer>\n\u003cbutton class=\"totop\" type=\"button\" aria-label=\"Lên đầu trang\" title=\"Lên đầu trang\">\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m18 15-6-6-6 6\"/>\u003c/svg>\u003c/button>\n\u003cscript>\n(function(){var b=document.querySelector('.totop');\nfunction on(){b.classList.toggle('on',window.scrollY>600)}window.addEventListener('scroll',on,{passive:true});on();\nb.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});\nvar toc=document.querySelector('details.toc');if(toc&&matchMedia('(max-width: 640px)').matches)toc.removeAttribute('open');})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n"</script>
-<script>(function () {
-  var frame = document.getElementById('artifact');
-  var block = document.getElementById('artifact-source');
-  if (!frame || !block) return;
-  var source;
-  try {
-    source = JSON.parse(block.textContent);
-  } catch (error) {
-    return;
-  }
-  if (typeof source !== 'string') return;
-  var key = "bauloc:artifact:" + frame.getAttribute('data-id');
-  var saved = null;
-  try {
-    saved = window.localStorage.getItem(key);
-  } catch (error) {}
-  function put(items, name, value) {
-    Object.defineProperty(items, name, { value: value, enumerable: true, writable: true, configurable: true });
-  }
-  function kept() {
-    var items = {};
-    try {
-      var stored = JSON.parse(window.localStorage.getItem(key));
-      if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
-        Object.keys(stored).forEach(function (name) {
-          if (typeof stored[name] === 'string') put(items, name, stored[name]);
-        });
-      }
-    } catch (error) {}
-    return items;
-  }
-  window.addEventListener('message', function (event) {
-    var data = event.data;
-    if (event.source !== frame.contentWindow || !data || data.type !== "bauloc:artifact-storage") return;
-    var items;
-    if (data.op === 'clear') {
-      items = {};
-    } else if (typeof data.key !== 'string' || data.key.length > 500000) {
-      return;
-    } else if (data.op === 'remove') {
-      items = kept();
-      delete items[data.key];
-    } else if (data.op === 'set' && typeof data.value === 'string' && data.value.length <= 500000) {
-      items = kept();
-      put(items, data.key, data.value);
-    } else {
-      return;
-    }
-    var json = JSON.stringify(items);
-    if (json.length > 500000) return;
-    try {
-      window.localStorage.setItem(key, json);
-    } catch (error) {}
-  });
-  function literal(text) {
-    if (text === null) return 'null';
-    return JSON.stringify(text).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  }
-  var text = source.charCodeAt(0) === 0xfeff ? source.slice(1) : source;
-  var lead = /^(?:\s|<!-{2}(?:(?!-{2}>)[\s\S])*-{2}>|<\?[^>]*>)*<!doctype[^>]*>/i.exec(text);
-  var at = lead ? lead[0].length : 0;
-  var shim = '<script>(' + "function (saved, served) {\n  var host = window.parent;\n  var mark = \"bauloc:artifact-storage:\";\n  function storage(seed, save) {\n    var items = new Map();\n    if (seed && typeof seed === 'object' && !Array.isArray(seed)) {\n      Object.keys(seed).forEach(function (name) {\n        if (typeof seed[name] === 'string') items.set(name, seed[name]);\n      });\n    }\n    function changed(change, undo) {\n      if (!save) return;\n      var plain = {};\n      items.forEach(function (value, name) {\n        Object.defineProperty(plain, name, { value: value, enumerable: true, writable: true, configurable: true });\n      });\n      var json = JSON.stringify(plain);\n      if (undo && json.length > 500000) {\n        undo();\n        throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');\n      }\n      save(json, change);\n    }\n    var api = {\n      getItem: function (name) {\n        name = String(name);\n        return items.has(name) ? items.get(name) : null;\n      },\n      setItem: function (name, value) {\n        name = String(name);\n        value = String(value);\n        var had = items.has(name);\n        var old = items.get(name);\n        if (had && old === value) return;\n        items.set(name, value);\n        changed({ op: 'set', key: name, value: value }, function () {\n          if (had) items.set(name, old);\n          else items.delete(name);\n        });\n      },\n      removeItem: function (name) {\n        name = String(name);\n        if (items.delete(name)) changed({ op: 'remove', key: name }, null);\n      },\n      clear: function () {\n        if (items.size === 0) return;\n        items.clear();\n        changed({ op: 'clear' }, null);\n      },\n      key: function (index) {\n        var at = Number(index) >>> 0;\n        return at < items.size ? Array.from(items.keys())[at] : null;\n      }\n    };\n    var proto = Object.create(typeof Storage === 'function' ? Storage.prototype : Object.prototype);\n    Object.keys(api).forEach(function (name) {\n      Object.defineProperty(proto, name, { value: api[name], enumerable: true, writable: true, configurable: true });\n    });\n    Object.defineProperty(proto, 'length', {\n      enumerable: true,\n      configurable: true,\n      get: function () {\n        return items.size;\n      }\n    });\n    function isItem(name) {\n      return typeof name === 'string' && items.has(name);\n    }\n    return new Proxy(Object.create(proto), {\n      get: function (target, name, receiver) {\n        return isItem(name) && !(name in proto) ? items.get(name) : Reflect.get(target, name, receiver);\n      },\n      set: function (target, name, value, receiver) {\n        if (typeof name !== 'string') return Reflect.set(target, name, value, receiver);\n        api.setItem(name, value);\n        return true;\n      },\n      has: function (target, name) {\n        return isItem(name) || Reflect.has(target, name);\n      },\n      deleteProperty: function (target, name) {\n        if (!isItem(name)) return Reflect.deleteProperty(target, name);\n        api.removeItem(name);\n        return true;\n      },\n      ownKeys: function (target) {\n        return Array.from(items.keys()).concat(\n          Reflect.ownKeys(target).filter(function (name) {\n            return !isItem(name);\n          })\n        );\n      },\n      getOwnPropertyDescriptor: function (target, name) {\n        if (!isItem(name)) return Reflect.getOwnPropertyDescriptor(target, name);\n        return { value: items.get(name), writable: true, enumerable: true, configurable: true };\n      },\n      defineProperty: function (target, name, descriptor) {\n        if (typeof name !== 'string' || !('value' in descriptor)) {\n          return Reflect.defineProperty(target, name, descriptor);\n        }\n        api.setItem(name, descriptor.value);\n        return true;\n      }\n    });\n  }\n  function install(object, name, value) {\n    try {\n      Object.defineProperty(object, name, {\n        enumerable: true,\n        configurable: true,\n        get: function () {\n          return value;\n        }\n      });\n    } catch (error) {}\n  }\n  function parsed(text) {\n    try {\n      var value = typeof text === 'string' ? JSON.parse(text) : null;\n      return value && typeof value === 'object' && !Array.isArray(value) ? value : null;\n    } catch (error) {\n      return null;\n    }\n  }\n  function nameProperty() {\n    try {\n      for (var object = window; object; object = Object.getPrototypeOf(object)) {\n        var found = Object.getOwnPropertyDescriptor(object, 'name');\n        if (found) return found.get && found.set ? found : null;\n      }\n    } catch (error) {}\n    return null;\n  }\n  var named = served ? nameProperty() : null;\n  function frameName() {\n    try {\n      var value = named ? named.get.call(window) : window.name;\n      return typeof value === 'string' ? value : '';\n    } catch (error) {\n      return '';\n    }\n  }\n  function mirror(text) {\n    try {\n      if (named) named.set.call(window, text);\n      else window.name = text;\n    } catch (error) {}\n  }\n  var current = served ? frameName() : '';\n  var mirrored = current.indexOf(mark) === 0 ? current.slice(mark.length) : null;\n  if (named) {\n    var own = mirrored === null ? current : '';\n    try {\n      Object.defineProperty(window, 'name', {\n        enumerable: true,\n        configurable: true,\n        get: function () {\n          return own;\n        },\n        set: function (value) {\n          own = String(value);\n        }\n      });\n    } catch (error) {}\n  }\n  install(window, 'localStorage', storage(parsed(mirrored) || parsed(saved), function (items, change) {\n    if (!served) return;\n    mirror(mark + items);\n    if (!host || host === window) return;\n    try {\n      host.postMessage(Object.assign({ type: \"bauloc:artifact-storage\" }, change), '*');\n    } catch (error) {}\n  }));\n  install(window, 'sessionStorage', storage(null, null));\n  var jar = new Map();\n  try {\n    Object.defineProperty(document, 'cookie', {\n      enumerable: true,\n      configurable: true,\n      get: function () {\n        var pairs = [];\n        jar.forEach(function (value, name) {\n          pairs.push(name ? name + '=' + value : value);\n        });\n        return pairs.join('; ');\n      },\n      set: function (text) {\n        var parts = String(text).split(';');\n        var pair = parts.shift();\n        var at = pair.indexOf('=');\n        var name = at < 0 ? '' : pair.slice(0, at).trim();\n        var value = (at < 0 ? pair : pair.slice(at + 1)).trim();\n        var expired = parts.some(function (part) {\n          var attribute = /^\\s*(max-age|expires)\\s*=\\s*(.*?)\\s*$/i.exec(part);\n          if (!attribute) return false;\n          if (attribute[1].toLowerCase() === 'max-age') {\n            return /^-?\\d+$/.test(attribute[2]) && Number(attribute[2]) <= 0;\n          }\n          var when = Date.parse(attribute[2]);\n          return !isNaN(when) && when <= Date.now();\n        });\n        if (expired) jar.delete(name);\n        else jar.set(name, value);\n      }\n    });\n  } catch (error) {}\n  try {\n    var getAttribute = Element.prototype.getAttribute;\n    var hasAttribute = Element.prototype.hasAttribute;\n    var setAttribute = Element.prototype.setAttribute;\n    var findBase = Document.prototype.querySelector;\n    var formAction = Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'action').get;\n    var away = served ? '_top' : '_blank';\n    var targetOf = function (element, name) {\n      if (hasAttribute.call(element, name)) return getAttribute.call(element, name) || '';\n      var base = findBase.call(document, 'base[target]');\n      return (base && getAttribute.call(base, 'target')) || '';\n    };\n    var staysInFrame = function (target) {\n      target = target.toLowerCase();\n      return target === '' || target === '_self';\n    };\n    var address = function (value) {\n      try {\n        return value ? new URL(value, document.baseURI).href : '';\n      } catch (error) {\n        return '';\n      }\n    };\n    window.addEventListener('click', function (event) {\n      if (event.defaultPrevented || event.button !== 0) return;\n      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;\n      var path = event.composedPath ? event.composedPath() : [];\n      var link = null;\n      for (var i = 0; i < path.length && !link; i++) {\n        if (path[i].localName === 'a' && path[i].hasAttribute('href')) link = path[i];\n      }\n      if (!link || !staysInFrame(targetOf(link, 'target'))) return;\n      var href = link.getAttribute('href');\n      if (href.charAt(0) === '#') {\n        event.preventDefault();\n        location.hash = href;\n      } else if (typeof link.href === 'string' && /^https?:/i.test(link.href)) {\n        link.setAttribute('target', away);\n      }\n    });\n    window.addEventListener('submit', function (event) {\n      var form = event.target;\n      if (event.defaultPrevented || !(form instanceof HTMLFormElement)) return;\n      var button = event.submitter || null;\n      var byButton = button !== null && hasAttribute.call(button, 'formtarget');\n      var target = byButton ? getAttribute.call(button, 'formtarget') || '' : targetOf(form, 'target');\n      if (!staysInFrame(target)) return;\n      var action = button !== null && hasAttribute.call(button, 'formaction') ? address(getAttribute.call(button, 'formaction')) : formAction.call(form);\n      if (typeof action !== 'string' || !/^https?:/i.test(action)) return;\n      if (byButton) setAttribute.call(button, 'formtarget', away);\n      else setAttribute.call(form, 'target', away);\n    });\n  } catch (error) {}\n}" + ')(' + literal(saved) + ', true)</' + 'script>';
-  frame.srcdoc = text.slice(0, at) + shim + text.slice(at);
-  frame.focus();
-})();</script>
+<body id="top">
+<header class="hero"><div class="wrap">
+<a class="crumb" href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Mục lục nghiên cứu</a>
+<p class="eyebrow">Ghi chú nghiên cứu</p>
+<h1>Mã nguồn mở cho một ứng dụng chỉnh sửa video trên Android, iOS, Windows và macOS</h1>
+<ul class="chips"><li class="chip">Chỉnh sửa video</li><li class="chip">Mã nguồn mở</li><li class="chip">Đa nền tảng</li><li class="chip">Giấy phép phần mềm</li></ul>
+<div class="meta">
+<div><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Bắt đầu <b>09:52 · Thứ Tư, 18/11/2026</b></div>
+
+<div><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Khoảng <b>33 phút</b> đọc</div>
+</div>
+</div></header>
+<main class="wrap">
+<section class="card idea"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Ý tưởng ban đầu</h2><p>Chúng tôi muốn làm một trình chỉnh sửa video kiểu CapCut (cắt và tách clip, timeline nhiều track, chữ và sticker, chuyển cảnh, bộ lọc, âm thanh, xuất file) chạy trên Android, iOS, Windows và macOS. Có những dự án mã nguồn mở nào để fork, xây dựng tiếp hoặc học hỏi?</p></section>
+<section class="card answer"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> Kết luận nhanh</h2><p>Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng: Shotcut, Kdenlive và OpenShot chỉ chạy desktop, còn các dự án năm 2026 như Drift, Concat và FilmCraft mới vài tháng tuổi và mỗi dự án về cơ bản chỉ có một lập trình viên chính. Với app riêng có hai mô hình đã được chứng minh: engine gốc của từng nền tảng (Media3, AVFoundation, FFmpeg bản LGPL trên Windows) đặt sau một mô hình dự án chung, hoặc một lõi Rust/C++ dùng chung trên wgpu và FFmpeg. Cần quyết định giấy phép trước tiên, vì code GPL/AGPL chỉ tái sử dụng được khi app cũng mở mã theo cùng giấy phép, và phát hành code GPL của người khác trên App Store vẫn gây tranh cãi pháp lý.</p></section>
+<details class="toc" open><summary><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg> Mục lục bài</summary><ol><li><a href="#1-các-trình-chỉnh-sửa-đã-chạy-được-trên-vài-trong-bốn-nền-tảng">1. Các trình chỉnh sửa đã chạy được trên vài trong bốn nền tảng</a></li><li><a href="#2-các-trình-chỉnh-sửa-desktop-lâu-đời-chỉ-để-tham-khảo">2. Các trình chỉnh sửa desktop lâu đời: chỉ để tham khảo</a></li><li><a href="#3-engine">3. Engine</a><ul><li><a href="#3a-engine-gốc-trên-từng-nền-tảng">3a. Engine gốc trên từng nền tảng</a></li><li><a href="#3b-các-lõi-đa-nền-tảng-dùng-chung">3b. Các lõi đa nền tảng dùng chung</a></li></ul></li><li><a href="#4-các-hướng-làm-ui-đa-nền-tảng">4. Các hướng làm UI đa nền tảng</a></li><li><a href="#5-hướng-web-trình-chỉnh-sửa-web-bên-trong-một-vỏ-native">5. Hướng web: trình chỉnh sửa web bên trong một vỏ native</a></li><li><a href="#6-các-khối-dựng-sẵn-cho-tính-năng-kiểu-capcut">6. Các khối dựng sẵn cho tính năng kiểu CapCut</a></li><li><a href="#7-giấy-phép-kho-ứng-dụng-và-bằng-sáng-chế-codec">7. Giấy phép, kho ứng dụng và bằng sáng chế codec</a></li><li><a href="#8-các-sdk-thương-mại-để-làm-mốc-so-sánh">8. Các SDK thương mại, để làm mốc so sánh</a></li><li><a href="#9-nên-làm-gì-ba-hướng-đi">9. Nên làm gì: ba hướng đi</a></li></ol></details>
+<article class="prose"><p><strong>Câu hỏi.</strong> Chúng tôi muốn làm một trình chỉnh sửa video kiểu CapCut (cắt và tách clip, timeline nhiều track, chữ và sticker, chuyển cảnh, bộ lọc, âm thanh, xuất file) chạy trên Android, iOS, Windows và macOS. Có những dự án mã nguồn mở nào để fork, xây dựng tiếp hoặc học hỏi?</p>
+<p><strong>Trả lời.</strong> Hiện chưa có trình chỉnh sửa mã nguồn mở trưởng thành nào chạy trên cả bốn nền tảng.</p>
+<ul>
+<li><strong>Các trình chỉnh sửa lâu đời chỉ chạy trên desktop.</strong> Shotcut, Kdenlive và OpenShot dùng GPL và không có kế hoạch làm bản di động.</li>
+<li><strong>Một làn sóng dự án năm 2026 đã tiến gần, nhưng chúng mới vài tháng tuổi và về cơ bản mỗi dự án chỉ có một lập trình viên chính:</strong><ul>
+<li><strong>Drift</strong>: GPL-3.0, Qt 6. Chạy trên Windows, macOS, Linux và Android (có trên Google Play). Không có iOS.</li>
+<li><strong>Concat</strong>: AGPL-3.0, hoặc giấy phép thương mại trả phí. Chạy trên cả bốn, nhưng iOS chỉ cài được bằng sideload.</li>
+<li><strong>FilmCraft</strong>: một engine Rust MIT/Apache cho desktop và web. Có một bản port Android do cộng đồng làm và không có iOS.</li>
+</ul>
+</li>
+<li><strong>Với app của riêng bạn, có hai mô hình đã được chứng minh:</strong><ul>
+<li><strong>Engine gốc của từng nền tảng, đặt sau một mô hình dự án chung.</strong> Media3 trên Android, AVFoundation trên iOS và macOS, và FFmpeg bản LGPL cùng các encoder của Windows trên Windows.</li>
+<li><strong>Một lõi Rust hoặc C++ dùng chung</strong>, xây trên wgpu (một API GPU đa nền tảng) và FFmpeg.</li>
+</ul>
+</li>
+<li><strong>Quyết định giấy phép trước tiên.</strong> Bạn chỉ có thể tái sử dụng code GPL hoặc AGPL nếu app của bạn cũng là mã nguồn mở theo cùng giấy phép đó. Việc phát hành code GPL không thuộc sở hữu của bạn trên App Store của Apple vẫn đang gây tranh cãi về mặt pháp lý.</li>
+</ul>
+<p>Mọi dữ kiện được kiểm tra ngày 2026-11-18 trừ khi dòng đó ghi khác. Số sao GitHub, ngày tạo và ngày push cuối cùng lấy từ <code>gh api repos/OWNER/REPO</code> vào hôm đó. Nghiên cứu gồm một lượt rà soát từ sáu góc độ, tiếp theo là một lượt kiểm chứng độc lập từng hàng, rồi một lượt rà soát độ đầy đủ. Các chỉnh sửa từ lượt kiểm chứng đã được đưa vào.</p>
+<ul>
+<li><a href="#1-các-trình-chỉnh-sửa-đã-chạy-được-trên-vài-trong-bốn-nền-tảng">1. Các trình chỉnh sửa đã chạy được trên vài trong bốn nền tảng</a></li>
+<li><a href="#2-các-trình-chỉnh-sửa-desktop-lâu-đời-chỉ-để-tham-khảo">2. Các trình chỉnh sửa desktop lâu đời: chỉ để tham khảo</a></li>
+<li><a href="#3-engine">3. Engine</a></li>
+<li><a href="#4-các-hướng-làm-ui-đa-nền-tảng">4. Các hướng làm UI đa nền tảng</a></li>
+<li><a href="#5-hướng-web-trình-chỉnh-sửa-web-bên-trong-một-vỏ-native">5. Hướng web: trình chỉnh sửa web bên trong một vỏ native</a></li>
+<li><a href="#6-các-khối-dựng-sẵn-cho-tính-năng-kiểu-capcut">6. Các khối dựng sẵn cho tính năng kiểu CapCut</a></li>
+<li><a href="#7-giấy-phép-kho-ứng-dụng-và-bằng-sáng-chế-codec">7. Giấy phép, kho ứng dụng và bằng sáng chế codec</a></li>
+<li><a href="#8-các-sdk-thương-mại-để-làm-mốc-so-sánh">8. Các SDK thương mại, để làm mốc so sánh</a></li>
+<li><a href="#9-nên-làm-gì-ba-hướng-đi">9. Nên làm gì: ba hướng đi</a></li>
+</ul>
+<h2 id="1-các-trình-chỉnh-sửa-đã-chạy-được-trên-vài-trong-bốn-nền-tảng">1. Các trình chỉnh sửa đã chạy được trên vài trong bốn nền tảng</h2>
+<p>Đây là những trình chỉnh sửa mã nguồn mở duy nhất tìm được vượt ra ngoài desktop hoặc ra ngoài một nền tảng. Gần như tất cả đều ra đời năm 2026. Một số tăng sao nhanh bất thường: Concat có 18k trong chưa đầy ba tháng, FilmCraft 18.5k trong bảy tuần, OpenCut 98.8k. Hãy hiểu đó là sự chú ý, không phải chất lượng đã được chứng minh. Không dự án nào được cài hay chạy thử trên thiết bị cho ghi chú này.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Nền tảng có bản build thật</th>
+<th>Giấy phép</th>
+<th>Stack</th>
+<th>Tuổi và tình trạng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/CutWire-Studios/Drift" target="_blank" rel="noopener">Drift</a></td>
+<td>Windows, macOS, Linux, Android (<a href="https://play.google.com/store/apps/details?id=org.cutwire.drift" target="_blank" rel="noopener">Google Play</a>, <a href="https://apps.microsoft.com/detail/9PHHBZ07FRSZ" target="_blank" rel="noopener">Microsoft Store</a>, Flathub). Không có iOS.</td>
+<td>GPL-3.0</td>
+<td>C++20, UI Qt 6 QML, compositor riêng dùng chung cho xem trước và xuất file, FFmpeg, Skia cho chữ, hình khối và Lottie, OpenGL</td>
+<td>Tạo ngày 2026-07-07. v0.9.2 ngày 2026-11-14. 2,450 sao. Chủ yếu do một lập trình viên làm.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jub0t/Concat" target="_blank" rel="noopener">Concat</a></td>
+<td>Windows, macOS, Linux, APK Android, IPA iOS/iPadOS (<a href="https://github.com/jub0t/Concat/releases/tag/v0.2.11" target="_blank" rel="noopener">asset của v0.2.11</a>). iOS được sideload, không có trên App Store.</td>
+<td>AGPL-3.0-or-later, hoặc giấy phép thương mại trả phí</td>
+<td>Rust, UI Slint, wgpu, FFmpeg, ONNX Runtime, whisper.cpp</td>
+<td>Tạo ngày 2026-08-25. v0.2.11 ngày 2026-11-13. 18,421 sao. Beta, về cơ bản do một lập trình viên làm.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/storytold/filmcraft" target="_blank" rel="noopener">FilmCraft</a></td>
+<td>Windows, macOS, Linux, FreeBSD, web (WASM). Không có bản build di động riêng.</td>
+<td>MIT OR Apache-2.0. README nói nó không chứa code GPL hay LGPL nào.</td>
+<td>Thuần Rust: codec tự viết (không dùng FFmpeg), compositor wgpu, UI egui nằm trong một crate có thể thay thế</td>
+<td>Tạo ngày 2026-09-30. v0.20.1 ngày 2026-11-12. 18,504 sao. Alpha; tự đánh giá là &quot;~56% ready for real work&quot; (sẵn sàng ~56% cho công việc thật).</td>
+</tr>
+<tr>
+<td><a href="https://github.com/artcraft-android/filmcraft-android" target="_blank" rel="noopener">filmcraft-android</a></td>
+<td>Android (APK beta)</td>
+<td>MIT OR Apache-2.0</td>
+<td>Engine Rust của FilmCraft với UI Kotlin/Compose</td>
+<td>Tạo ngày 2026-10-14. Tự nhận là bản làm lại app Android của Adobe Premiere, một rủi ro về nhãn hiệu.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/artcraft-android/capcraft-android" target="_blank" rel="noopener">capcraft-android</a></td>
+<td>Android (APK beta)</td>
+<td>AGPL-3.0-or-later</td>
+<td>Engine của Concat, Kotlin/Compose, FFmpeg, sherpa-onnx</td>
+<td>Tạo ngày 2026-10-18. Tự nhận là &quot;reimplementation of the CapCut android app&quot; (bản làm lại app CapCut trên Android) (rủi ro nhãn hiệu). Gần với CapCut nhất về tính năng trên điện thoại.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mlm-games/miniter" target="_blank" rel="noopener">Miniter</a></td>
+<td>Android, Windows, macOS, Linux (cũng có trên F-Droid). Không có iOS.</td>
+<td>GPL-3.0</td>
+<td>UI Compose Multiplatform, lõi Rust, codec phần cứng trừ trên Windows</td>
+<td>Tạo ngày 2026-02-25. 96 sao. Tác giả nói nó chủ yếu ở chế độ bảo trì.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/SysAdminDoc/ClearCut" target="_blank" rel="noopener">ClearCut</a></td>
+<td>Chỉ Android</td>
+<td>MIT</td>
+<td>Kotlin, Compose, Media3, GLSL tự viết, FFmpegKitNext làm phương án dự phòng</td>
+<td>Tạo ngày 2026-03-16. 124 sao. Trình chỉnh sửa MIT trên Media3 đầy đủ nhất: 37 chuyển cảnh, keyframe, LUT, phụ đề, undo. Chuyển cảnh không hiện khi xem trước trực tiếp, chỉ có khi xuất file.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Augani/openreel-video" target="_blank" rel="noopener">OpenReel Video</a></td>
+<td>Web, cộng thêm Electron cho Windows, macOS và Linux (alpha)</td>
+<td>MIT, nhưng nạp lõi ffmpeg.wasm GPL-2.0+ làm phương án dự phòng</td>
+<td>Web stack, WebCodecs, FFmpeg native trong bản build Electron</td>
+<td>Tạo ngày 2026-01-19. 5,685 sao.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/AIEraDev/Clypra" target="_blank" rel="noopener">Clypra</a></td>
+<td>Windows, macOS, Linux. README tuyên bố hỗ trợ iOS và Android qua Capacitor, nhưng không có bản build di động nào được phát hành.</td>
+<td>MIT</td>
+<td>Tauri v2, React, Rust với FFmpeg</td>
+<td>3,369 sao, v1.6.6 ngày 2026-11-17</td>
+</tr>
+<tr>
+<td><a href="https://github.com/b-editor/beutl" target="_blank" rel="noopener">Beutl</a></td>
+<td>Windows, macOS, Linux</td>
+<td>MIT. Tiến trình worker FFmpeg tách riêng là GPL-3.0 và giao tiếp với app qua IPC.</td>
+<td>.NET, Avalonia, Vulkan</td>
+<td>Có từ 2020. 1,248 sao. v2.0.0-preview.13.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenCut-app/OpenCut" target="_blank" rel="noopener">OpenCut</a></td>
+<td>Chỉ web. Trình chỉnh sửa dùng được là <a href="https://github.com/opencut-app/opencut-classic" target="_blank" rel="noopener">repo classic đã được lưu trữ</a> (lưu trữ ngày 2026-05-17), vẫn đang chạy tại opencut.app.</td>
+<td>MIT</td>
+<td>Đang được viết lại với lõi Rust &quot;for desktop, mobile and browser&quot; (cho desktop, di động và trình duyệt). App desktop là một vỏ GPUI chưa có tính năng nào.</td>
+<td>98,776 sao. Commit cuối ngày 2026-09-24, nên bản viết lại đã im ắng tám tuần.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gyroflow/gyroflow" target="_blank" rel="noopener">Gyroflow</a></td>
+<td>Windows, macOS, Linux, Android, và iOS/Mac App Store (mã listing 6447994244)</td>
+<td>GPL-3.0</td>
+<td>Lõi Rust, UI Qt QML, wgpu, ffmpeg-next</td>
+<td>Là công cụ chống rung, không phải trình chỉnh sửa. Được đưa vào vì nó chứng minh một codebase Rust + Qt có thể phát hành trên cả năm nền tảng, kể cả App Store. Các tác giả nắm bản quyền, điều mà một bản fork sẽ không có.</td>
+</tr>
+</tbody></table>
+</div><p>Điều này có nghĩa là:</p>
+<ul>
+<li><strong>Nếu muốn sớm phát hành trên cả bốn nền tảng và chấp nhận mở mã nguồn:</strong> fork Drift (thiếu iOS) hoặc Concat (iOS không có trên App Store) là đường ngắn nhất.</li>
+<li><strong>Với app mã nguồn đóng:</strong> chỉ FilmCraft (MIT/Apache) và ClearCut (MIT, chỉ Android) là tái sử dụng tự do được. Concat có bán giấy phép thương mại.</li>
+<li><strong>Độ tin cậy:</strong> không thứ gì trong mục này có thành tích lâu dài. Hãy đọc code và chạy các bản build trên thiết bị thật trước khi đặt cược vào bất kỳ dự án nào.</li>
+</ul>
+<h2 id="2-các-trình-chỉnh-sửa-desktop-lâu-đời-chỉ-để-tham-khảo">2. Các trình chỉnh sửa desktop lâu đời: chỉ để tham khảo</h2>
+<p>Không trình chỉnh sửa lâu đời nào có bản build Android hay iOS chính thức, và không cái nào có kế hoạch làm.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Nền tảng</th>
+<th>Giấy phép</th>
+<th>Engine và UI</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/mltframework/shotcut" target="_blank" rel="noopener">Shotcut</a></td>
+<td>Windows, macOS, Linux</td>
+<td>GPL-3.0</td>
+<td>Engine MLT, Qt 6 Widgets + QML</td>
+<td>v26.11.15 ngày 2026-11-16, phát triển rất tích cực. Ngày 2024-01-17 dự án <a href="https://forum.shotcut.org/t/was-a-version-of-the-application-ever-recently-considered-for-android-devices/42534" target="_blank" rel="noopener">đã nói</a> &quot;We are not currently working on mobile UIs&quot; (Hiện chúng tôi không làm UI cho di động). Bản di động sẽ &quot;basically useless without end-to-end hardware codec and GPU processing in the engine&quot; (về cơ bản vô dụng nếu engine không có codec phần cứng và xử lý GPU xuyên suốt).</td>
+</tr>
+<tr>
+<td><a href="https://invent.kde.org/multimedia/kdenlive" target="_blank" rel="noopener">Kdenlive</a></td>
+<td>Windows, macOS, Linux</td>
+<td>GPL-3.0</td>
+<td>MLT, Qt 6 + KDE Frameworks 6</td>
+<td>Đang hoạt động (26.08.3). <a href="https://invent.kde.org/multimedia/kdenlive/-/blob/master/.gitlab-ci.yml" target="_blank" rel="noopener">CI</a> không có job Android, và <a href="https://kdenlive.org/roadmap/" target="_blank" rel="noopener">lộ trình</a> không có hạng mục di động nào. Nó phụ thuộc quá nhiều vào KDE Frameworks để có thể port.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenShot/openshot-qt" target="_blank" rel="noopener">OpenShot</a></td>
+<td>Windows, macOS, Linux</td>
+<td>GPL-3.0</td>
+<td>libopenshot, UI Python/PySide6</td>
+<td>Đang hoạt động (v4.1.1). Engine của nó trên thực tế là GPL (xem §3).</td>
+</tr>
+<tr>
+<td><a href="https://github.com/olive-editor/olive" target="_blank" rel="noopener">Olive</a></td>
+<td>Windows, macOS, Linux</td>
+<td>GPL-3.0</td>
+<td>Qt 5, OpenGL, dựa trên node</td>
+<td><strong>Đình trệ.</strong> Code thực sự cuối cùng là từ năm 2023; binary duy nhất là bản nightly 0.2.0 được đăng lại ngày 2024-12-05. Có hai bản tiếp nối không chính thức: <a href="https://github.com/OakVideoEditorCommunity/oak" target="_blank" rel="noopener">Oak</a>, viết lại bằng Rust (v0.5.2-alpha, 2026-10-25), và <a href="https://github.com/baptisterajaut/amber" target="_blank" rel="noopener">Amber</a>, Olive 0.1 trên Qt 6 RHI.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jliljebl/flowblade" target="_blank" rel="noopener">Flowblade</a></td>
+<td>Chỉ Linux</td>
+<td>GPL-3.0</td>
+<td>MLT, Python + GTK 3</td>
+<td>Đang hoạt động</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.gnome.org/GNOME/pitivi" target="_blank" rel="noopener">Pitivi</a></td>
+<td>Chỉ Linux</td>
+<td>LGPL-2.1+</td>
+<td>GStreamer Editing Services (GES), Python + GTK 3</td>
+<td>Không có bản phát hành nào kể từ 2023.03. Engine GES của nó mới là phần hữu ích (xem §3).</td>
+</tr>
+<tr>
+<td><a href="https://projects.blender.org/blender/blender" target="_blank" rel="noopener">Blender VSE</a></td>
+<td>Windows, macOS, Linux</td>
+<td>GPL-2.0+</td>
+<td>Một phần của Blender</td>
+<td>Bản port cho iPad công bố tháng 7 năm 2025 đã bị tạm dừng vào tháng 1 năm 2026 (<a href="https://www.macrumors.com/2026/02/27/blender-ipad-pro-app-development-halted/" target="_blank" rel="noopener">MacRumors</a>). Một bản build cho máy tính bảng Android được trình diễn vào tháng 9 năm 2026, nhắm tới nửa đầu năm 2027 (<a href="https://9to5google.com/2026/09/30/blender-android-app-2027/" target="_blank" rel="noopener">9to5Google</a>).</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mifi/lossless-cut" target="_blank" rel="noopener">LosslessCut</a></td>
+<td>Windows, macOS, Linux (cũng có trên Mac App Store và Microsoft Store)</td>
+<td>GPL-2.0</td>
+<td>Electron + FFmpeg</td>
+<td>46k sao. Tham khảo tốt cho tính năng &quot;cắt nhanh&quot; (quick trim) có nhận biết keyframe, không cần mã hoá lại.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NatronGitHub/Natron" target="_blank" rel="noopener">Natron</a>, <a href="https://github.com/mean00/avidemux2" target="_blank" rel="noopener">Avidemux</a>, <a href="https://cinelerra-gg.org/" target="_blank" rel="noopener">Cinelerra-GG</a>, <a href="https://github.com/salsaman/LiVES" target="_blank" rel="noopener">LiVES</a></td>
+<td>Desktop</td>
+<td>GPL</td>
+<td>—</td>
+<td>Chỉ để lấy ý tưởng. LiVES không có commit nào kể từ 2024-08.</td>
+</tr>
+</tbody></table>
+</div><h2 id="3-engine">3. Engine</h2>
+<h3 id="3a-engine-gốc-trên-từng-nền-tảng">3a. Engine gốc trên từng nền tảng</h3>
+<p>Đây là thứ mà hầu hết các trình chỉnh sửa di động mới đều dùng. Nó cho bạn codec phần cứng, H.264 và HEVC có giấy phép đi kèm hệ điều hành, và điều khoản giấy phép dễ dãi (permissive). Bạn tự xây timeline, hiệu ứng, chữ và chuyển cảnh.</p>
+<p><strong>Android: <a href="https://github.com/androidx/media" target="_blank" rel="noopener">Jetpack Media3</a> Transformer, Composition và CompositionPlayer</strong> (Apache-2.0, v1.11.1, 2026-09-11)</p>
+<p>Những gì nó cho bạn:</p>
+<ul>
+<li><strong>Một mô hình timeline.</strong> Một <code>Composition</code> chứa các <code>EditedMediaItemSequence</code>. Google <a href="https://developer.android.com/media/media3/transformer/composition" target="_blank" rel="noopener">mô tả</a> chúng là &quot;similar to a track or layer in a multi-track video editing timeline&quot; (tương tự một track hay layer trong timeline chỉnh sửa video nhiều track).</li>
+<li><strong>Một nguồn duy nhất cho xem trước và xuất file.</strong> Cùng một Composition điều khiển <code>CompositionPlayer</code> để xem trước và <code>Transformer</code> để xuất file.</li>
+<li><strong>Các thao tác chỉnh sửa:</strong> cắt, tốc độ theo từng clip (giữ nguyên cao độ từ bản 1.11), trộn âm thanh, LUT, crop, màu, làm mờ, chữ, overlay bitmap và Lottie.</li>
+<li><strong>Codec và đầu ra:</strong> codec phần cứng MediaCodec, đầu ra MP4, HDR trên API 33+.</li>
+</ul>
+<p>Những gì bạn phải tự xây:</p>
+<ul>
+<li><strong>Chuyển cảnh.</strong> Crossfade được liệt kê là <a href="https://developer.android.com/media/media3/transformer/composition" target="_blank" rel="noopener">không hỗ trợ</a>. Cách lách của nhóm Media3 là các sequence chồng lên nhau cộng một compositor tự viết (<a href="https://github.com/androidx/media/issues/2376#issuecomment-2845050214" target="_blank" rel="noopener">issue #2376</a>).</li>
+<li><strong>Phần còn lại của trình chỉnh sửa:</strong> animation theo keyframe, sticker động (GIF chỉ giải mã ra một khung hình), blend mode thực thụ, phát ngược, cùng mô hình dự án, UI timeline và undo.</li>
+</ul>
+<p>Rủi ro:</p>
+<ul>
+<li>Transformer là <code>@UnstableApi</code>, còn CompositionPlayer là <code>@ExperimentalApi</code>, vẫn ở giai đoạn &quot;early preview&quot; (bản xem trước sớm) (<a href="https://developer.android.com/media/media3/transformer/compositionplayer" target="_blank" rel="noopener">tài liệu</a>).</li>
+<li>Xem trước nhiều layer vẫn còn các lỗi đang mở được báo trong tháng 11 năm 2026: <a href="https://github.com/androidx/media/issues/3541" target="_blank" rel="noopener">#3541</a>, <a href="https://github.com/androidx/media/issues/3542" target="_blank" rel="noopener">#3542</a> và <a href="https://github.com/androidx/media/issues/3533" target="_blank" rel="noopener">#3533</a>.</li>
+</ul>
+<p>Tham khảo:</p>
+<ul>
+<li><a href="https://github.com/android/socialite" target="_blank" rel="noopener">SociaLite</a> (Apache-2.0) là mẫu của chính Google về một màn hình chỉnh sửa trên CompositionPlayer và Transformer.</li>
+<li><a href="https://github.com/devhyper/open-video-editor" target="_blank" rel="noopener">Open Video Editor</a> (GPL-3.0) là một ví dụ nhỏ cho một clip; code của nó đã đóng băng từ 2024-09.</li>
+<li><a href="https://github.com/linkedin/LiTr" target="_blank" rel="noopener">LiTr</a> (BSD-2) là một bộ chuyển mã MediaCodec + GL đời cũ hơn, có 40 bộ lọc.</li>
+</ul>
+<p><strong>iOS và macOS: <a href="https://developer.apple.com/documentation/avfoundation/avmutablecomposition" target="_blank" rel="noopener">AVFoundation</a></strong> (SDK của Apple, miễn phí, mã nguồn đóng)</p>
+<p>Những gì nó cho bạn:</p>
+<ul>
+<li><strong>Chỉnh sửa và xem trước.</strong> <code>AVMutableComposition</code> làm được chèn, xoá và co giãn trên nhiều track, đủ cho cắt, tách, ghép và đổi tốc độ. Compositor có sẵn xử lý các đường chuyển (ramp) transform, opacity và crop, còn <code>AVAudioMix</code> xử lý đường chuyển âm lượng. AVPlayer phát composition theo thời gian thực.</li>
+<li><strong>Xuất file.</strong> Xuất bằng phần cứng qua VideoToolbox với các preset lên tới HEVC 7680×4320, cùng thumbnail.</li>
+</ul>
+<p>Ưu điểm then chốt là một compositor dùng ở mọi nơi:</p>
+<ul>
+<li>Một compositor <code>AVVideoCompositing</code> tự viết duy nhất được dùng cho xem trước, xuất file và thumbnail, nên cả ba render giống hệt nhau.</li>
+<li>Mọi trình chỉnh sửa mã nguồn mở gần đây trên nền Apple đều dùng thiết kế này: <a href="https://github.com/palmier-io/palmier-pro/blob/last-gpl-source/Sources/PalmierPro/Compositing/CustomVideoCompositor.swift" target="_blank" rel="noopener">Palmier Pro</a>, <a href="https://github.com/dongnguyenvie/BashCut/blob/main/docs/specs/03-architecture.md" target="_blank" rel="noopener">BashCut</a> (MIT, có tài liệu kiến trúc viết tốt) và <a href="https://github.com/antirez/YouRecApp" target="_blank" rel="noopener">YouRec</a> (MIT, có trên App Store).</li>
+</ul>
+<p>Những gì bạn phải tự xây:</p>
+<ul>
+<li>Compositor hiệu ứng bằng Core Image hoặc Metal.</li>
+<li>Chữ và sticker khớp nhau giữa xem trước và xuất file. <code>AVVideoCompositionCoreAnimationTool</code> chỉ dùng cho xuất file (<a href="https://developer.apple.com/documentation/avfoundation/avvideocomposition/animationtool" target="_blank" rel="noopener">tài liệu</a>), nên hãy vẽ chữ bên trong compositor.</li>
+<li>Keyframe, proxy, dạng sóng âm thanh (waveform) và mô hình dự án.</li>
+</ul>
+<p>Ngừng hỗ trợ (deprecation):</p>
+<ul>
+<li>Trong SDK iOS/macOS 26, chỉ các lớp <em>video-composition</em> dạng mutable bị deprecated: <code>AVMutableVideoComposition</code> và các lớp instruction của nó. Chúng được thay bằng <code>AVVideoComposition.Configuration</code>, và <a href="https://developer.apple.com/documentation/avfoundation/processing-spatial-video-with-a-custom-video-compositor" target="_blank" rel="noopener">mẫu compositor cho video không gian</a> của Apple là khuôn mẫu hiện đại.</li>
+<li>Bản thân <code>AVMutableComposition</code> không bị deprecated.</li>
+</ul>
+<p>Các thư viện cũ hơn:</p>
+<ul>
+<li>Giờ chỉ còn là thiết kế để tham khảo: <a href="https://github.com/ruanjx/VideoLab" target="_blank" rel="noopener">VideoLab</a> và <a href="https://github.com/VideoFlint/Cabbage" target="_blank" rel="noopener">Cabbage</a> (MIT, cả hai cập nhật lần cuối năm 2022), và <a href="https://github.com/MetalPetal/MetalPetal" target="_blank" rel="noopener">MetalPetal</a> (MIT, 2023).</li>
+<li><a href="https://github.com/yangKJ/Harbeth" target="_blank" rel="noopener">Harbeth</a> (MIT, đang hoạt động) là thư viện bộ lọc Metal còn được bảo trì.</li>
+</ul>
+<p><strong>Windows: không có câu trả lời duy nhất.</strong> Có hai lựa chọn:</p>
+<ul>
+<li><strong><a href="https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/media-compositions-and-editing" target="_blank" rel="noopener"><code>Windows.Media.Editing.MediaComposition</code></a>:</strong> một API chỉnh sửa WinRT dựa trên codec của hệ điều hành, được bảo trì chậm chạp.</li>
+<li><strong>FFmpeg bản LGPL với các encoder phần cứng Media Foundation và D3D12.</strong> Đây là cách hầu hết app đa nền tảng làm; xem 3b.</li>
+</ul>
+<p>Cái giá của hướng này là ba backend render (Media3, AVFoundation, FFmpeg). Mỗi backend cần hiệu ứng, chữ và chuyển cảnh riêng, nên tài sản dùng chung chủ yếu là một mô hình dự án trung lập với nền tảng. Ngay cả trên một nền tảng, xem trước và xuất file cũng có thể khác nhau:</p>
+<ul>
+<li>Một app Media3 chỉ có một clip thì có xem trước và xuất file giống hệt nhau mà không tốn công.</li>
+<li>App Media3 nhiều track thì không, vì xem trước và xuất file đi theo hai đường khác nhau. ClearCut hiện cắt cứng khi xem trước ở những chỗ mà bản xuất có render chuyển cảnh. Klipp xem trước các layer phía trên bằng các player riêng.</li>
+</ul>
+<h3 id="3b-các-lõi-đa-nền-tảng-dùng-chung">3b. Các lõi đa nền tảng dùng chung</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Bản build di động chính thức</th>
+<th>Giấy phép</th>
+<th>Mô hình chỉnh sửa</th>
+<th>Đánh giá</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener">FFmpeg</a></td>
+<td>Không; FFmpeg <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">chỉ cung cấp mã nguồn</a>.</td>
+<td>Mặc định là LGPL-2.1+. Trở thành GPL khi dùng <code>--enable-gpl</code> (x264, x265, vid.stab, rubberband…).</td>
+<td>Không có. Nó giải mã, mã hoá, mux và lọc.</td>
+<td>Lớp I/O bên dưới mọi lõi dùng chung. Các wrapper của nó chạm tới phần cứng: MediaCodec, VideoToolbox, Media Foundation, D3D12VA (<a href="https://github.com/FFmpeg/FFmpeg/blob/master/Changelog" target="_blank" rel="noopener">Changelog</a>). Bản mới nhất là 9.0.2, ngày 2026-09-18.</td>
+</tr>
+<tr>
+<td><a href="https://gstreamer.freedesktop.org/download/" target="_blank" rel="noopener">GStreamer</a> + <a href="https://gstreamer.freedesktop.org/documentation/gst-editing-services/index.html" target="_blank" rel="noopener">GES</a></td>
+<td><strong>Có.</strong> Dự án phát hành binary cho Android, iOS/tvOS, Windows và macOS (1.28.x).</td>
+<td>LGPL-2.1+</td>
+<td>Có: timeline nhiều track với chuyển cảnh và hiệu ứng</td>
+<td>Engine mở trưởng thành duy nhất có cả lớp chỉnh sửa lẫn binary di động do chính dự án bảo trì. <a href="https://gitlab.freedesktop.org/gstreamer/cerbero/-/raw/main/packages/gstreamer-1.0/gstreamer-1.0.package" target="_blank" rel="noopener">Công thức Cerbero</a> đưa package chỉnh sửa vào mọi target (chưa kiểm tra các archive dựng sẵn). Nhưng không tìm thấy app di động nào đã phát hành dùng GES, và GES không có tài liệu cho Android (<a href="https://gitlab.freedesktop.org/gstreamer/gst-editing-services/-/issues/135" target="_blank" rel="noopener">issue #135</a>).</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mltframework/mlt" target="_blank" rel="noopener">MLT</a></td>
+<td>Không. Android &quot;not supported by the core developers&quot; (không được các lập trình viên lõi hỗ trợ) (<a href="https://github.com/mltframework/mlt/blob/master/NEWS" target="_blank" rel="noopener">NEWS</a>), dù các bản sửa lỗi build Android vẫn tiếp tục được đưa vào (7.42.0). <a href="https://github.com/mltframework/mlt/pull/961" target="_blank" rel="noopener">Krita</a> đóng gói MLT trong app Android của mình để đồng bộ animation.</td>
+<td>Lõi LGPL-2.1. Các module GPL <strong>bật theo mặc định</strong>; hãy build với <code>-DGPL=OFF -DGPL3=OFF</code>.</td>
+<td>Có: engine đằng sau Shotcut và Kdenlive</td>
+<td>Đã được chứng minh trên desktop, chưa được chứng minh trên di động. 7.42.0 (2026-10-03) thêm một module GPU libplacebo (D3D11, Vulkan, OpenGL) bên cạnh Movit vốn chỉ dùng OpenGL.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenShot/libopenshot" target="_blank" rel="noopener">libopenshot</a></td>
+<td>Không</td>
+<td>LGPL-3.0, nhưng nó cần <a href="https://github.com/OpenShot/libopenshot-audio" target="_blank" rel="noopener">libopenshot-audio</a>, vốn là GPL-3.0 hoặc thương mại</td>
+<td>Có</td>
+<td>Trên thực tế là GPL. Chỉ có desktop.</td>
+</tr>
+<tr>
+<td>Engine FilmCraft</td>
+<td>Không có bản build chính thức (chỉ có bản port Android của cộng đồng)</td>
+<td>MIT/Apache</td>
+<td>Có: một NLE đầy đủ</td>
+<td>Engine giấy phép dễ dãi tốt nhất, nhưng còn ở giai đoạn alpha. Chưa có đường đi qua MediaCodec hay VideoToolbox trên iOS. Các encoder H.264/HEVC phần mềm tự viết của nó vẫn đặt ra câu hỏi về bằng sáng chế.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/AcademySoftwareFoundation/OpenTimelineIO" target="_blank" rel="noopener">OpenTimelineIO</a></td>
+<td>Lõi C++, cộng <a href="https://github.com/OpenTimelineIO/OpenTimelineIO-Swift-Bindings" target="_blank" rel="noopener">binding Swift</a></td>
+<td>Apache-2.0</td>
+<td>Chỉ có mô hình dữ liệu và thời gian dạng phân số hữu tỉ, không render</td>
+<td>Nền tảng tốt cho mô hình dự án trung lập với nền tảng, và cho việc nhập/xuất với các trình chỉnh sửa desktop. Hỗ trợ FCPXML và EDL nằm trong các adapter Python riêng, nên app native phải tự viết phần đó.</td>
+</tr>
+</tbody></table>
+</div><p><strong>Lớp GPU cho một compositor dùng chung</strong> (đều có giấy phép dễ dãi, đều chạy được trên bốn nền tảng):</p>
+<ul>
+<li><a href="https://github.com/gfx-rs/wgpu" target="_blank" rel="noopener">wgpu</a> (MIT/Apache, v30.0.2): Metal, Vulkan, DX12, GL và WebGPU. Được Concat, FilmCraft và Gyroflow sử dụng.</li>
+<li><a href="https://github.com/google/dawn" target="_blank" rel="noopener">Dawn</a> (BSD-3): WebGPU bằng C++.</li>
+<li><a href="https://github.com/bkaradzic/bgfx" target="_blank" rel="noopener">bgfx</a> (BSD-2).</li>
+<li><a href="https://skia.org/" target="_blank" rel="noopener">Skia</a> (BSD-3): chữ, hình khối và Lottie. Flutter vốn đã chạy trên nó.</li>
+<li><a href="https://github.com/google/filament" target="_blank" rel="noopener">Filament</a> (Apache-2.0). Package CocoaPods của nó đã cũ, dừng ở 1.72.0; hãy dùng bản phát hành trên GitHub.</li>
+<li><a href="https://code.videolan.org/videolan/libplacebo" target="_blank" rel="noopener">libplacebo</a> (LGPL): màu, LUT và HDR.</li>
+</ul>
+<p><strong>Đưa FFmpeg lên điện thoại sau thời ffmpeg-kit</strong></p>
+<ul>
+<li><a href="https://github.com/arthenica/ffmpeg-kit" target="_blank" rel="noopener">ffmpeg-kit</a> thông báo ngừng phát triển ngày 2025-01-06 (<a href="https://github.com/arthenica/ffmpeg-kit/commit/08c0f60691d934d4186d6460ab7d7cc06865b06a" target="_blank" rel="noopener">commit</a>). Repo giờ đã được lưu trữ (archived).</li>
+<li>Các binary của nó đã biến mất:<ul>
+<li>Các phiên bản dưới 6.0 bị gỡ trước 2025-02-01, và bản 6.0 bị gỡ trước 2025-04-01.</li>
+<li>Các bản phát hành trên GitHub có 0 asset. Các đường dẫn Maven Central trả về 404, và file zip CocoaPods 6.0 trả về 404.</li>
+<li>Các app phụ thuộc vào nó bị hỏng, ví dụ <a href="https://github.com/devhyper/open-video-editor/issues/119" target="_blank" rel="noopener">Open Video Editor #119</a>.</li>
+</ul>
+</li>
+<li><a href="https://github.com/arthenica/ffmpeg-kit-next" target="_blank" rel="noopener">FFmpegKitNext</a> là bản tiếp nối chính thức của cùng tác giả (tạo ngày 2026-06-01, LGPL-3.0, v9.0.2 ngày 2026-10-24).<ul>
+<li>Nó <strong>chỉ có mã nguồn</strong>: không có package Maven, CocoaPods, pub.dev hay npm, và bạn build nó bằng Nix (MSYS2 trên Windows).</li>
+<li>Nó bao phủ Android, iOS, macOS, Windows, Linux và web.</li>
+</ul>
+</li>
+<li>Các bản fork còn được bảo trì có phát hành binary:<ul>
+<li><a href="https://github.com/sk3llo/ffmpeg_kit_flutter" target="_blank" rel="noopener">ffmpeg_kit_flutter_new</a> (Flutter, 4.7.2 ngày 2026-11-17, FFmpeg 8.1.2). Bao phủ Android, iOS, macOS, Windows x64 và Linux x64; phần native cho Android có trên Maven Central dưới tên <code>com.antonkarpenko:ffmpeg-kit-*</code>. Các biến thể <code>_gpl</code> là GPL; <code>_min</code>, <code>_https</code>, <code>_audio</code>, <code>_video</code> và <code>_full</code> vẫn là LGPL.</li>
+<li><a href="https://github.com/kingslay/FFmpegKit" target="_blank" rel="noopener">kingslay/FFmpegKit</a> (Apple SPM, GPL; bản build LGPL phải trả phí).</li>
+<li><a href="https://github.com/Javernaut/ffmpeg-android-maker" target="_blank" rel="noopener">ffmpeg-android-maker</a> (script build, MIT).</li>
+<li>Qt 6.12 Multimedia kèm sẵn các thư viện FFmpeg 9.0.1 bản LGPL cho Android và iOS (<a href="https://doc.qt.io/qt-6/qtmultimedia-index.html" target="_blank" rel="noopener">tài liệu</a>).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Player không phải là engine chỉnh sửa.</strong></p>
+<ul>
+<li><a href="https://code.videolan.org/videolan/vlc" target="_blank" rel="noopener">libVLC</a> (LGPL-2.1) có package chính thức cho Android và iOS: libvlc-all 3.7.7 và MobileVLCKit 3.7.5.</li>
+<li>mpv không có thư viện cho Android (mpv-android là một app) và chỉ có bản build iOS của bên thứ ba.</li>
+<li>Cả hai đều ổn cho trình duyệt media hoặc xem trước, nhưng không dùng cho timeline được.</li>
+</ul>
+<h2 id="4-các-hướng-làm-ui-đa-nền-tảng">4. Các hướng làm UI đa nền tảng</h2>
+<p>Chưa có trình chỉnh sửa kiểu CapCut mã nguồn mở trưởng thành nào trên Flutter, React Native, Compose Multiplatform, .NET hay Tauri chạy được trên cả bốn nền tảng. Các package media của mỗi framework đều để hở một chỗ nào đó.</p>
+<p><strong>Flutter.</strong> Bản thân UI bao phủ cả bốn nền tảng: Flutter 3.50 hỗ trợ Android 24–37, iOS 15–27, Windows 10/11 và macOS 12–27 (<a href="https://docs.flutter.dev/reference/supported-platforms" target="_blank" rel="noopener">tài liệu</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Chức năng</th>
+<th>Nền tảng</th>
+<th>Giấy phép, tình trạng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/hm21/pro_video_editor" target="_blank" rel="noopener">pro_video_editor</a></td>
+<td>Engine render và xuất file đầy đủ nhất của Flutter: layer, keyframe, mask, blend mode, chroma key, 20 chuyển cảnh, hiệu ứng, track âm thanh có ducking. Nó chạy trên Media3 ở Android và trên AVFoundation + Core Image ở Apple.</td>
+<td>Android, iOS, macOS. <strong>Windows chỉ có metadata</strong>, và chỉnh sửa trên Windows/Linux vẫn đang &quot;planned&quot; (trong kế hoạch).</td>
+<td>BSD-3-Clause. v2.53.2 ngày 2026-11-17. 99 sao, một người bảo trì chính.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbis04/video_trimmer" target="_blank" rel="noopener">video_trimmer</a></td>
+<td>UI cắt và xuất đoạn đã cắt (Media3, AVFoundation, Mediabunny trên web)</td>
+<td>Android, iOS, macOS, web</td>
+<td>MIT, đang hoạt động</td>
+</tr>
+<tr>
+<td><a href="https://github.com/iawtk2302/easy_video_editor" target="_blank" rel="noopener">easy_video_editor</a></td>
+<td>Cắt, ghép và đổi tốc độ trên Media3 + AVFoundation</td>
+<td>Android, iOS</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/LeGoffMael/video_editor" target="_blank" rel="noopener">video_editor</a></td>
+<td>Màn hình cắt và crop cho một clip</td>
+<td>Android, iOS</td>
+<td>MIT. Đã cũ: bản phát hành cuối là năm 2023.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sk3llo/ffmpeg_kit_flutter" target="_blank" rel="noopener">ffmpeg_kit_flutter_new</a></td>
+<td>FFmpeg dựng sẵn; có thể lấp khoảng trống Windows của pro_video_editor</td>
+<td>Android, iOS, macOS, Windows, Linux</td>
+<td>LGPL, hoặc GPL với các package <code>_gpl</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/media-kit/media-kit" target="_blank" rel="noopener">media_kit</a></td>
+<td>Player để xem trước (libmpv)</td>
+<td>Cả bốn + Linux + web</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wang-bin/fvp" target="_blank" rel="noopener">fvp</a></td>
+<td>Backend cho <code>video_player</code> chính thức, bổ sung Windows và Linux</td>
+<td>Cả bốn + Linux</td>
+<td>Plugin BSD-3. libmdk bên dưới là độc quyền, miễn phí cho app Flutter.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fzyzcjy/flutter_rust_bridge" target="_blank" rel="noopener">flutter_rust_bridge</a></td>
+<td>Cho phép UI Flutter điều khiển một lõi Rust dùng chung</td>
+<td>Cả bốn</td>
+<td>MIT</td>
+</tr>
+</tbody></table>
+</div><p>Trong hướng Flutter, <strong>Windows là nền tảng yếu nhất</strong>. <code>video_player</code> chính thức không hỗ trợ Windows (<a href="https://pub.dev/packages/video_player" target="_blank" rel="noopener">pub.dev</a>), và chưa có engine chỉnh sửa Flutter nào render được trên Windows.</p>
+<p><strong>Các framework khác</strong></p>
+<ul>
+<li><strong>React Native / Expo:</strong> các module chỉnh sửa chỉ dành cho di động. Ví dụ: <a href="https://github.com/maitrungduc1410/react-native-video-trim" target="_blank" rel="noopener">react-native-video-trim</a> (MIT) và <a href="https://github.com/AzzappApp/react-native-skia-video" target="_blank" rel="noopener">@azzapp/react-native-skia-video</a> (MIT, beta). React Native cho Windows và macOS có tồn tại, nhưng không module chỉnh sửa nào hỗ trợ nó. Hỗ trợ Windows của react-native-video chỉ có ở dòng v6.</li>
+<li><strong>Compose Multiplatform:</strong> ổn định trên Android, iOS và desktop JVM. Nó có một player tốt cho cả bốn nền tảng, <a href="https://github.com/kdroidFilter/ComposeMediaPlayer" target="_blank" rel="noopener">ComposeMediaPlayer</a> (MIT), nhưng không có thư viện chỉnh sửa thực sự nào.</li>
+<li><strong>.NET (MAUI, Avalonia, <a href="https://github.com/unoplatform/uno" target="_blank" rel="noopener">Uno</a>):</strong> các vỏ ứng dụng chạy được trên cả bốn nền tảng, nhưng các mảnh media lại không bao phủ cùng những nền tảng đó:<ul>
+<li>LibVLCSharp.MAUI không hỗ trợ Mac Catalyst.</li>
+<li><a href="https://github.com/Ruslan-B/FFmpeg.AutoGen" target="_blank" rel="noopener">FFmpeg.AutoGen</a> (nay là MIT) chỉ có tài liệu cho binary desktop.</li>
+<li>Các trình chỉnh sửa mã nguồn mở trên .NET (Beutl, FramePFX) chỉ chạy trên desktop.</li>
+</ul>
+</li>
+<li><strong>Qt 6:</strong> Qt Multimedia dùng FFmpeg trên Android, iOS, Windows và macOS, nhưng không có API chỉnh sửa hay composition. Drift và Gyroflow cho thấy Qt QML có thể đưa một trình chỉnh sửa lên di động. The Qt Company <a href="https://www.qt.io/licensing/open-source-lgpl-obligations" target="_blank" rel="noopener">cảnh báo</a> rằng các kho ứng dụng có thể xung đột với lựa chọn giấy phép LGPL của Qt.</li>
+<li><strong><a href="https://github.com/slint-ui/slint" target="_blank" rel="noopener">Slint</a></strong> (Concat đang dùng): GPL-3.0, hoặc một giấy phép miễn phí bản quyền cho phép làm app desktop, di động và web độc quyền. Điều đó khiến lõi Rust + Slint trở thành một hướng đi bốn nền tảng có thể cấp phép được.</li>
+<li><strong>Tauri v2</strong> thêm Android và iOS trong bản 2.0 (2024-10-02), kèm lưu ý về mức hỗ trợ plugin trên di động (<a href="https://v2.tauri.app/blog/tauri-20/" target="_blank" rel="noopener">blog</a>).</li>
+<li><strong>Capacitor</strong> chỉ bao phủ di động và web; nền tảng Electron do cộng đồng làm của nó không còn được bảo trì.</li>
+<li><strong>Electron</strong> chỉ dành cho desktop.</li>
+</ul>
+<h2 id="5-hướng-web-trình-chỉnh-sửa-web-bên-trong-một-vỏ-native">5. Hướng web: trình chỉnh sửa web bên trong một vỏ native</h2>
+<p>Một trình chỉnh sửa web được bọc trong Tauri, Capacitor hoặc Electron có thể chạy trên cả bốn nền tảng. Đây là hướng rủi ro nhất đối với iOS.</p>
+<p><strong>WebCodecs</strong>, API trình duyệt cho mã hoá và giải mã bằng phần cứng, theo từng WebView (từ <a href="https://github.com/mdn/browser-compat-data/blob/main/api/VideoEncoder.json" target="_blank" rel="noopener">MDN browser-compat-data</a> và <a href="https://caniuse.com/webcodecs" target="_blank" rel="noopener">caniuse</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>WebView</th>
+<th>Mã hoá/giải mã video</th>
+<th>Mã hoá/giải mã âm thanh</th>
+<th>Phần cứng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Android System WebView</td>
+<td>94+</td>
+<td>94+</td>
+<td>MediaCodec (<a href="https://chromium.googlesource.com/chromium/src/+/refs/heads/main/media/gpu/android/ndk_video_encode_accelerator.cc" target="_blank" rel="noopener">mã nguồn Chromium</a>)</td>
+</tr>
+<tr>
+<td>Windows WebView2</td>
+<td>94+</td>
+<td>94+</td>
+<td>Media Foundation</td>
+</tr>
+<tr>
+<td>iOS/iPadOS WKWebView</td>
+<td>16.4+</td>
+<td><strong>26+</strong></td>
+<td>VideoToolbox (<a href="https://github.com/WebKit/WebKit/tree/main/Source/WebCore/platform/video-codecs/cocoa" target="_blank" rel="noopener">mã nguồn WebKit</a>)</td>
+</tr>
+<tr>
+<td>macOS WKWebView</td>
+<td>16.4+</td>
+<td>26+ (Safari 26 cần macOS Sonoma trở lên)</td>
+<td>VideoToolbox</td>
+</tr>
+</tbody></table>
+</div><p>Cạm bẫy:</p>
+<ul>
+<li><strong>Hầu hết trình chỉnh sửa web chỉ xuất file được trên Chromium.</strong> Trong đó có Twick, WebAV, FreeCut, Velocut và OpenReel. Trình render phía client của Remotion ghi trong tài liệu là hỗ trợ Safari 26+.</li>
+<li><strong>Android WebView không có SharedArrayBuffer</strong> và không thể cách ly cross-origin (<a href="https://issues.chromium.org/issues/40914606" target="_blank" rel="noopener">Chromium issue 40914606</a>). Vì vậy lõi đa luồng của ffmpeg.wasm không chạy được ở đó.</li>
+<li><strong>ffmpeg.wasm chậm, hạn chế và là GPL.</strong> Tốc độ chỉ bằng 0.04–0.08× bản native, file bị giới hạn 2 GB (<a href="https://ffmpegwasm.netlify.app/docs/performance" target="_blank" rel="noopener">benchmark</a>, <a href="https://ffmpegwasm.netlify.app/docs/faq" target="_blank" rel="noopener">FAQ</a>), và lõi của nó là GPL-2.0+.</li>
+<li><strong>Các khoảng trống riêng của Safari.</strong> <code>filter</code> của Canvas 2D bị tắt trong WebKit. WebGPU cần iOS 26+. Canvas bị giới hạn ở 8192×8192 trên iOS.</li>
+<li><strong>Lưu trữ trong app WKWebView.</strong> Mỗi site được dùng tối đa 15% dung lượng đĩa (<a href="https://webkit.org/blog/14403/updates-to-storage-policy/" target="_blank" rel="noopener">WebKit</a>), và không có <code>showSaveFilePicker</code>.</li>
+<li><strong>iOS có thể kill tiến trình WebView khi bộ nhớ sắp cạn.</strong> App phải tự khôi phục được.</li>
+</ul>
+<p>Dự án:</p>
+<ul>
+<li><strong>Engine và trình chỉnh sửa web có giấy phép dễ dãi:</strong><ul>
+<li><a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">Mediabunny</a> (MPL-2.0) là lớp media I/O mà hầu hết trình chỉnh sửa web 2025–26 dùng. Target streaming của nó giữ bộ nhớ ổn định khi xuất file dài.</li>
+<li><a href="https://github.com/omni-media/omniclip" target="_blank" rel="noopener">Omniclip</a> (MIT).</li>
+<li><a href="https://github.com/walterlow/freecut" target="_blank" rel="noopener">FreeCut</a> (MIT; Chrome/Edge 113+).</li>
+<li><a href="https://github.com/WebAV-Tech/WebAV" target="_blank" rel="noopener">WebAV</a> (MIT; không có hoạt động nào kể từ 2026-01-10).</li>
+<li><a href="https://github.com/msgbyte/cutia" target="_blank" rel="noopener">Cutia</a> (MIT, tiếp nối OpenCut thời kỳ đầu).</li>
+</ul>
+</li>
+<li><strong>Bẫy giấy phép:</strong><ul>
+<li><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md" target="_blank" rel="noopener">Remotion</a> là source-available (công khai mã nguồn nhưng không phải mã nguồn mở). Công ty trên 3 người phải trả phí; app kiểu trình chỉnh sửa trả $0.01 mỗi lần render với mức tối thiểu $100/tháng (<a href="https://www.remotion.dev/docs/license/pricing" target="_blank" rel="noopener">bảng giá</a>).</li>
+<li>Diffusion Studio Core chỉ là MPL-2.0 đến tag v1.1.1. Các bản v2.0.0–3.8.3 dùng giấy phép phi thương mại, và v4 gắn watermark nếu không có key trả phí.</li>
+<li>Twick dùng &quot;Sustainable Use License&quot;.</li>
+<li>Shotstack Studio SDK dùng PolyForm Shield.</li>
+<li>OpenReel, Cutia và Omniclip là MIT, nhưng chúng nạp lõi ffmpeg.wasm GPL.</li>
+<li><a href="https://github.com/Yahweasel/libav.js" target="_blank" rel="noopener">libav.js</a> là một lựa chọn thay thế theo LGPL.</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-các-khối-dựng-sẵn-cho-tính-năng-kiểu-capcut">6. Các khối dựng sẵn cho tính năng kiểu CapCut</h2>
+<p>Đây là các module bạn có thể thả vào bất kỳ hướng nào bạn chọn. Tất cả đều đa nền tảng, trừ khi có ghi chú.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tính năng</th>
+<th>Lựa chọn</th>
+<th>Giấy phép</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chuyển cảnh</td>
+<td><a href="https://github.com/gl-transitions/gl-transitions" target="_blank" rel="noopener">gl-transitions</a></td>
+<td>MIT cho từng chuyển cảnh</td>
+<td>Mã nguồn GLSL port được sang Metal, shader GL của Media3, WGSL và WebGL. Có package cho Swift và Android.</td>
+</tr>
+<tr>
+<td>Bộ lọc và LUT (Apple)</td>
+<td><a href="https://github.com/yangKJ/Harbeth" target="_blank" rel="noopener">Harbeth</a></td>
+<td>MIT</td>
+<td>Thư viện bộ lọc Metal đang hoạt động, dùng cho một compositor AVFoundation tự viết</td>
+</tr>
+<tr>
+<td>Bộ lọc làm đẹp và màu</td>
+<td><a href="https://github.com/pixpark/gpupixel" target="_blank" rel="noopener">GPUPixel</a></td>
+<td>Apache-2.0</td>
+<td>C++/GLES. Bộ lọc làm đẹp khuôn mặt chỉ được hỗ trợ đầy đủ trên di động và Mac.</td>
+</tr>
+<tr>
+<td>Sticker động, mẫu chữ</td>
+<td><a href="https://github.com/Tencent/libpag" target="_blank" rel="noopener">libpag</a> (Tencent PAG)</td>
+<td>Apache-2.0</td>
+<td>Mẫu After Effects được render giống nhau trên mọi nền tảng. Lấp khoảng trống về mẫu (template) mà không engine nào có.</td>
+</tr>
+<tr>
+<td>Sticker và tiêu đề Lottie</td>
+<td><a href="https://github.com/thorvg/thorvg" target="_blank" rel="noopener">ThorVG</a> (MIT), Skia Skottie, <a href="https://github.com/airbnb/lottie-android" target="_blank" rel="noopener">lottie-android</a></td>
+<td>dễ dãi (permissive)</td>
+<td>Media3 có LottieOverlay</td>
+</tr>
+<tr>
+<td>Phụ đề tự động</td>
+<td><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">whisper.cpp</a> (MIT, 55k sao), <a href="https://github.com/k2-fsa/sherpa-onnx" target="_blank" rel="noopener">sherpa-onnx</a> (Apache-2.0)</td>
+<td>dễ dãi (permissive)</td>
+<td>Cả hai chạy offline trên cả bốn nền tảng và có package Flutter. sherpa-onnx có sẵn các model zipformer tiếng Việt.</td>
+</tr>
+<tr>
+<td>Nhận dạng giọng nói tiếng Việt</td>
+<td><a href="https://github.com/VinAIResearch/PhoWhisper" target="_blank" rel="noopener">PhoWhisper</a> (VinAI, BSD-3)</td>
+<td>dễ dãi (permissive)</td>
+<td>Độ chính xác tiếng Việt tốt nhất đã được công bố (WER 4.67 trên VIVOS). Đầu ra không có dấu câu, nên phụ đề cần thêm một bước khôi phục dấu câu.</td>
+</tr>
+<tr>
+<td>Render phụ đề</td>
+<td><a href="https://github.com/libass/libass" target="_blank" rel="noopener">libass</a></td>
+<td>ISC</td>
+<td>Phụ đề có định dạng và animation, trông giống nhau khi xem trước và khi xuất bằng FFmpeg</td>
+</tr>
+<tr>
+<td>Lồng tiếng (TTS)</td>
+<td>xem <a href="https://bauloc.github.io/artifact/pszgzg1k.html" target="_top">ghi chú về giọng nói ngày 2026-11-15</a></td>
+<td>—</td>
+<td>VieNeu-TTS (Apache-2.0, chạy cục bộ) cho tiếng Việt</td>
+</tr>
+<tr>
+<td>Xoá nền, hiệu ứng khuôn mặt</td>
+<td><a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">MediaPipe</a> (Apache-2.0), <a href="https://github.com/Tencent/ncnn" target="_blank" rel="noopener">ncnn</a> (BSD-3), MNN (Apache-2.0), ONNX Runtime</td>
+<td>dễ dãi (permissive)</td>
+<td>MediaPipe không có hướng dẫn native cho Windows hay macOS. <a href="https://github.com/PeterL1n/RobustVideoMatting" target="_blank" rel="noopener">Robust Video Matting</a> ổn định hơn theo thời gian nhưng là GPL-3.0.</td>
+</tr>
+<tr>
+<td>Tăng độ phân giải, slow motion</td>
+<td>Real-ESRGAN-ncnn-vulkan, rife-ncnn-vulkan</td>
+<td>MIT</td>
+<td>Không có bản build iOS; không ổn định giữa các khung hình</td>
+</tr>
+<tr>
+<td>Nhập/xuất và trộn âm thanh</td>
+<td><a href="https://github.com/mackron/miniaudio" target="_blank" rel="noopener">miniaudio</a> (public domain / MIT-0), Oboe trên Android</td>
+<td>dễ dãi (permissive)</td>
+<td></td>
+</tr>
+<tr>
+<td>UI dạng sóng âm (vỏ web)</td>
+<td><a href="https://github.com/katspaugh/wavesurfer.js" target="_blank" rel="noopener">wavesurfer.js</a></td>
+<td>BSD-3</td>
+<td></td>
+</tr>
+<tr>
+<td>Widget timeline (vỏ web)</td>
+<td><a href="https://github.com/xzdarcy/react-timeline-editor" target="_blank" rel="noopener">react-timeline-editor</a></td>
+<td>MIT</td>
+<td></td>
+</tr>
+<tr>
+<td>Trao đổi dự án</td>
+<td>OTIO; <a href="https://github.com/WyattBlue/auto-editor" target="_blank" rel="noopener">auto-editor</a> (Unlicense) ghi ra FCPXML, Premiere, Resolve, Shotcut, Kdenlive và EDL</td>
+<td>dễ dãi (permissive)</td>
+<td></td>
+</tr>
+<tr>
+<td>Định dạng dự án CapCut</td>
+<td><a href="https://github.com/GuanYixuan/pyJianYingDraft" target="_blank" rel="noopener">pyJianYingDraft</a></td>
+<td>Apache-2.0</td>
+<td>Schema dự án CapCut/JianYing được dịch ngược (reverse-engineer): tài liệu tham khảo cho track, segment và keyframe, hoặc cho một tính năng &quot;nhập bản nháp CapCut&quot; sau này</td>
+</tr>
+</tbody></table>
+</div><p>Cũng đã kiểm tra nhưng loại ra:</p>
+<ul>
+<li><strong>Các công cụ cắt clip bằng AI của Trung Quốc đều là Python chạy trên desktop hoặc server, nên chỉ để lấy ý tưởng:</strong> VideoLingo, NarratoAI, FunClip, autocut.</li>
+<li><strong><a href="https://github.com/juntaosun/ComeCut" target="_blank" rel="noopener">ComeCut</a> không thực sự là mã nguồn mở.</strong> Nó gắn nhãn AGPL-3.0 nhưng chỉ công bố output build đã minify.</li>
+</ul>
+<h2 id="7-giấy-phép-kho-ứng-dụng-và-bằng-sáng-chế-codec">7. Giấy phép, kho ứng dụng và bằng sáng chế codec</h2>
+<p>Mục này thuật lại những gì các giấy phép, điều khoản của kho ứng dụng và các nhóm bằng sáng chế (patent pool) nói. Đây không phải tư vấn pháp lý.</p>
+<p><strong>GPL trên các kho ứng dụng</strong></p>
+<ul>
+<li><strong>Quan điểm của FSF:</strong> quy tắc sử dụng của App Store thêm vào những hạn chế mà GPL cấm. Apple đã gỡ GNU Go năm 2010 sau khi FSF khiếu nại (<a href="https://www.fsf.org/blogs/licensing/more-about-the-app-store-gpl-enforcement" target="_blank" rel="noopener">FSF</a>).</li>
+<li><strong>Chuyện đã xảy ra với VLC:</strong><ul>
+<li>Apple gỡ VLC for iOS ngày 2011-01-07, sau khiếu nại của một lập trình viên VLC (<a href="https://9to5mac.com/2011/01/07/vlc-for-ios-removed-from-the-app-store/" target="_blank" rel="noopener">9to5Mac</a>).</li>
+<li>VideoLAN chuyển giấy phép của libVLC sang LGPL trong giai đoạn 2011–2012 (<a href="https://videolan.org/press/lgpl-libvlc.html" target="_blank" rel="noopener">thông cáo</a>). Các module streaming và chuyển mã vẫn là GPL.</li>
+<li>VLC quay lại năm 2013 theo giấy phép MPL-2.0/GPL (<a href="https://www.videolan.org/press/ios2out.html" target="_blank" rel="noopener">thông cáo</a>).</li>
+</ul>
+</li>
+<li><strong>Điều vẫn làm được ngày nay:</strong> chủ sở hữu bản quyền vẫn phát hành app copyleft trên App Store; Signal (AGPL) và VLC đều có mặt ở đó. Rủi ro nằm ở việc phát hành code GPL do người khác sở hữu, mà đó lại đúng là trường hợp của một bản fork Shotcut, Drift hay Concat.</li>
+<li><strong>Google Play</strong> không có hạn chế nào với mã nguồn mở (<a href="https://play.google/intl/en_us/developer-distribution-agreement.html" target="_blank" rel="noopener">Developer Distribution Agreement</a>), và VLC for Android (GPL) có mặt trên đó.</li>
+<li><strong>Microsoft Store</strong> chấp nhận phần mềm tự do nguồn mở (FOSS). Mục 4(b) và 4(c) của Developer Agreement v8.11 để nhà phát triển tự chịu trách nhiệm tuân thủ giấy phép (<a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/store/documents/legal/ada/fy26/MS.Store.ADAv8.11.US.EN.pdf" target="_blank" rel="noopener">PDF</a>).</li>
+</ul>
+<p><strong>LGPL trong một app</strong></p>
+<ul>
+<li><strong>Quy tắc:</strong> một app mã nguồn đóng có thể dùng thư viện LGPL nếu người dùng có thể liên kết lại (relink) nó. Nghĩa là phải có hoặc một thư viện chia sẻ (shared library) mà họ thay được, hoặc các file object của app (<a href="https://spdx.org/licenses/LGPL-2.1-only.html" target="_blank" rel="noopener">LGPL-2.1 §6</a>, <a href="https://www.gnu.org/licenses/gpl-faq.html#LGPLStaticVsDynamic" target="_blank" rel="noopener">FSF FAQ</a>).</li>
+<li><strong>iOS:</strong> dynamic framework được phép từ iOS 8, nên hãy phát hành FFmpeg hoặc GStreamer dưới dạng embedded framework. Người dùng có thể ký lại một bản build đã relink bằng tài khoản Apple miễn phí (profile 7 ngày, 3 thiết bị). Việc đó có thoả mãn LGPL hay không thì chưa bao giờ được kiểm nghiệm trước toà.</li>
+<li><strong>Android:</strong> các file <code>.so</code> riêng trong APK đáp ứng hướng thư viện chia sẻ.</li>
+</ul>
+<p><strong>Danh sách kiểm tra của FFmpeg</strong> (<a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener">pháp lý</a>)</p>
+<ul>
+<li>Build không có <code>--enable-gpl</code>.</li>
+<li>Liên kết động.</li>
+<li>Công bố đúng mã nguồn và dòng lệnh configure.</li>
+<li>Ghi công LGPL trong hộp About.</li>
+<li>Không cấm dịch ngược trong EULA của bạn.</li>
+<li>Không dùng x264 hay x265.</li>
+<li>Ghi chú:<ul>
+<li>fdk-aac cần <code>--enable-nonfree</code>, cờ khiến binary không được phân phối lại, nhưng chỉ khi kết hợp với <code>--enable-gpl</code> (theo <code>configure</code> hiện tại). Encoder <code>aac</code> có sẵn của FFmpeg không cần cờ nào trong hai cờ đó.</li>
+<li>FFmpeg không có giấy phép thương mại.</li>
+<li>Thay vào đó, hãy dùng encoder phần cứng của hệ điều hành qua các wrapper của FFmpeg: <code>h264_videotoolbox</code> và <code>hevc_videotoolbox</code>, <code>h264_mediacodec</code>, <code>h264_mf</code> và <code>hevc_mf</code> (<a href="https://github.com/FFmpeg/FFmpeg/blob/master/doc/encoders.texi" target="_blank" rel="noopener">encoders.texi</a>).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Bằng sáng chế codec</strong></p>
+<ul>
+<li><strong>Dùng encoder của hệ điều hành.</strong> Một app chỉ gọi MediaCodec, VideoToolbox hoặc Media Foundation không phát hành &quot;unit&quot; (đơn vị) codec nào của riêng nó. Apple, Google và Microsoft đều có tên trong <a href="https://www.via-la.com/licensing-programs/avc-h-264/" target="_blank" rel="noopener">danh sách bên được cấp phép AVC của Via LA</a>. Cách hiểu thông thường là app không nợ phí bản quyền theo đơn vị, nhưng Via LA nói mỗi công ty phải &quot;determine its own licensing needs&quot; (tự xác định nhu cầu cấp phép của mình).</li>
+<li><strong>Nếu bạn phát hành encoder H.264 của riêng mình</strong> (FilmCraft làm vậy): Via LA AVC miễn phí cho 100,000 đơn vị đầu tiên mỗi năm, sau đó $0.20 mỗi đơn vị cho đến 5M và $0.10 khi vượt mức đó, với mức trần $9.75M mỗi năm.</li>
+<li><strong>HEVC có hai nhóm bằng sáng chế:</strong><ul>
+<li><a href="https://www.via-la.com/licensing-programs/hevc-vvc/" target="_blank" rel="noopener">Via LA</a>: miễn phí 100k đơn vị đầu tiên, sau đó $0.30/$0.20.</li>
+<li><a href="https://accessadvance.com/wp-content/uploads/2025/07/HEVC-Advance-Program-Overview-July-2026.pdf" target="_blank" rel="noopener">Access Advance</a>: phần mềm HEVC bán riêng trả $1.00/$0.50 theo mức giá ưu đãi, cao hơn theo mức giá tiêu chuẩn. Nhóm này còn bao gồm cả dịch vụ cloud, nên một phương án dự phòng render HEVC phía server có thể rơi vào phạm vi.</li>
+</ul>
+</li>
+<li><strong>AAC không có mức miễn phí.</strong> <a href="https://www.via-la.com/licensing-programs/aac/" target="_blank" rel="noopener">Via LA AAC</a> thu từ $0.98 mỗi đơn vị. Vì vậy hãy dùng encoder AAC của hệ điều hành.</li>
+<li><strong>OpenH264 không phải đường tắt miễn phí trên iOS.</strong> Cisco chỉ chi trả phí bản quyền khi thiết bị của người dùng cuối tải binary của Cisco về riêng (<a href="https://www.openh264.org/BINARY_LICENSE.txt" target="_blank" rel="noopener">giấy phép</a>). Hướng dẫn 2.5.2 của App Store cấm tải code về, nên bạn sẽ phải đóng gói nó kèm app, và bản đóng gói kèm thì không được chi trả.</li>
+<li><strong>Codec miễn phí bản quyền, kèm một lưu ý.</strong> AV1 (<a href="https://aomedia.org/license/patent-license/" target="_blank" rel="noopener">giấy phép bằng sáng chế AOM</a>), VP8/VP9 và Opus đều miễn phí bản quyền. Nhưng Sisvel vận hành các nhóm bằng sáng chế đòi phí bản quyền trên thiết bị tiêu dùng có dùng AV1 và VP9.</li>
+<li><strong>Hỗ trợ phần cứng:</strong><ul>
+<li><strong>Apple:</strong> phần cứng AV1 chỉ giải mã (từ A17 Pro).</li>
+<li><strong>Android:</strong> encoder AV1 chỉ bắt buộc từ Android 14, và có thể là encoder phần mềm. Không đảm bảo có encoder HEVC (<a href="https://developer.android.com/media/platform/supported-formats" target="_blank" rel="noopener">các định dạng được hỗ trợ</a>).</li>
+<li><strong>Windows:</strong> encoder H.264 có sẵn, nhưng mã hoá HEVC có thể cần HEVC Video Extensions trả phí.</li>
+<li><strong>Mặc định an toàn:</strong> xuất H.264 hoặc HEVC qua encoder của hệ điều hành, với AV1 là tuỳ chọn ở những nơi phần cứng hỗ trợ.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Giấy phép của từng ứng viên có ý nghĩa gì với một app mã nguồn đóng</strong></p>
+<ul>
+<li><strong>Chỉ fork được nếu app cũng là GPL hoặc AGPL:</strong> Shotcut, Kdenlive, OpenShot, Olive/Oak/Amber, Drift, Miniter (GPL); Concat, capcraft-android (AGPL, hoặc giấy phép trả phí của Concat).</li>
+<li><strong>Dùng được nếu theo quy tắc LGPL (liên kết động, có thông báo, relink được):</strong> FFmpeg (bản build LGPL), GStreamer/GES (bỏ các plugin &quot;ugly&quot; và mọi plugin bọc thư viện GPL), MLT build với <code>GPL=OFF</code>, libVLC.</li>
+<li><strong>Dùng tự do được:</strong> Media3, OTIO, FilmCraft, ClearCut, pro_video_editor, wgpu, Skia, Mediabunny (MPL-2.0: bạn chỉ phải chia sẻ các thay đổi trên chính các file của nó).</li>
+<li><strong>Không phải mã nguồn mở:</strong> Remotion, Twick, Shotstack Studio SDK, Diffusion Studio v2+.</li>
+</ul>
+<h2 id="8-các-sdk-thương-mại-để-làm-mốc-so-sánh">8. Các SDK thương mại, để làm mốc so sánh</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>SDK</th>
+<th>Nền tảng</th>
+<th>Giá (có công khai không?)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://img.ly/products/creative-sdk" target="_blank" rel="noopener">IMG.LY CE.SDK</a></td>
+<td>Web, iOS, Android; desktop chỉ qua bản build web trong Electron. macOS native và Mac Catalyst có engine nhưng không có UI trình chỉnh sửa dựng sẵn, và &quot;no standalone Windows application SDK&quot; (không có SDK ứng dụng Windows độc lập).</td>
+<td>Chỉ báo giá theo yêu cầu</td>
+</tr>
+<tr>
+<td><a href="https://www.banuba.com/video-editor-sdk" target="_blank" rel="noopener">Banuba Video Editor SDK</a></td>
+<td>iOS, Android (có wrapper Flutter và React Native). Nó kèm bản build FFmpeg riêng.</td>
+<td>Tính giá theo số người dùng hoạt động hằng tháng, chỉ báo giá theo yêu cầu</td>
+</tr>
+<tr>
+<td><a href="https://docs.byteplus.com/en/docs/video-editor-sdk/docs-overview" target="_blank" rel="noopener">BytePlus VE SDK</a></td>
+<td>iOS, Android. BytePlus nói đây là engine được dùng trong TikTok và CapCut.</td>
+<td>Giấy phép theo năm, chỉ báo giá theo yêu cầu</td>
+</tr>
+<tr>
+<td><a href="https://www.tencentcloud.com/document/product/1069/39093" target="_blank" rel="noopener">Tencent Cloud UGSV</a></td>
+<td>iOS, Android</td>
+<td>$1,899 / $9,999 / $49,999 / $79,999 mỗi năm cho mỗi app</td>
+</tr>
+<tr>
+<td><a href="https://www.alibabacloud.com/help/en/vod/developer-reference/introduction" target="_blank" rel="noopener">Alibaba Cloud Short Video SDK</a></td>
+<td>iOS, Android</td>
+<td>CNY 1,800 / 30,000 / 50,000 mỗi năm cho mỗi cặp app</td>
+</tr>
+<tr>
+<td><a href="https://en.meishesdk.com/" target="_blank" rel="noopener">Meishe SDK</a></td>
+<td>Di động, PC (không nêu hệ điều hành), web, HarmonyOS</td>
+<td>Chỉ báo giá theo yêu cầu</td>
+</tr>
+<tr>
+<td><a href="https://rendleysdk.com/" target="_blank" rel="noopener">Rendley SDK</a>, <a href="https://shotstack.io/pricing/" target="_blank" rel="noopener">Shotstack</a></td>
+<td>Web / render trên cloud</td>
+<td>Shotstack từ $39/tháng</td>
+</tr>
+</tbody></table>
+</div><p>Mọi SDK di động, trừ IMG.LY, đều dừng ở di động, nên một app bốn nền tảng vẫn cần trình chỉnh sửa desktop của riêng mình.</p>
+<h2 id="9-nên-làm-gì-ba-hướng-đi">9. Nên làm gì: ba hướng đi</h2>
+<p>Chọn dựa trên hai điều: giấy phép bạn chấp nhận được, và iOS có bắt buộc phải lên App Store ngay từ ngày đầu hay không.</p>
+<ol>
+<li><strong>Engine gốc, một UI, một mô hình dự án.</strong> Đây là hướng ít rủi ro, giấy phép dễ dãi.<ul>
+<li><strong>UI:</strong> Flutter, để một codebase bao phủ cả bốn nền tảng.</li>
+<li><strong>Mô hình dự án:</strong> trung lập với nền tảng, tính thời gian theo tick số nguyên và tương thích OTIO. Mô hình dự án và UI timeline là phần code dùng chung duy nhất.</li>
+<li><strong>Engine render:</strong><ul>
+<li>Media3 trên Android và AVFoundation trên iOS và macOS. Bắt đầu từ pro_video_editor (BSD-3), vốn đã làm được cả hai.</li>
+<li>Trên Windows, thêm FFmpeg bản LGPL với các encoder Media Foundation. Bạn có thể lấy binary dựng sẵn từ các biến thể LGPL của ffmpeg_kit_flutter_new hoặc tự build bằng FFmpegKitNext.</li>
+</ul>
+</li>
+<li><strong>Hiệu ứng:</strong> dùng chung shader gl-transitions cho mọi backend, và dùng libpag hoặc Lottie cho sticker.</li>
+<li><strong>Phụ đề:</strong> whisper.cpp hoặc sherpa-onnx cho tiếng Việt.</li>
+<li><strong>Cái giá:</strong><ul>
+<li>Ba backend render phải giữ cho giống nhau về mặt hình ảnh.</li>
+<li>Xem trước composition của Media3 vẫn đang ở mức thử nghiệm.</li>
+<li>Windows tốn công nhất.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Một lõi dùng chung (mô hình của năm 2026).</strong><ul>
+<li><strong>Lõi:</strong> một lõi Rust (hoặc C++) với compositor wgpu và FFmpeg bản LGPL dùng codec phần cứng. Hoặc mượn các crate engine MIT/Apache của FilmCraft, hoặc làm theo hình mẫu của Concat, Drift và Gyroflow.</li>
+<li><strong>UI:</strong> Flutter qua flutter_rust_bridge, Slint (miễn phí bản quyền), hoặc Qt QML.</li>
+<li><strong>Lợi ích:</strong> chỉ một compositor, nên xem trước và xuất file trông giống nhau ở mọi nơi.</li>
+<li><strong>Cái giá:</strong><ul>
+<li>Phần khó là giải mã phần cứng zero-copy vào texture GPU trên từng nền tảng: MediaCodec, VideoToolbox, D3D11.</li>
+<li>FilmCraft chưa có đường codec cho di động và vẫn còn là alpha.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Fork nguyên một trình chỉnh sửa.</strong> Nhanh nhất để có một app chạy được, nhưng app sẽ phải là GPL hoặc AGPL.<ul>
+<li><strong>Drift:</strong> Qt, đã có trên Google Play và Microsoft Store. Thiếu iOS, và renderer của nó dùng OpenGL, thứ mà Apple đã deprecated.</li>
+<li><strong>Concat:</strong> build được cho cả bốn. AGPL của nó có thể được gỡ bỏ bằng cách mua giấy phép thương mại.</li>
+<li><strong>Ràng buộc:</strong> iOS App Store vẫn có rủi ro pháp lý với code không thuộc sở hữu của bạn.</li>
+</ul>
+</li>
+</ol>
+<p>Hướng web (§5) phù hợp cho một phiên bản web hoặc một bản build Electron cho desktop, không phải cho app di động chính. Mua một SDK (§8) giải quyết được phần di động với khoảng $2k–80k mỗi năm nhưng để ngỏ phần desktop.</p>
+<p>Chưa làm, và nên làm trước khi chọn:</p>
+<ul>
+<li>Cài Drift, Concat, FilmCraft (desktop và web), ClearCut và app ví dụ của pro_video_editor trên một điện thoại Android thật, một iPhone, một PC Windows và một máy Mac.</li>
+<li>Đo độ mượt khi xem trước với ba layer trở lên và thời gian xuất một clip 1080p dài một phút.</li>
+</ul>
+<p>Các nguồn không truy cập được ngày 2026-11-18:</p>
+<ul>
+<li>blender.org (403), nên tình trạng bản cho máy tính bảng của Blender dựa vào tin tức báo chí.</li>
+<li>Bài Medium &quot;Saying Goodbye to FFmpegKit&quot;, nên lý do ngừng phát triển không được đưa vào.</li>
+<li>FAQ của Via LA về các app chỉ gọi codec của hệ điều hành (404).</li>
+</ul>
+</article>
+
+
+</main>
+<footer><div class="wrap"><span>Ghi chú gốc: <code>research/2026-11-18-open-source-cross-platform-video-editor.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Mục lục nghiên cứu</a></div></footer>
+<button class="totop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<script>
+(function(){var b=document.querySelector('.totop');
+function on(){b.classList.toggle('on',window.scrollY>600)}window.addEventListener('scroll',on,{passive:true});on();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+var toc=document.querySelector('details.toc');if(toc&&matchMedia('(max-width: 640px)').matches)toc.removeAttribute('open');})();
+</script>
 </body>
 </html>

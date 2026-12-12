@@ -1,89 +1,571 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền</title>
 <meta name="description" content="Giọng: lựa chọn miễn phí tốt nhất là VieNeu-TTS v3 (Apache-2.0, chạy offline trên Mac, có giọng ba miền, nhân bản giọng từ 3-8 s, cho phép kiếm tiền); phần lớn giọng miễn phí khác chỉ cho dùng phi thương mại, còn các dịch vụ trả phí dùng được gồm ElevenLabs, Google Cloud và Gemini TTS, Azure gói trả phí, FPT.AI và Vbee. Lip-sync: miệng vector chỉ cần danh sách khẩu hình có mốc thời gian, lấy từ chính TTS engine hoặc căn chỉnh bằng Montreal Forced Aligner hay stable-ts cộng quy tắc chính tả tiếng Việt; công cụ AI tạo khuôn mặt biết nói không áp dụng được. Âm thanh meme: gần như không clip nào có giấy phép và Việt Nam không có fair use, nên chỉ lưu hiệu ứng CC0, âm thanh tự tạo bằng code và bản tự thu câu cửa miệng; nhạc thịnh hành chỉ thêm ngay trong app TikTok.">
-<meta property="og:title" content="Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền">
-<meta property="og:description" content="Giọng: lựa chọn miễn phí tốt nhất là VieNeu-TTS v3 (Apache-2.0, chạy offline trên Mac, có giọng ba miền, nhân bản giọng từ 3-8 s, cho phép kiếm tiền); phần lớn giọng miễn phí khác chỉ cho dùng phi thương mại, còn các dịch vụ trả phí dùng được gồm ElevenLabs, Google Cloud và Gemini TTS, Azure gói trả phí, FPT.AI và Vbee. Lip-sync: miệng vector chỉ cần danh sách khẩu hình có mốc thời gian, lấy từ chính TTS engine hoặc căn chỉnh bằng Montreal Forced Aligner hay stable-ts cộng quy tắc chính tả tiếng Việt; công cụ AI tạo khuôn mặt biết nói không áp dụng được. Âm thanh meme: gần như không clip nào có giấy phép và Việt Nam không có fair use, nên chỉ lưu hiệu ứng CC0, âm thanh tự tạo bằng code và bản tự thu câu cửa miệng; nhạc thịnh hành chỉ thêm ngay trong app TikTok.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bauloc.github.io/artifact/pszgzg1k.html">
-<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
-<style>html,body{margin:0;height:100%}iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0}noscript p{position:relative;margin:2rem 1rem;font:16px/1.5 system-ui,sans-serif;text-align:center}</style>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAKjklEQVR42u2dW4xdZRXH/+vbl7PPZc5MobUdomCw2hYQCkOhQEA00RejEO4iCCEQMfrogw8++ea7D/rQEIziBRI0YiDGSBMtKq0O1nYqxahQMcz0Nrd9LvvyLR/OtDM0LelM9z57n9P/L/tpHuass/d/r2996/Iduetz74KQs2F4CwjFQSgOQnEQioMUiQvhTSD0HITiIJktK1xVCD0HYUBK6DkIxUEoDlLSmINBB6HnINytECbBCJcVQnEQioMwICX0HITiIBQHIRQHYRKMcLdCuKwQluwJPQehOAjFQbhbIfQchDAJRug5CMVBGJASeg5CcRCKg1AchOIgF08STLhdIfQchOIgFAehOAjFQVhbWaKoHZLqxW78arvP++imDESQJEjTYhTpuoBA7VputDGAIC3WeEC1fypx+yaLNMXioqrVkaZpNAp4++IEsyetqgaB8f1VPGNjYFOEi2pVR0ZMY0TU9nGiQyGCOMbcrFXVSmA8D9YOSyeY42BxQesNuf2OYMfNlS1bvbF1Tl/9s0KBTtu+9Vb8173RX/Z2pqfTRsOcj692HCwuaq0mO28Lrr+xsvkTXnPUSW1fV2Mx6Hbsf/4V75+MJvd1js2k9fMz/kI/9/673svxvwMQzM/bW28LHn9y5COXuygBc7P2hZ+Fv3wx9Dx4npzrLRRABeGCnbg5+PLjI1dc6YogjpCm/Q47VGEMPB8iOHHM/uL58OVfhZ4H15Vc9SH3352vOOJEH3q48cCXGgCsBRRS3A5JFVAYBwBe29P5/vfmw1Bd95yvYJLo3fc17n2oAaDTBgQFFht60Ybno1bF73d3nvnBfKv1QcaXOuZwHMzO2ieeat7/YL33tpmiN869R6uKNMWttwUjI+bb3zrhnm1pdRzMzdmHHml+5bH68TkAS5Iq3Pg0wews7vx0UK2Z737n7MZn9gSv3vrNnCLQMNSdtwRf+0YzSeA4xStj5V02BkmC8XHHdeXPf+pUq+/zzz3jJ24Knvp6cyEshazPMD4MceVmJ01lcl8nqOa1uOT1pa1FrSZPfrV5egdbNhwH1uKe++pbtvrttq60MLWo1eThx5q9sLOMxrsIF/HFe+of+7jfaauRvMQhmV/GSKuFiRuD8csca0v02p3xCqrCcfCZz1a7XRizbHynhU9uDz56pdNpldf4JEW9jts/VY0iiJFcnmNOplurO3b6/czYrHkVn5ioNBpmOe0hsKrXT/gi0DIXPgy6Ea7ZXmk0TJLm5DmyFlxP1M1Rs3WbX6rV+qz3VxUf2uhcfoUbxWociCBNMdI0m7f4cVxq40WQRNg07lz2YTeO1TjZ+47sg10RaIr6iIyNDUBVTxWui3WXGHt4KSujKWoNaY4am5bdeGtRrWFszGi69EAHIyDtbRcHhTNMVYUdEONzNdUMX+k1G1MHqLNW2M9BMAT9HKcjmsHitM0DZ7zkdc/pOQjFQSgOQnGQwewEG8R4VBiPcrcybOqQfNXhYnhR7VMiLttP6VUry5BCzO9g/FX/2yjO8v5W/NXe35Wvnpxf2zIcAQTdKMteaM+D6yBZXadqLu6uFJ6jG2HPpD12UrOqgqoiqMit2+XSMcnvLTSCKMHklD05n1m7jSoqvmzfJutGJUkK9h9u4Z4fwGtv2H+/q9UKbJKZ1wrbunuvfv4OJ6jk2BE+OWXfndaKjyS71o9OV/fu19t3OBW/4G4Yt/CKVzfCzHGtBoAiw3a3agWLLZyc1/ENuTgPY9Dp4uScBj4007DD99HqYG5BL9sgUaHOo+DdSq+dol6TYyc1qGT5osQpXAf1mpxXwLj63YoqfA9BReYW1Pey7BlLUzgOalVJz1PTQ7xbcQxuuc68+noatrN7SxTGwc7rTLOeV+SvCtfB9m3m9f1puwsRZCUQY3DtFjPaQFx4zFFsmqP35S8dwxfudE5kF9ZZi0ZNRurn6/DXkObodUOuG8UdO5z5RTUZNZyqohrIaGN1u5XckmDlSEhUfIyvl8HKc/RODKj42LQhu15kgbXF+4wSieP0INrAtaL15hviOGPfW5ImuhKlz4u8IxeWPi/+WbLZh/S5jZTiIBQHYVW2JFXZ8lRWh0QcRVdl15BpO0dVdo2V1YvgYHyR3iUDVJUVSI9T9suFVGX7XFmVZViVHYSqbHkqqwMckIogik9VZQEj2Vwiy1XZnE7dW1mVXeEvl67TlVXXUBwXNuRer0kULR0AlNW1uqrsmizvVWXjZEmOK69VV1YZkOKiqcqWp7I62M0+KEFVds0HL521Kru2yioHqctalV1TbeWcVdk+V1aHezRhCKuygiH47Ty31CeoYGDPfgHHIXk8x1CPQ7LwRjgrO8ST1OCsLGdlWZUdhqpsAbOywysOzsqWdla2yCn70lRlz1i0ZaBmZWU4p+w5KwvOynJWFoM4K1v4TrYMVdk17GTLMysrwzoOOZRV2f7Pyg7zboWzspyV5awsZ2VlAGdlMcizsjwYn4DjkITiIBQHATvBhqidw5z6i17s7Rxs9uHPJnBZISUq2ecx9J3roPrKV2+gjS+15+gVWufndWYmzWmIOdv8erer09Op60qvP884WFjQY0dT1ym78cZBK9SjM0vGD8ZuxRi0Wjp1MCm/OAAcOZK+917qn+qsMQ46bT18OHHdUgelqvA8HDmSzkynnouBEUfPeezdG5V84KfnOfbtizodLHcoKlwXb0xGSQIxpTbe9/C3N6Iogjg55TkEmV9WUa3J1KH4wIHYGFhbVrdsMD+vu3d3qzWxumx8UJXDb8Z/3x/X6mf+zH1ZjLfwK5iZ1tf2dKtVUUUez9HkV64Uwa5dYRgqUDp9qCJNIYJnnw2PHrX+Gd2aAhE896NwflY9v4zGK+C5+Mlz4Ylj1vXyWruN5KI5qEU1kHfeTnftCo2BMSV6Ba2FAq6LV17pvPq7bnNEbPr+ZIFFEMj//pv+8JkwqMDzymU8gHWjePnXnT/+odtoiFrk9BDl0UeO5/dNjEGrrTfc4D/9dH1szJTBhfRiC2vx3I9bL73UrlTOGecbg3Zbr7nWf+LJ+oaNphUWLRGFcRBUEUd4/qet3/6m7fuieYbM+Yqjd4sXF3XjRueBB6s33eRXqwUHqGmKqan4+Z+3Dx6MGw2BftCOxBiEoa5f79x9b/X6Cb85Kr31vpB+KDFot/DW4fjFF9pv/iNuNCTvnaA8+ujxvPXuOOhGiCPdNO5cfbV31VXu+vUFbANaLT10KDlwIH777UQtajVJLaDnzh6d2tnGEaJIN25ytm7ztmx1111i0j42ePYC53Zb/3k4OTQVH3knARBUxX6w8YMhjhXxaRSh21UROA6KCkI9D5WKiKxigVs6gS5eNr7PyZuetWkK34fvr854lL+HtJd89Dz4vhTbrGrtkjGrNd514XlSVFrvdJvtao0fmAbjfn6xITO+kI9mVZZQHKQMB+MTeg5CcRCKgxCKg1AcpKSjCYSeg1AchOOQhNBzEAakhJ6DUByE4iAXx5Q9oecg3K0QJsEI4bJCKA5CcRAGpISeg1AchOIgFAdhEoxwt0IIlxXCkj2h5yAUB6E4CHcrhJ6DMAlG6DkIxUEYkBJCz0EoDkJxEIqDUBykfPwfRdfSCpOSc4sAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-title" content="Research">
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f8;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;
+--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--idea-soft:#fffbeb;--idea-line:#fde68a;--ok:#047857;--ok-soft:#ecfdf5;--ok-line:#a7f3d0;
+--code:#f4f4f5;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0e;--paper:#141418;--ink:#f4f4f5;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a31;--soft:#1c1c22;
+--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--idea-soft:#2a2108;--idea-line:#4a3a10;--ok:#6ee7b7;--ok-soft:#082a1f;--ok-line:#0f4a37;--code:#1c1c22;--shadow:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:28px;padding-bottom:28px}
+.crumb{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:18px}.crumb:hover{color:var(--accent)}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chip{font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.meta div{display:flex;align-items:center;gap:6px}.meta b{color:var(--ink);font-weight:600}
+main{padding:28px 0 8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow)}
+.card h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.card p{margin:0;color:var(--ink);font-size:17px;line-height:1.65}
+.idea{background:var(--idea-soft);border-color:var(--idea-line)}.idea h2{color:var(--idea)}
+.answer{background:var(--ok-soft);border-color:var(--ok-line)}.answer h2{color:var(--ok)}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:0 0 28px}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;list-style:none}.toc summary::-webkit-details-marker{display:none}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2 260px;column-gap:28px}.toc li{margin:2px 0;break-inside:avoid;font-size:15px}.toc ul{margin:2px 0 4px;padding-left:18px;list-style:circle}.toc ul li{font-size:14px}
+.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--accent);text-decoration:underline}
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 28px 24px;box-shadow:var(--shadow)}
+.prose h2{color:var(--ink);font-size:23px;line-height:1.3;margin:34px 0 10px;padding-top:6px;letter-spacing:-.005em}
+.prose h3{color:var(--ink);font-size:19px;margin:26px 0 8px}.prose h4{color:var(--ink);font-size:16px;margin:20px 0 6px}
+.prose h2:first-child,.prose h3:first-child{margin-top:20px}
+.prose p,.prose ul,.prose ol{margin:10px 0}.prose li{margin:4px 0}.prose li>p{margin:4px 0}
+.prose strong{color:var(--ink)}
+.prose blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--ink)}
+.prose code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-word}
+.prose pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.55}
+.prose pre code{background:none;border:0;padding:0;font-size:13.5px;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+.prose table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+.prose th,.prose td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose th{background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}.prose tr:last-child td{border-bottom:0}
+.prose img,.prose video{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto}
+.prose hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.private{font-size:12px;color:var(--muted);white-space:nowrap}
+.section-title{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:20px;margin:34px 0 12px}
+.attach{display:grid;gap:14px}
+.attach figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.attach img,.attach video{width:100%;height:auto;border-radius:10px;display:block;background:var(--soft)}
+.attach figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.attach ul{margin:0;padding-left:20px}.attach li{margin:4px 0;font-size:15px}
+.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.attach details summary{cursor:pointer;color:var(--accent);font-weight:600}
+.updates{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 20px}
+.updates li{margin:10px 0}.updates time{font-weight:600;color:var(--ink);margin-right:6px}
+footer{color:var(--muted);font-size:13px;padding:28px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.prose{overflow-wrap:break-word}
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 6px 20px -6px rgb(0 0 0/.35);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}
+.totop.on{opacity:1;pointer-events:auto}.totop .ico{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+@media (max-width:640px){
+body{font-size:16.5px;line-height:1.72}
+.wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.hero .wrap{padding-top:16px;padding-bottom:20px}.crumb{margin-bottom:12px;padding:6px 0}
+h1{font-size:25px;line-height:1.3}.meta{gap:6px 16px;font-size:13.5px}
+main{padding-top:16px}
+.card{padding:14px 15px;border-radius:14px;margin-bottom:12px}.card p{font-size:16.5px;line-height:1.65}
+.toc{padding:12px 15px;margin-bottom:16px}.toc ol{columns:1}.toc li{font-size:15.5px;margin:6px 0}.toc ul li{font-size:15px}
+.prose{padding:2px 15px 16px;border-radius:14px}
+.prose h2{font-size:21px;margin-top:28px}.prose h3{font-size:18px;margin-top:22px}
+.prose table{font-size:14px}.prose th,.prose td{padding:7px 10px}
+.prose th{white-space:normal;min-width:84px}.prose td{min-width:84px}
+.prose pre{padding:12px;border-radius:10px}.prose pre code{font-size:12.5px}
+.prose code{font-size:13.5px}
+.section-title{font-size:19px;margin-top:28px}
+footer{padding-bottom:84px}footer .wrap{flex-direction:column}
+}
+@media print{body{background:#fff}.toc,.crumb{display:none}.card,.prose{box-shadow:none}}
+</style>
 </head>
-<body>
-<iframe id="artifact" data-id="pszgzg1k" title="Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock allow-presentation allow-orientation-lock allow-top-navigation-by-user-activation" allow="fullscreen; clipboard-write; autoplay; encrypted-media; picture-in-picture; web-share; screen-wake-lock; gamepad; accelerometer; gyroscope; camera; microphone; geolocation; display-capture" allowfullscreen></iframe>
-<noscript>
-<p lang="en">This page needs JavaScript.</p>
-<p lang="vi">Trang này cần bật JavaScript.</p>
-</noscript>
-<script type="application/json" id="artifact-source">"\u003c!doctype html>\n\u003chtml lang=\"vi\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền\u003c/title>\n\u003cmeta name=\"description\" content=\"Giọng: lựa chọn miễn phí tốt nhất là VieNeu-TTS v3 (Apache-2.0, chạy offline trên Mac, có giọng ba miền, nhân bản giọng từ 3-8 s, cho phép kiếm tiền); phần lớn giọng miễn phí khác chỉ cho dùng phi thương mại, còn các dịch vụ trả phí dùng được gồm ElevenLabs, Google Cloud và Gemini TTS, Azure gói trả phí, FPT.AI và Vbee. Lip-sync: miệng vector chỉ cần danh sách khẩu hình có mốc thời gian, lấy từ chính TTS engine hoặc căn chỉnh bằng Montreal Forced Aligner hay stable-ts cộng quy tắc chính tả tiếng Việt; công cụ AI tạo khuôn mặt biết nói không áp dụng được. Âm thanh meme: gần như không clip nào có giấy phép và Việt Nam không có fair use, nên chỉ lưu hiệu ứng CC0, âm thanh tự tạo bằng code và bản tự thu câu cửa miệng; nhạc thịnh hành chỉ thêm ngay trong app TikTok.\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow\">\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E\">\n\u003cstyle>\n:root{color-scheme:light dark;--bg:#f7f7f8;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#71717a;--line:#e4e4e7;--soft:#f4f4f5;\n--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--idea-soft:#fffbeb;--idea-line:#fde68a;--ok:#047857;--ok-soft:#ecfdf5;--ok-line:#a7f3d0;\n--code:#f4f4f5;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12)}\n@media (prefers-color-scheme:dark){:root{--bg:#0b0b0e;--paper:#141418;--ink:#f4f4f5;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a31;--soft:#1c1c22;\n--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--idea-soft:#2a2108;--idea-line:#4a3a10;--ok:#6ee7b7;--ok-soft:#082a1f;--ok-line:#0f4a37;--code:#1c1c22;--shadow:none}}\n*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}\na{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}\n.wrap{max-width:820px;margin:0 auto;padding:0 20px}\n.ico{width:18px;height:18px;flex:none;vertical-align:-3px}\n.hero{background:var(--paper);border-bottom:1px solid var(--line)}\n.hero .wrap{padding-top:28px;padding-bottom:28px}\n.crumb{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:18px}.crumb:hover{color:var(--accent)}\n.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}\nh1{margin:0;color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}\n.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}\n.chip{font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}\n.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;font-size:14px;color:var(--muted)}\n.meta div{display:flex;align-items:center;gap:6px}.meta b{color:var(--ink);font-weight:600}\nmain{padding:28px 0 8px}\n.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow)}\n.card h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}\n.card p{margin:0;color:var(--ink);font-size:17px;line-height:1.65}\n.idea{background:var(--idea-soft);border-color:var(--idea-line)}.idea h2{color:var(--idea)}\n.answer{background:var(--ok-soft);border-color:var(--ok-line)}.answer h2{color:var(--ok)}\n.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:0 0 28px}\n.toc summary{cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;list-style:none}.toc summary::-webkit-details-marker{display:none}\n.toc ol{margin:10px 0 2px;padding-left:22px;columns:2 260px;column-gap:28px}.toc li{margin:2px 0;break-inside:avoid;font-size:15px}.toc ul{margin:2px 0 4px;padding-left:18px;list-style:circle}.toc ul li{font-size:14px}\n.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--accent);text-decoration:underline}\n.prose{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 28px 24px;box-shadow:var(--shadow)}\n.prose h2{color:var(--ink);font-size:23px;line-height:1.3;margin:34px 0 10px;padding-top:6px;letter-spacing:-.005em}\n.prose h3{color:var(--ink);font-size:19px;margin:26px 0 8px}.prose h4{color:var(--ink);font-size:16px;margin:20px 0 6px}\n.prose h2:first-child,.prose h3:first-child{margin-top:20px}\n.prose p,.prose ul,.prose ol{margin:10px 0}.prose li{margin:4px 0}.prose li>p{margin:4px 0}\n.prose strong{color:var(--ink)}\n.prose blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--ink)}\n.prose code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-word}\n.prose pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.55}\n.prose pre code{background:none;border:0;padding:0;font-size:13.5px;word-break:normal;white-space:pre}\n.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}\n.prose table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}\n.prose th,.prose td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}\n.prose th{background:var(--soft);color:var(--ink);font-weight:600;white-space:nowrap}.prose tr:last-child td{border-bottom:0}\n.prose img,.prose video{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto}\n.prose hr{border:0;border-top:1px solid var(--line);margin:28px 0}\n.private{font-size:12px;color:var(--muted);white-space:nowrap}\n.section-title{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:20px;margin:34px 0 12px}\n.attach{display:grid;gap:14px}\n.attach figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}\n.attach img,.attach video{width:100%;height:auto;border-radius:10px;display:block;background:var(--soft)}\n.attach figcaption{font-size:14px;color:var(--muted);margin-top:8px}\n.attach ul{margin:0;padding-left:20px}.attach li{margin:4px 0;font-size:15px}\n.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}\n.attach details summary{cursor:pointer;color:var(--accent);font-weight:600}\n.updates{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 20px}\n.updates li{margin:10px 0}.updates time{font-weight:600;color:var(--ink);margin-right:6px}\nfooter{color:var(--muted);font-size:13px;padding:28px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}\n.prose{overflow-wrap:break-word}\n.totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 6px 20px -6px rgb(0 0 0/.35);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}\n.totop.on{opacity:1;pointer-events:auto}.totop .ico{width:20px;height:20px}\n@media (prefers-reduced-motion:reduce){.totop{transition:none}}\n@media (max-width:640px){\nbody{font-size:16.5px;line-height:1.72}\n.wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}\n.hero .wrap{padding-top:16px;padding-bottom:20px}.crumb{margin-bottom:12px;padding:6px 0}\nh1{font-size:25px;line-height:1.3}.meta{gap:6px 16px;font-size:13.5px}\nmain{padding-top:16px}\n.card{padding:14px 15px;border-radius:14px;margin-bottom:12px}.card p{font-size:16.5px;line-height:1.65}\n.toc{padding:12px 15px;margin-bottom:16px}.toc ol{columns:1}.toc li{font-size:15.5px;margin:6px 0}.toc ul li{font-size:15px}\n.prose{padding:2px 15px 16px;border-radius:14px}\n.prose h2{font-size:21px;margin-top:28px}.prose h3{font-size:18px;margin-top:22px}\n.prose table{font-size:14px}.prose th,.prose td{padding:7px 10px}\n.prose th{white-space:normal;min-width:84px}.prose td{min-width:84px}\n.prose pre{padding:12px;border-radius:10px}.prose pre code{font-size:12.5px}\n.prose code{font-size:13.5px}\n.section-title{font-size:19px;margin-top:28px}\nfooter{padding-bottom:84px}footer .wrap{flex-direction:column}\n}\n@media print{body{background:#fff}.toc,.crumb{display:none}.card,.prose{box-shadow:none}}\n\u003c/style>\n\u003c/head>\n\u003cbody id=\"top\">\n\u003cheader class=\"hero\">\u003cdiv class=\"wrap\">\n\u003ca class=\"crumb\" href=\"https://bauloc.github.io/artifact/5lbcr8a0.html\" target=\"_top\">\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m15 18-6-6 6-6\"/>\u003c/svg> Mục lục nghiên cứu\u003c/a>\n\u003cp class=\"eyebrow\">Ghi chú nghiên cứu\u003c/p>\n\u003ch1>Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền\u003c/h1>\n\u003cul class=\"chips\">\u003cli class=\"chip\">giọng nói AI\u003c/li>\u003cli class=\"chip\">lip-sync\u003c/li>\u003cli class=\"chip\">bản quyền âm thanh\u003c/li>\u003cli class=\"chip\">YouTube Shorts\u003c/li>\u003c/ul>\n\u003cdiv class=\"meta\">\n\u003cdiv>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"10\"/>\u003cpath d=\"M12 6v6l4 2\"/>\u003c/svg> Bắt đầu \u003cb>20:57 · Chủ Nhật, 15/11/2026\u003c/b>\u003c/div>\n\n\u003cdiv>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 7v14\"/>\u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>\u003c/svg> Khoảng \u003cb>24 phút\u003c/b> đọc\u003c/div>\n\u003c/div>\n\u003c/div>\u003c/header>\n\u003cmain class=\"wrap\">\n\u003csection class=\"card idea\">\u003ch2>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/>\u003cpath d=\"M9 18h6\"/>\u003cpath d=\"M10 22h4\"/>\u003c/svg> Ý tưởng ban đầu\u003c/h2>\u003cp>Tôi làm một series hài tiếng Việt vẽ bằng code trên máy Mac Apple Silicon, đăng YouTube Shorts có kiếm tiền và TikTok. Công cụ nào cho mỗi nhân vật một giọng tiếng Việt nghe rõ, kể cả nhân bản giọng của chính tôi; làm sao để miệng vẽ bằng code khớp với giọng; và những âm thanh meme, hiệu ứng âm thanh miễn phí nào phổ biến ở Việt Nam có thể lưu trong dự án để dùng lại mà không vướng bản quyền?\u003c/p>\u003c/section>\n\u003csection class=\"card answer\">\u003ch2>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M21.801 10A10 10 0 1 1 17 3.335\"/>\u003cpath d=\"m9 11 3 3L22 4\"/>\u003c/svg> Kết luận nhanh\u003c/h2>\u003cp>Giọng: lựa chọn miễn phí tốt nhất là VieNeu-TTS v3 (Apache-2.0, chạy offline trên Mac, có giọng ba miền, nhân bản giọng từ 3-8 s, cho phép kiếm tiền); phần lớn giọng miễn phí khác chỉ cho dùng phi thương mại, còn các dịch vụ trả phí dùng được gồm ElevenLabs, Google Cloud và Gemini TTS, Azure gói trả phí, FPT.AI và Vbee. Lip-sync: miệng vector chỉ cần danh sách khẩu hình có mốc thời gian, lấy từ chính TTS engine hoặc căn chỉnh bằng Montreal Forced Aligner hay stable-ts cộng quy tắc chính tả tiếng Việt; công cụ AI tạo khuôn mặt biết nói không áp dụng được. Âm thanh meme: gần như không clip nào có giấy phép và Việt Nam không có fair use, nên chỉ lưu hiệu ứng CC0, âm thanh tự tạo bằng code và bản tự thu câu cửa miệng; nhạc thịnh hành chỉ thêm ngay trong app TikTok.\u003c/p>\u003c/section>\n\u003cdetails class=\"toc\" open>\u003csummary>\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M3 12h.01\"/>\u003cpath d=\"M3 18h.01\"/>\u003cpath d=\"M3 6h.01\"/>\u003cpath d=\"M8 12h13\"/>\u003cpath d=\"M8 18h13\"/>\u003cpath d=\"M8 6h13\"/>\u003c/svg> Mục lục bài\u003c/summary>\u003col>\u003cli>\u003ca href=\"#mục-lục\">Mục lục\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#1-giọng-nói-tts-tiếng-việt-và-nhân-bản-giọng\">1. Giọng nói: TTS tiếng Việt và nhân bản giọng\u003c/a>\u003cul>\u003cli>\u003ca href=\"#miễn-phí-chạy-cục-bộ-dùng-được-trong-video-kiếm-tiền\">Miễn phí, chạy cục bộ, dùng được trong video kiếm tiền\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#miễn-phí-nhưng-không-dùng-được-trong-video-kiếm-tiền\">Miễn phí nhưng không dùng được trong video kiếm tiền\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#dịch-vụ-trả-phí-cho-phép-dùng-thương-mại\">Dịch vụ trả phí cho phép dùng thương mại\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#bối-cảnh-chính-sách\">Bối cảnh chính sách\u003c/a>\u003c/li>\u003c/ul>\u003c/li>\u003cli>\u003ca href=\"#2-lip-sync-cho-miệng-vẽ-bằng-code\">2. Lip-sync cho miệng vẽ bằng code\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#3-hiệu-ứng-âm-thanh-miễn-phí-an-toàn-khi-kiếm-tiền\">3. Hiệu ứng âm thanh miễn phí, an toàn khi kiếm tiền\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#4-âm-thanh-meme-ở-việt-nam\">4. Âm thanh meme ở Việt Nam\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#5-thiết-lập-đề-xuất\">5. Thiết lập đề xuất\u003c/a>\u003c/li>\u003cli>\u003ca href=\"#6-câu-hỏi-còn-bỏ-ngỏ\">6. Câu hỏi còn bỏ ngỏ\u003c/a>\u003c/li>\u003c/ol>\u003c/details>\n\u003carticle class=\"prose\">\u003cp>\u003cstrong>Câu hỏi.\u003c/strong> Với một series hài tiếng Việt vẽ bằng code, đăng trên YouTube Shorts (có bật kiếm tiền) và TikTok, làm trên máy Mac Apple Silicon:\u003c/p>\n\u003cul>\n\u003cli>công cụ nào có thể cho mỗi nhân vật một giọng tiếng Việt nghe rõ, kể cả bản nhân bản (clone) giọng của chính người làm;\u003c/li>\n\u003cli>làm sao để khẩu hình miệng vẽ bằng code khớp với giọng đó;\u003c/li>\n\u003cli>những âm thanh meme và hiệu ứng âm thanh miễn phí nào đang phổ biến ở Việt Nam có thể lưu trong dự án và dùng lại mà không vướng bản quyền?\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Trả lời.\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Giọng nói.\u003c/strong> Lựa chọn miễn phí tốt nhất là \u003cstrong>VieNeu-TTS v3\u003c/strong> (code và weights theo Apache-2.0). Nó chạy offline trên Mac, có preset giọng miền Bắc, miền Trung và miền Nam, nhân bản giọng từ 3-8 s âm thanh, và model card của nó cho phép rõ ràng việc dùng trong nội dung kiếm tiền. Phần lớn các giọng tiếng Việt miễn phí khác chỉ cho dùng phi thương mại nên không dùng được: giọng &quot;Linh&quot; của macOS, viXTTS, các bản fine-tune tiếng Việt của F5-TTS, VietTTS và các giọng Piper. Mẹo dùng edge-tts thì hoàn toàn không có giấy phép. Các dịch vụ trả phí cho phép dùng thương mại: ElevenLabs (từ US$6/tháng), Google Cloud và Gemini TTS, Azure ở gói trả phí, FPT.AI và Vbee.\u003c/li>\n\u003cli>\u003cstrong>Lip-sync.\u003c/strong> Miệng vector cần một danh sách khẩu hình có mốc thời gian, không cần video AI. Tiếng Việt có nhịp theo âm tiết (syllable-timed) và viết gần như đúng theo cách đọc, nên chỉ cần mốc thời gian của từng âm tiết cộng với quy tắc chính tả là đã trông ổn.\u003cul>\n\u003cli>Lấy mốc thời gian từ chính TTS engine (viseme của Azure, timestamp theo ký tự của ElevenLabs), hoặc căn (align) đoạn văn đã biết với âm thanh bằng Montreal Forced Aligner hay stable-ts.\u003c/li>\n\u003cli>Chế độ không phụ thuộc ngôn ngữ của Rhubarb Lip Sync là phương án dự phòng không cần cài đặt gì thêm.\u003c/li>\n\u003cli>Các công cụ AI tạo khuôn mặt biết nói (Wav2Lip, SadTalker, LatentSync, MuseTalk, Hedra, HeyGen) chỉ vẽ lại điểm ảnh của một khuôn mặt mà chúng nhận diện được, nên không áp dụng cho nhân vật vector phẳng.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Âm thanh meme.\u003c/strong> Gần như không clip meme nổi tiếng nào có giấy phép. Chúng được cắt từ bài hát, phim, TV, game, quảng cáo, streamer hoặc video cá nhân, và Việt Nam không có ngoại lệ sử dụng hợp lý kiểu fair use hay ngoại lệ cho nhại lại (parody). Những gì có thể lưu và dùng lại:\u003cul>\n\u003cli>hiệu ứng âm thanh CC0 (Freesound CC0, Kenney, OpenGameArt CC0, BigSoundBank);\u003c/li>\n\u003cli>âm thanh tự tạo từ đầu bằng code;\u003c/li>\n\u003cli>bản tự thu các câu cửa miệng của chính người làm;\u003c/li>\n\u003cli>nhạc thịnh hành được thêm ngay trong app TikTok lúc đăng, chỉ dùng cho TikTok.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Thời điểm kiểm tra:\u003c/strong> mọi link đều được mở ngày 2026-11-15, trừ khi dòng đó ghi khác. Giá, danh sách giọng và giấy phép model thay đổi thường xuyên.\u003c/p>\n\u003cp>\u003cstrong>Phương pháp.\u003c/strong> Bốn người nghiên cứu trên web lần lượt phụ trách TTS và nhân bản giọng, lip-sync, nguồn hiệu ứng âm thanh miễn phí, và âm thanh meme Việt Nam. Mỗi mảng có một người kiểm chứng (fact-checker) riêng mở lại nguồn và cố bác bỏ từng nhận định:\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Mảng\u003c/th>\n\u003cth>Số nhận định được kiểm tra\u003c/th>\n\u003cth>Xác nhận\u003c/th>\n\u003cth>Đã sửa\u003c/th>\n\u003cth>Bị bác bỏ\u003c/th>\n\u003cth>Chưa kiểm chứng được\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>TTS và nhân bản giọng\u003c/td>\n\u003ctd>52\u003c/td>\n\u003ctd>42\u003c/td>\n\u003ctd>6\u003c/td>\n\u003ctd>1\u003c/td>\n\u003ctd>2\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Lip-sync\u003c/td>\n\u003ctd>52\u003c/td>\n\u003ctd>49\u003c/td>\n\u003ctd>4\u003c/td>\n\u003ctd>0\u003c/td>\n\u003ctd>2\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Âm thanh meme\u003c/td>\n\u003ctd>38\u003c/td>\n\u003ctd>31\u003c/td>\n\u003ctd>13\u003c/td>\n\u003ctd>0\u003c/td>\n\u003ctd>0\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Hiệu ứng âm thanh\u003c/td>\n\u003ctd>40\u003c/td>\n\u003ctd>29\u003c/td>\n\u003ctd>6\u003c/td>\n\u003ctd>0\u003c/td>\n\u003ctd>3\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003cstrong>Tổng\u003c/strong>\u003c/td>\n\u003ctd>\u003cstrong>182\u003c/strong>\u003c/td>\n\u003ctd>\u003cstrong>151\u003c/strong>\u003c/td>\n\u003ctd>\u003cstrong>29\u003c/strong>\u003c/td>\n\u003ctd>\u003cstrong>1\u003c/strong>\u003c/td>\n\u003ctd>\u003cstrong>7\u003c/strong>\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Các chỉnh sửa đã được áp dụng vào nội dung bên dưới. Mục 6 liệt kê những gì còn bỏ ngỏ. Chưa ai nghe thử mẫu giọng nào, nên mọi nhận định về độ tự nhiên hay chất giọng vùng miền đều cần thử A/B trên chính lời thoại của series.\u003c/p>\n\u003cp>\u003cstrong>Dự án đã làm gì với nghiên cứu này:\u003c/strong> repo VideoBuilder giờ có một thư viện âm thanh CC0 (\u003ccode>assets/sfx\u003c/code>: 40 âm thanh và 4 gói với 416 file, giấy phép của từng cái đều được kiểm tra lại trên trang nguồn, kèm một manifest ghi nguồn và hash SHA-256). Repo cũng có một loader (\u003ccode>A.sample(id)\u003c/code>) và các âm thanh gag tự tạo từ đầu (boom, wah-wah, dramatic stab, chuông chùa, ding, buzzer, bộ lọc giọng loa phóng thanh). \u003ccode>docs/meme-sounds.md\u003c/code> chứa danh mục meme kèm cách an toàn để tạo ra tiếng cười cho từng meme.\u003c/p>\n\u003ch2 id=\"mục-lục\">Mục lục\u003c/h2>\n\u003col>\n\u003cli>\u003ca href=\"#1-giọng-nói-tts-tiếng-việt-và-nhân-bản-giọng\">Giọng nói: TTS tiếng Việt và nhân bản giọng\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#2-lip-sync-cho-miệng-vẽ-bằng-code\">Lip-sync cho miệng vẽ bằng code\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#3-hiệu-ứng-âm-thanh-miễn-phí-an-toàn-khi-kiếm-tiền\">Hiệu ứng âm thanh miễn phí, an toàn khi kiếm tiền\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#4-âm-thanh-meme-ở-việt-nam\">Âm thanh meme ở Việt Nam\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#5-thiết-lập-đề-xuất\">Thiết lập đề xuất\u003c/a>\u003c/li>\n\u003cli>\u003ca href=\"#6-câu-hỏi-còn-bỏ-ngỏ\">Câu hỏi còn bỏ ngỏ\u003c/a>\u003c/li>\n\u003c/ol>\n\u003ch2 id=\"1-giọng-nói-tts-tiếng-việt-và-nhân-bản-giọng\">1. Giọng nói: TTS tiếng Việt và nhân bản giọng\u003c/h2>\n\u003ch3 id=\"miễn-phí-chạy-cục-bộ-dùng-được-trong-video-kiếm-tiền\">Miễn phí, chạy cục bộ, dùng được trong video kiếm tiền\u003c/h3>\n\u003cp>\u003cstrong>VieNeu-TTS v3 Turbo\u003c/strong> (\u003ca href=\"https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo\" target=\"_blank\" rel=\"noopener\">model card\u003c/a>, \u003ca href=\"https://github.com/pnnbao97/VieNeu-TTS\" target=\"_blank\" rel=\"noopener\">GitHub\u003c/a>, \u003ca href=\"https://pypi.org/project/vieneu/\" target=\"_blank\" rel=\"noopener\">PyPI \u003ccode>vieneu\u003c/code>\u003c/a>) là lựa chọn miễn phí duy nhất &quot;sạch&quot; về giấy phép:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Giấy phép:\u003c/strong> code, weights, bản xuất ONNX và các giọng preset đều theo Apache-2.0. Card ghi rằng âm thanh tạo ra &quot;may be used in commercial and monetized content … no additional license or fee&quot; (được dùng trong nội dung thương mại và có kiếm tiền … không cần thêm giấy phép hay phí).\u003c/li>\n\u003cli>\u003cstrong>Lịch sử:\u003c/strong> v3 Turbo ra mắt lần đầu vào tháng 6/2026 (repo tạo ngày 2026-06-05, vieneu 3.0.0 lên PyPI ngày 2026-06-07). Card được cập nhật lần cuối ngày 2026-09-23. SDK mới nhất là 3.8.4 (2026-11-10).\u003c/li>\n\u003cli>\u003cstrong>Giọng:\u003c/strong> một model Việt-Anh được huấn luyện từ đầu trên khoảng 10,000 h giọng nói. Đầu ra là 48 kHz mono.\u003cul>\n\u003cli>Card của bản 3.7.1 liệt kê 23 preset: 13 giọng miền Bắc, 2 giọng miền Trung và 8 giọng miền Nam.\u003c/li>\n\u003cli>Các preset miền Nam là Adam, Minh Triết, Thái Sơn và Đức Trí (nam), và Kim Thanh, Mỹ Duyên, Thùy Dung và Thục Đoan (nữ).\u003c/li>\n\u003cli>SDK 3.8.2 trở lên có 25 preset (15 miền Bắc, 2 miền Trung, 8 miền Nam), và giọng mặc định được đổi tên từ Minh Quân thành Hải Đăng. Hãy ghim (pin) phiên bản để danh sách giọng không đổi.\u003c/li>\n\u003cli>Không preset nào được gắn nhãn là giọng người già.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Nhân bản giọng:\u003c/strong> zero-shot từ một đoạn 3-8 s. Muốn giống hơn thì cần fine-tune LoRA trên 10-30 phút âm thanh, việc này cần GPU CUDA, và model đã fine-tune chưa chạy được trên nhánh CPU/ONNX.\u003c/li>\n\u003cli>\u003cstrong>Trên Mac:\u003c/strong> \u003ccode>uv sync\u003c/code> cài một bản build ONNX chạy CPU, không cần torch. \u003ccode>uv run python -m apps.openai_speech\u003c/code> dựng một endpoint \u003ccode>POST /v1/audio/speech\u003c/code> tương thích OpenAI trên localhost, mà Node có thể gọi bằng \u003ccode>fetch\u003c/code>.\u003c/li>\n\u003cli>\u003cstrong>Lưu ý:\u003c/strong> một số biến thể 0.3B GGUF và LoRA cũ hơn theo giấy phép CC-BY-NC-4.0, nên chỉ dùng v3 Turbo, Nano hoặc v2. Dữ liệu huấn luyện không được công bố. Một số tên preset trùng tên những người nổi tiếng có thật.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>VoxCPM2\u003c/strong> (\u003ca href=\"https://huggingface.co/openbmb/VoxCPM2\" target=\"_blank\" rel=\"noopener\">openbmb\u003c/a>) cũng theo Apache-2.0, hỗ trợ 30 ngôn ngữ, trong đó có tiếng Việt. Nó có thể thiết kế giọng (voice design) từ một mô tả bằng chữ (&quot;an old man from Hanoi, slow, raspy&quot;: một ông cụ Hà Nội, nói chậm, giọng khàn) và nhân bản giọng, và chạy trên Mac qua các bản port MLX trong mlx-audio. Chất lượng tiếng Việt của nó chưa được kiểm chứng.\u003c/p>\n\u003cp>\u003cstrong>Higgs TTS 3\u003c/strong> (\u003ca href=\"https://huggingface.co/bosonai/higgs-tts-3-4b\" target=\"_blank\" rel=\"noopener\">Boson AI\u003c/a>) chỉ cho dùng phi thương mại, trừ khoản &quot;Creator Use Grant&quot; của nó. Khoản cho phép đó cho dùng trong video kiếm tiền trên kênh của chính bạn, với điều kiện mọi video đều ghi công Boson AI.\u003c/p>\n\u003ch3 id=\"miễn-phí-nhưng-không-dùng-được-trong-video-kiếm-tiền\">Miễn phí nhưng không dùng được trong video kiếm tiền\u003c/h3>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Lựa chọn\u003c/th>\n\u003cth>Vì sao không\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>Giọng &quot;Linh&quot; của macOS (\u003ccode>say -v Linh\u003c/code>)\u003c/td>\n\u003ctd>Giấy phép macOS (§2F, \u003ca href=\"https://www.apple.com/legal/sla/docs/macOS27.pdf\" target=\"_blank\" rel=\"noopener\">macOS 27\u003c/a>) chỉ cho dùng System Voices &quot;for your personal, non-commercial use&quot; (cho mục đích cá nhân, phi thương mại) và cấm phát hành chúng vì mục đích thương mại. Personal Voice của Apple cũng bị giới hạn như vậy. Dùng làm giọng giữ chỗ để canh thời gian trong lúc dựng một tập thì không sao.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>viXTTS (\u003ca href=\"https://huggingface.co/capleaf/viXTTS\" target=\"_blank\" rel=\"noopener\">capleaf/viXTTS\u003c/a>)\u003c/td>\n\u003ctd>Coqui Public Model License: phi thương mại, và áp dụng cả cho đầu ra. Bộ dữ liệu viVoice theo CC-BY-NC-SA. Nó còn cho kết quả kém với những câu dưới 10 từ.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Các bản fine-tune tiếng Việt của F5-TTS (\u003ca href=\"https://huggingface.co/hynt/F5-TTS-Vietnamese-ViVoice\" target=\"_blank\" rel=\"noopener\">hynt\u003c/a>)\u003c/td>\n\u003ctd>CC-BY-NC-SA. Weights gốc của F5-TTS theo CC-BY-NC. Repo bản 100h giờ trả về HTTP 401.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>VietTTS, OmniVoice\u003c/td>\n\u003ctd>Các model huấn luyện sẵn theo CC-BY-NC.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Các giọng tiếng Việt của Piper (\u003ca href=\"https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN\" target=\"_blank\" rel=\"noopener\">rhasspy\u003c/a>)\u003c/td>\n\u003ctd>vivos theo CC-BY-NC-SA. 25hours_single được fine-tune từ giọng en_US Ryan, mà bộ dữ liệu của giọng này theo CC-BY-NC-SA. vais1000 được fine-tune từ giọng Lessac, vốn được huấn luyện trên dữ liệu chỉ dành cho nghiên cứu. Không giọng nào có chuỗi giấy phép thương mại sạch, và tất cả đều nghe như robot và đều là giọng miền Bắc.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>edge-tts (\u003ca href=\"https://github.com/rany2/edge-tts\" target=\"_blank\" rel=\"noopener\">GitHub\u003c/a>)\u003c/td>\n\u003ctd>Một client không chính thức cho dịch vụ Read Aloud của Edge, vốn không có giấy phép cho kiểu sử dụng này. Một câu trả lời trên Microsoft Q&amp;A năm 2024 (tác giả ẩn danh) cảnh báo rằng dùng nó mà không có subscription Azure có thể vi phạm điều khoản. Chính các giọng này có thể dùng hợp pháp trên Azure trả phí.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003ch3 id=\"dịch-vụ-trả-phí-cho-phép-dùng-thương-mại\">Dịch vụ trả phí cho phép dùng thương mại\u003c/h3>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Dịch vụ\u003c/th>\n\u003cth>Giọng tiếng Việt\u003c/th>\n\u003cth>Nhân bản giọng\u003c/th>\n\u003cth>Giá (kiểm tra 2026-11-15)\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://elevenlabs.io/docs/overview/models\" target=\"_blank\" rel=\"noopener\">ElevenLabs\u003c/a>\u003c/td>\n\u003ctd>v4, v4 Turbo, v3 và Flash v2.5 hỗ trợ tiếng Việt; Multilingual v2 thì không. Có thể tìm thấy giọng miền Nam trong thư viện cộng đồng.\u003c/td>\n\u003ctd>Instant từ 1-2 phút âm thanh (gói Starter trở lên). Professional từ ít nhất 30 phút, lý tưởng là 1-3 giờ, chỉ với giọng của chính mình, có xác minh (gói Creator trở lên).\u003c/td>\n\u003ctd>Gói miễn phí là phi thương mại. Starter US$6/tháng, Creator US$22/tháng.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types\" target=\"_blank\" rel=\"noopener\">Google Cloud TTS\u003c/a>\u003c/td>\n\u003ctd>30 giọng Chirp 3 HD, cùng Neural2, WaveNet và Standard.\u003c/td>\n\u003ctd>Instant Custom Voice hỗ trợ vi-VN, nhưng chỉ cho người dùng nằm trong danh sách cho phép (allow-list), thông qua bộ phận bán hàng.\u003c/td>\n\u003ctd>Miễn phí 1M ký tự Chirp 3 HD mỗi tháng.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://ai.google.dev/gemini-api/docs/speech-generation\" target=\"_blank\" rel=\"noopener\">Gemini TTS\u003c/a> (gemini-3.8-flash-tts / -lite)\u003c/td>\n\u003ctd>Đã GA cho tiếng Việt. Phong cách, chất giọng vùng miền và cảm xúc được điều khiển bằng prompt.\u003c/td>\n\u003ctd>Sao chép giọng (voice replication) từ một đoạn 10-30 s cộng một câu đồng ý nói bằng tiếng Việt, trên project Tier 1 trả phí. Trên Google Cloud, voice design và voice replication vẫn ở giai đoạn Preview.\u003c/td>\n\u003ctd>Flash: US$9 cho 1M audio token đến hết 2026-12-31. Flash-Lite: US$6 cho 1M (US$12 từ 2027-01-01). Đầu ra có watermark SynthID.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts\" target=\"_blank\" rel=\"noopener\">Azure AI Speech\u003c/a>\u003c/td>\n\u003ctd>HoaiMy (nữ), NamMinh (nam), và Linh MAI-Voice-2-Flash (preview).\u003c/td>\n\u003ctd>Personal Voice và Professional Voice hỗ trợ vi-VN nhưng thuộc diện Limited Access, được duyệt qua một biểu mẫu.\u003c/td>\n\u003ctd>Neural US$15 cho 1M ký tự. \u003cstrong>Quyền thương mại với đầu ra chỉ áp dụng cho gói trả phí\u003c/strong> (Microsoft Product Terms, được trích trong một câu trả lời Microsoft Q&amp;A ngày 2026-03-03), nên âm thanh tạo trên gói miễn phí F0 không được bảo đảm quyền này.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://docs.fpt.ai/docs/en/speech/api/text-to-speech/\" target=\"_blank\" rel=\"noopener\">FPT.AI\u003c/a>\u003c/td>\n\u003ctd>banmai, lannhi (nữ miền Nam), leminh, myan, thuminh, giahuy, linhsan (nữ miền Nam). Không có giọng nam miền Nam.\u003c/td>\n\u003ctd>Không có trên API.\u003c/td>\n\u003ctd>Miễn phí 100k ký tự mỗi tháng. Trang điều khoản của họ trả về 404, nên cần xác nhận quyền dùng lại với bộ phận hỗ trợ.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://vbee.vn/en/pricing\" target=\"_blank\" rel=\"noopener\">Vbee\u003c/a>\u003c/td>\n\u003ctd>Thư viện lớn, trải khắp các vùng miền.\u003c/td>\n\u003ctd>Nhân bản nhanh ở mọi gói; nhân bản chuyên nghiệp ở các gói theo năm.\u003c/td>\n\u003ctd>Đầu ra thuộc về khách hàng, và các giọng trong thư viện được phép dùng để kiếm tiền (điều khoản §3.1.5, §4.2).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://platform.minimax.io/docs/api-reference/speech-t2a-http.md\" target=\"_blank\" rel=\"noopener\">MiniMax Speech 2.8\u003c/a>, \u003ca href=\"https://docs.fish.audio/developer-guide/models-pricing/models-overview\" target=\"_blank\" rel=\"noopener\">Fish Audio\u003c/a>\u003c/td>\n\u003ctd>Có hỗ trợ tiếng Việt, chất lượng chưa kiểm chứng.\u003c/td>\n\u003ctd>Cả hai đều nhân bản giọng được.\u003c/td>\n\u003ctd>MiniMax HD US$100 cho 1M ký tự. Fish US$15 cho 1M byte UTF-8 (mỗi chữ cái tiếng Việt chiếm 2-3 byte).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>OpenAI TTS\u003c/td>\n\u003ctd>Dùng được, nhưng các giọng được &quot;optimized for English&quot; (tối ưu cho tiếng Anh).\u003c/td>\n\u003ctd>Chỉ qua bộ phận bán hàng.\u003c/td>\n\u003ctd>\u003cstrong>Đã bị khai tử (deprecated):\u003c/strong> tts-1, tts-1-hd và gpt-4o-mini-tts ngừng hoạt động ngày 2027-01-06. Đừng xây dựng dựa trên nó.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>Viettel AI, VNPT SmartVoice, VAIS và Zalo AI có tồn tại, nhưng họ chỉ báo giá theo yêu cầu hoặc sau khi tạo tài khoản, và không đọc được điều khoản của họ.\u003c/p>\n\u003ch3 id=\"bối-cảnh-chính-sách\">Bối cảnh chính sách\u003c/h3>\n\u003cul>\n\u003cli>YouTube chỉ yêu cầu khai báo dùng AI với nội dung trông như thật. &quot;Creators don&#39;t need to disclose non-realistic content that&#39;s made with AI&quot; (nhà sáng tạo không cần khai báo nội dung không giống thật được làm bằng AI), và video hoạt hình hoàn toàn được nêu làm ví dụ. &quot;Cloning one&#39;s own voice to create voice overs&quot; (nhân bản giọng của chính mình để lồng tiếng) được liệt kê là một thay đổi nhỏ (\u003ca href=\"https://support.google.com/youtube/answer/14328491\" target=\"_blank\" rel=\"noopener\">trang trợ giúp\u003c/a>).\u003c/li>\n\u003cli>Rủi ro thực sự với việc kiếm tiền là chính sách &quot;inauthentic content&quot; (nội dung không chân thực). Bản làm rõ tháng 7/2026 của YouTube nêu đích danh &quot;videos where characters are put in the same situation over and over again with the same outcome&quot; (video mà nhân vật bị đặt vào cùng một tình huống lặp đi lặp lại với cùng một kết cục) và &quot;templated storylines&quot; (cốt truyện theo khuôn mẫu) (Tubefilter, 2026-07-13). Mỗi tập cần một tình huống thực sự mới.\u003c/li>\n\u003cli>Giọng tổng hợp không khớp với tham chiếu Content ID. Rủi ro nằm ở giấy phép model và việc nhân bản giọng người khác khi chưa được đồng ý. YouTube giờ còn có &quot;likeness claims&quot; (khiếu nại về hình ảnh, giọng nói giống người thật) cho nội dung AI trùng với khuôn mặt hoặc giọng nói của một người có thật.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"2-lip-sync-cho-miệng-vẽ-bằng-code\">2. Lip-sync cho miệng vẽ bằng code\u003c/h2>\n\u003cp>\u003cstrong>Dữ liệu cần tạo:\u003c/strong> với mỗi câu thoại, một danh sách khẩu hình có mốc thời gian, cộng với độ mở miệng (0-1) cho từng khung hình. Bộ khẩu hình của Rhubarb dùng rất tốt:\u003c/p>\n\u003cul>\n\u003cli>A: khép môi (m, b, p)\u003c/li>\n\u003cli>B: hé môi, hai hàm răng chạm nhau\u003c/li>\n\u003cli>C: mở\u003c/li>\n\u003cli>D: mở rộng\u003c/li>\n\u003cli>E: hơi tròn môi\u003c/li>\n\u003cli>F: chu môi\u003c/li>\n\u003cli>G: răng chạm môi dưới (f, v)\u003c/li>\n\u003cli>H: lưỡi nâng lên (l)\u003c/li>\n\u003cli>X: nghỉ\u003c/li>\n\u003c/ul>\n\u003cp>Lưu dữ liệu theo schema JSON của Rhubarb, để có thể thả đầu ra của Rhubarb vào mà không cần sửa: \u003ccode>{ words, mouthCues: [{ start, end, value }], envelope }\u003c/code>.\u003c/p>\n\u003cp>\u003cstrong>Vì sao quy tắc dùng được cho tiếng Việt:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>Mỗi âm tiết khi viết, cách nhau bằng dấu cách, là một nhịp mở-đóng miệng, và chính tả gần sát với cách phát âm.\u003c/li>\n\u003cli>Thanh điệu thể hiện qua cao độ chứ không qua khẩu hình môi, nên hãy bỏ năm dấu thanh (NFD) và giữ các dấu của nguyên âm (ă, â, ê, ô, ơ, ư).\u003c/li>\n\u003cli>Phụ âm đầu b, m, p → A (ít nhất một khung hình); ph → G; v → G với người nói giọng Hà Nội nhưng → B với giọng Sài Gòn thông tục; l → H.\u003c/li>\n\u003cli>Với người nói giọng miền Nam, -n và -t sau nguyên âm hàng sau nghe như -ng và -c. Sau nguyên âm tròn môi, nhiều người khép môi lại ([ŋ͡m], [k͡p]), nên những vần như ông, ung và óc khép về A.\u003c/li>\n\u003cli>Microsoft công bố một bảng ánh xạ âm vị sang viseme cho vi-VN, làm cơ sở cho các ánh xạ này (\u003ca href=\"https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis-viseme\" target=\"_blank\" rel=\"noopener\">tài liệu viseme của Azure\u003c/a>).\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Lấy mốc thời gian từ đâu:\u003c/strong>\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Nguồn\u003c/th>\n\u003cth>Cho ra\u003c/th>\n\u003cth>Giấy phép và chi phí\u003c/th>\n\u003cth>Ghi chú\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>Azure TTS \u003ccode>visemeReceived\u003c/code> + \u003ccode>wordBoundary\u003c/code>\u003c/td>\n\u003ctd>ID viseme và thời gian từng từ, tính bằng tick 100 ns\u003c/td>\n\u003ctd>Chỉ gói trả phí mới được dùng thương mại; Node SDK theo MIT\u003c/td>\n\u003ctd>Chỉ các giọng chuẩn (HoaiMy, NamMinh) phát ra viseme vi-VN. Các giọng HD (DragonHD) không hỗ trợ viseme hay bookmark.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Timestamp của ElevenLabs\u003c/td>\n\u003ctd>Thời điểm bắt đầu và kết thúc của từng ký tự\u003c/td>\n\u003ctd>Gói trả phí\u003c/td>\n\u003ctd>v3 và Flash dùng \u003ccode>/v1/text-to-speech/{voice}/with-timestamps\u003c/code>. v4 dùng \u003ccode>/v1/text-to-dialogue/with-timestamps\u003c/code>. Forced Alignment API của họ không liệt kê tiếng Việt.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Timepoint \u003ccode>&lt;mark&gt;\u003c/code> của Google TTS (v1beta1)\u003c/td>\n\u003ctd>Chỉ những thời điểm bạn đánh dấu\u003c/td>\n\u003ctd>Trả phí\u003c/td>\n\u003ctd>Chirp 3 HD không hỗ trợ \u003ccode>&lt;mark&gt;\u003c/code>, nên chính những giọng tự nhiên nhất lại không cho mốc thời gian.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://montreal-forced-aligner.readthedocs.io/\" target=\"_blank\" rel=\"noopener\">Montreal Forced Aligner\u003c/a> 3.4.3\u003c/td>\n\u003ctd>TextGrid ở mức âm vị (phone)\u003c/td>\n\u003ctd>Code theo MIT; model tiếng Việt theo CC BY 4.0\u003c/td>\n\u003ctd>Các model \u003ccode>vietnamese_mfa\u003c/code> và \u003ccode>vietnamese_ho_chi_minh_city_mfa\u003c/code> / \u003ccode>vietnamese_hanoi_mfa\u003c/code>. Model phát hành theo CC BY 4.0, nhưng được huấn luyện một phần trên VIVOS (CC BY-NC-SA) và GlobalPhone (giấy phép ELRA): cần lưu ý về nguồn gốc dữ liệu.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/jianfch/stable-ts\" target=\"_blank\" rel=\"noopener\">stable-ts\u003c/a> 2.19.1\u003c/td>\n\u003ctd>Thời gian từng từ (= âm tiết) cho một đoạn văn đã biết: \u003ccode>--align line.txt --language vi\u003c/code>\u003c/td>\n\u003ctd>MIT; weights Whisper theo Apache-2.0 hoặc MIT\u003c/td>\n\u003ctd>Chạy trên Apple Silicon qua MLX Whisper. Công cụ căn chỉnh đơn giản nhất cho việc này.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/ggml-org/whisper.cpp\" target=\"_blank\" rel=\"noopener\">whisper.cpp\u003c/a> 1.9.5\u003c/td>\n\u003ctd>Transcript và thời gian từng từ ở mức ước chừng\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Chạy Metal gốc. Dùng để kiểm tra một bản thu thực tế đã nói gì.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://github.com/DanielSWolf/rhubarb-lip-sync\" target=\"_blank\" rel=\"noopener\">Rhubarb Lip Sync\u003c/a> 1.14.0\u003c/td>\n\u003ctd>Mouth cue lấy thẳng từ âm thanh\u003c/td>\n\u003ctd>MIT\u003c/td>\n\u003ctd>Bộ nhận dạng \u003ccode>phonetic\u003c/code> không phụ thuộc ngôn ngữ nhưng giải mã bằng model âm vị tiếng Anh. Chỉ phát hành bản x86_64 (chạy qua Rosetta), trừ khi tự build cho arm64.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Đường bao biên độ (amplitude envelope)\u003c/td>\n\u003ctd>Chỉ độ mở miệng\u003c/td>\n\u003ctd>Code tự viết\u003c/td>\n\u003ctd>Dùng được với mọi giọng; kết hợp với khẩu hình.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>\u003cstrong>Tránh dùng cho kênh kiếm tiền:\u003c/strong> model căn chỉnh tiếng Việt mặc định của WhisperX (\u003ccode>nguyenvulebinh/wav2vec2-base-vi-vlsp2020\u003c/code>), phần lớn checkpoint wav2vec2 tiếng Việt, và mọi bộ weights MMS / ctc-forced-aligner. Tất cả đều theo CC BY-NC 4.0. Allosaurus theo GPL, giấy phép model không ghi rõ và không còn được bảo trì. Papagayo-NG (GPL) là một GUI thao tác bằng tay, không còn hoạt động từ 2023.\u003c/p>\n\u003cp>\u003cstrong>Công cụ AI tạo khuôn mặt biết nói không áp dụng được ở đây.\u003c/strong> Wav2Lip là phi thương mại. SadTalker, LatentSync và MuseTalk có giấy phép thoáng nhưng cần một khuôn mặt raster nhận diện được. Hedra (từ US$20/tháng) và HeyGen (từ US$29/tháng) render nguyên cả clip raster. Không công cụ nào xuất ra tham số miệng cho một rig vector.\u003c/p>\n\u003ch2 id=\"3-hiệu-ứng-âm-thanh-miễn-phí-an-toàn-khi-kiếm-tiền\">3. Hiệu ứng âm thanh miễn phí, an toàn khi kiếm tiền\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>Nguồn\u003c/th>\n\u003cth>Giấy phép\u003c/th>\n\u003cth>Dùng thương mại mà không cần ghi công?\u003c/th>\n\u003cth>Ghi chú\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>\u003ca href=\"https://freesound.org/help/faq/\" target=\"_blank\" rel=\"noopener\">Freesound\u003c/a>\u003c/td>\n\u003ctd>Theo từng âm thanh\u003c/td>\n\u003ctd>Được với CC0; CC-BY cần ghi công; không được với CC-BY-NC và Sampling+\u003c/td>\n\u003ctd>File gốc cần đăng nhập miễn phí. Các file MP3 xem trước chất lượng cao (HQ) công khai đo được khoảng 170-240 kbps (VBR), tốt hơn mức 128 kbps ghi trong tài liệu.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://kenney.nl/support\" target=\"_blank\" rel=\"noopener\">Kenney\u003c/a>\u003c/td>\n\u003ctd>CC0\u003c/td>\n\u003ctd>Được\u003c/td>\n\u003ctd>10 gói âm thanh định dạng OGG. Tải về qua một link có chữ ký, tồn tại khoảng 5 phút và chỉ cần header Referer.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://opengameart.org/content/100-cc0-sfx\" target=\"_blank\" rel=\"noopener\">OpenGameArt\u003c/a>\u003c/td>\n\u003ctd>Theo từng mục\u003c/td>\n\u003ctd>Được với các mục CC0\u003c/td>\n\u003ctd>Kiểm tra giấy phép trên từng trang; bộ lọc CC0 không đáng tin.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://bigsoundbank.com/droit.html\" target=\"_blank\" rel=\"noopener\">BigSoundBank\u003c/a>\u003c/td>\n\u003ctd>CC0 / WTFPL / public domain với các âm thanh &quot;Free and Royalty Free&quot;\u003c/td>\n\u003ctd>Được\u003c/td>\n\u003ctd>Trang này ghi các âm thanh đó &quot;are not registered in Content ID or in any other recognition system&quot; (không được đăng ký trong Content ID hay bất kỳ hệ thống nhận dạng nào khác). Một trong những nguồn sạch nhất.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://mixkit.co/license/\" target=\"_blank\" rel=\"noopener\">Mixkit\u003c/a>\u003c/td>\n\u003ctd>Mixkit Sound Effects Free License\u003c/td>\n\u003ctd>Được\u003c/td>\n\u003ctd>Giấy phép cấm bất kỳ ai đăng ký các âm thanh này với Content ID. Điều khoản người dùng (điều 9) cấm tải hàng loạt bằng script, nên hãy tải bằng tay.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://pixabay.com/service/terms/\" target=\"_blank\" rel=\"noopener\">Pixabay\u003c/a>\u003c/td>\n\u003ctd>Pixabay Content License\u003c/td>\n\u003ctd>Được\u003c/td>\n\u003ctd>Một số người đóng góp có đăng ký bản nhạc với Content ID; hãy bỏ qua mọi thứ được đánh dấu là đã đăng ký. Trang này chặn request từ script.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://sonniss.com/gdc-bundle-license/\" target=\"_blank\" rel=\"noopener\">Sonniss GDC bundles\u003c/a>\u003c/td>\n\u003ctd>Royalty-free, không giới hạn số người dùng\u003c/td>\n\u003ctd>Được\u003c/td>\n\u003ctd>7.5 GB+ mỗi năm; không được dùng để huấn luyện AI, không được bán lại dưới dạng SFX.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>YouTube Audio Library\u003c/td>\n\u003ctd>Theo từng bản\u003c/td>\n\u003ctd>Được, nhưng chỉ trên YouTube\u003c/td>\n\u003ctd>Trang trợ giúp không nói gì về các nền tảng khác, nên không dùng cho video cũng đăng lên TikTok.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>Zapsplat, Uppbeat\u003c/td>\n\u003ctd>Gói miễn phí bắt buộc ghi công\u003c/td>\n\u003ctd>Không (gói miễn phí)\u003c/td>\n\u003ctd>Gói trả phí bỏ yêu cầu ghi công; giá chưa kiểm chứng.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>\u003ca href=\"https://sound-effects.bbcrewind.co.uk/licensing\" target=\"_blank\" rel=\"noopener\">BBC Sound Effects\u003c/a>\u003c/td>\n\u003ctd>RemArc (phi thương mại)\u003c/td>\n\u003ctd>\u003cstrong>Không\u003c/strong>\u003c/td>\n\u003ctd>Cấm kiếm tiền và cấm tải lên mạng xã hội. Người dùng thương mại &quot;must purchase the sound from Pro Sound Effects&quot; (phải mua âm thanh từ Pro Sound Effects).\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003c/div>\u003cp>\u003cstrong>Sự thật về Content ID:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>YouTube không chấp nhận làm tham chiếu Content ID: nội dung Creative Commons, tư liệu thuộc phạm vi công cộng, &quot;Sound effects, soundbeds, or production loops&quot; (hiệu ứng âm thanh, nền âm thanh hay vòng lặp sản xuất), hay nội dung được cấp phép không độc quyền (\u003ca href=\"https://support.google.com/youtube/answer/2605065\" target=\"_blank\" rel=\"noopener\">điều kiện\u003c/a>).\u003c/li>\n\u003cli>Vẫn có trường hợp khớp nhầm khi một âm thanh CC0 nằm bên trong một bài hát đã được đăng ký. FAQ của Freesound nói những trường hợp này &quot;most often&quot; (thường nhất) được giải quyết bằng khiếu nại ngược (dispute), và những âm thanh &quot;modified with plugins, stretched or slowed&quot; (đã chỉnh bằng plugin, kéo giãn hay làm chậm) ít bị khớp hơn.\u003c/li>\n\u003cli>Giữ một manifest (URL nguồn, giấy phép, ngày, hash) làm bằng chứng.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"4-âm-thanh-meme-ở-việt-nam\">4. Âm thanh meme ở Việt Nam\u003c/h2>\n\u003cp>\u003cstrong>Mọi người đang dùng gì (2024-2026):\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>SFX và clip toàn cầu: vine boom, bruh, tiếng &quot;wow&quot; anime, đoạn lộ diện (reveal) của Among Us, FAHHH, sad violin, &quot;dun dun dunnn&quot;, metal pipe, Astronomia và &quot;Oh No&quot;.\u003c/li>\n\u003cli>Clip câu cửa miệng tiếng Việt: &quot;ối dồi ôi&quot;, &quot;gòi gòi tới công chuyện&quot;, &quot;trời ơi cứu tui&quot;, &quot;dữ chưa&quot;, &quot;ét o ét&quot;, &quot;gét gô&quot;, &quot;còn cái nịt&quot;, câu &quot;trình&quot; của HIEUTHUHAI, và các clip của Khá Bảnh và Huấn Hoa Hồng.\u003c/li>\n\u003cli>Bài hát: See Tình, Bắc Bling, Super Idol.\u003c/li>\n\u003cli>Bảng xếp hạng Việt Nam của Myinstants là tín hiệu cụ thể nhất (\u003ca href=\"https://www.myinstants.com/en/index/vn/\" target=\"_blank\" rel=\"noopener\">đang thịnh hành\u003c/a>, \u003ca href=\"https://www.myinstants.com/en/best_of_all_time/vn/\" target=\"_blank\" rel=\"noopener\">mọi thời đại\u003c/a>). Số đếm ở đó là lượt &quot;views&quot; trên toàn thế giới của trang từng nút bấm, không phải lượt phát ở Việt Nam. Vine boom có khoảng 12M và &quot;ối dồi ôi&quot; khoảng 133k.\u003c/li>\n\u003c/ul>\n\u003cp>Danh mục đầy đủ, kèm nguồn gốc, rủi ro và phương án an toàn cho từng meme, nằm trong \u003ccode>docs/meme-sounds.md\u003c/code> của VideoBuilder. Các điểm chính:\u003c/p>\n\u003cul>\n\u003cli>\u003cstrong>Vine boom\u003c/strong> lấy từ &quot;Cinematic Session: Industrial Samples &amp; Impacts&quot; (2012) của Bluezone. Có thể mua giấy phép hợp pháp: Bluezone vẫn bán gói này với giá €16.95, royalty-free trọn đời.\u003c/li>\n\u003cli>\u003cstrong>&quot;Ối dồi ôi&quot;\u003c/strong>: file trên Myinstants có tên \u003ccode>y2mate-mp3cut_…\u003c/code>, là tên của một công cụ tải video YouTube, nên nó được cắt từ video YouTube của ai đó. Hãy coi nó là bản rip của bên thứ ba. Bản thân cụm từ này là một thán từ bình thường mà ai cũng nói được.\u003c/li>\n\u003cli>\u003cstrong>&quot;Oh no, oh no, no no no&quot;\u003c/strong> chính là giọng hát gốc năm 1964 của the Shangri-Las trong &quot;Remember (Walking in the Sand)&quot;, được dùng lại trong bản remix của Capone và Kreepa.\u003c/li>\n\u003cli>\u003cstrong>&quot;Dun dun dunnn&quot;\u003c/strong> lấy từ nhạc phim Young Frankenstein của John Morris (1974). \u003cstrong>Coffin dance\u003c/strong> là &quot;Astronomia&quot; của Tony Igy. \u003cstrong>To Be Continued\u003c/strong> là &quot;Roundabout&quot; của Yes. Tất cả đều có rủi ro cao.\u003c/li>\n\u003cli>\u003cstrong>&quot;Ét o ét&quot;\u003c/strong> lấy từ Bà Toạn Vlogs (2022). \u003cstrong>&quot;Gét gô&quot;\u003c/strong> lấy từ Tới Trời Thần (2022). \u003cstrong>&quot;Còn cái nịt&quot;\u003c/strong> lấy từ Tiến Bịp (2021), kéo theo cả vấn đề an toàn thương hiệu (brand safety) lẫn bản quyền.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Content ID xử lý một clip meme ngắn trong Short như thế nào:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>YouTube không công bố độ dài khớp tối thiểu, và khiếu nại cũng có thể được tạo thủ công.\u003c/li>\n\u003cli>Một khiếu nại với Short dài 1-3 phút sẽ chặn Short đó trên toàn thế giới. Với Short dưới 60 s, chính sách của bên khiếu nại được áp dụng: chặn, theo dõi hoặc kiếm tiền.\u003c/li>\n\u003cli>Với nội dung của bên thứ ba không phải âm nhạc (TV, phim, streamer), YouTube nói không có khoản nào được ghi nhận &quot;even when a Content ID monetize policy is set&quot; (kể cả khi đã đặt chính sách kiếm tiền của Content ID), nên bên khiếu nại không kiếm được gì và thường chọn chặn hoặc theo dõi.\u003c/li>\n\u003cli>Short chủ yếu gồm clip của người khác bị coi là &quot;non-original&quot; (không nguyên bản) và vi phạm quy định về nội dung dùng lại.\u003c/li>\n\u003cli>Từ 2027-02-01, muốn được chia sẻ doanh thu Shorts cần ít nhất 10M lượt xem Shorts đủ điều kiện trong 90 ngày.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Luật Việt Nam:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>Điều 25 Luật Sở hữu trí tuệ là một danh sách đóng các ngoại lệ. &quot;Trích dẫn hợp lý&quot; phải nhằm bình luận hoặc minh họa, có ghi nguồn, và không ảnh hưởng đến việc khai thác bình thường tác phẩm. Không có ngoại lệ cho nhại lại (parody).\u003c/li>\n\u003cli>Luật này lại được sửa đổi bởi Luật 131/2025/QH15 (thông qua ngày 2025-12-10, có hiệu lực từ 2026-04-01). Nghị định 134/2026/NĐ-CP (có hiệu lực từ 2026-04-09) sửa đổi Nghị định 17/2023.\u003c/li>\n\u003cli>Phạt hành chính và buộc gỡ bỏ thuộc phạm vi Nghị định 341/2025/NĐ-CP.\u003c/li>\n\u003cli>Ngày 2026-05-15, Bộ Công an khởi tố năm vụ án hình sự theo Điều 225 Bộ luật Hình sự (BH Media, Lululola, 1900 Group, Mây Sài Gòn, Giọng ca để đời) và khởi tố CEO của BH Media. Ngày 2026-08-05, công an TP.HCM khởi tố một ca sĩ vì đăng tải lên YouTube khi chưa được cấp phép.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Thư viện của các nền tảng:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>Điều khoản của TikTok không cấp phép bản ghi âm nào để dùng ở nơi khác và cấm kiếm tiền từ âm thanh đó trên dịch vụ khác. Tài khoản doanh nghiệp chỉ thấy Commercial Music Library (khoảng 1M bài hát; \u003ca href=\"https://www.tiktok.com/legal/page/row/terms-of-service/en\" target=\"_blank\" rel=\"noopener\">trang\u003c/a> cập nhật tháng 7/2026).\u003c/li>\n\u003cli>&quot;Sounds&quot; của CapCut chỉ dành cho mục đích cá nhân, phi thương mại. Các mục trên CapCut được đánh dấu &quot;commercial&quot; là &quot;Dual Use Materials&quot; (tư liệu dùng kép), mà việc dùng thương mại chỉ giới hạn ở mục đích quảng bá, tiếp thị, quảng cáo và in ấn.\u003c/li>\n\u003cli>Vì vậy không âm thanh nào trong số này được đưa vào bản master cũng được tải lên YouTube.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Những gì có thể lưu trong dự án:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>file CC0 kèm manifest;\u003c/li>\n\u003cli>các gag tự tổng hợp của chính series;\u003c/li>\n\u003cli>bản tự thu câu cửa miệng và thán từ của chính người làm;\u003c/li>\n\u003cli>sáng tác của chính mình;\u003c/li>\n\u003cli>giai điệu thuộc phạm vi công cộng do chính dự án render.\u003c/li>\n\u003c/ul>\n\u003cp>\u003cstrong>Những gì không được lưu:\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>bản rip từ Myinstants, TikTok, YouTube hay CapCut;\u003c/li>\n\u003cli>bất kỳ âm thanh nào từ bài hát, phim, TV, quảng cáo, anime hay game, kể cả giai điệu có bản quyền được hát lại hay tổng hợp lại;\u003c/li>\n\u003cli>clip của streamer và người có ảnh hưởng (influencer);\u003c/li>\n\u003cli>giả giọng những người thật có thể nhận ra;\u003c/li>\n\u003cli>âm thanh thương hiệu như tiếng chuông Zalo.\u003c/li>\n\u003c/ul>\n\u003ch2 id=\"5-thiết-lập-đề-xuất\">5. Thiết lập đề xuất\u003c/h2>\n\u003col>\n\u003cli>\u003cstrong>Giọng nói trước mắt:\u003c/strong> giữ các giọng ríu rít vô nghĩa (gibberish) của engine, hoặc cài VieNeu-TTS v3 cục bộ và ghim phiên bản.\u003cul>\n\u003cli>Preset miền Nam cho dàn nhân vật miền Nam.\u003c/li>\n\u003cli>Với nhân vật ông cụ Hà Nội, dùng một preset nam miền Bắc, làm chậm và hạ cao độ, hoặc dùng voice design của VoxCPM2 sau khi nghe thử.\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Giọng của người làm:\u003c/strong> thu từng câu thoại dưới dạng WAV 48 kHz mono.\u003cul>\n\u003cli>Kiểm tra bản thu bằng whisper.cpp.\u003c/li>\n\u003cli>Căn mốc thời gian bằng MFA (mức âm vị) hoặc stable-ts (mức âm tiết).\u003c/li>\n\u003cli>Ánh xạ sang khẩu hình bằng các quy tắc cho tiếng Việt.\u003c/li>\n\u003cli>Với câu thoại mới không thu âm, nhân bản giọng bằng VieNeu (3-8 s, chạy cục bộ) hoặc ElevenLabs Professional Voice Cloning (30 phút trở lên, trả phí).\u003c/li>\n\u003c/ul>\n\u003c/li>\n\u003cli>\u003cstrong>Dữ liệu lip-sync:\u003c/strong> mỗi câu thoại một file JSON theo schema của Rhubarb. Dùng viseme của Azure nếu chọn Azure, còn không thì dùng căn chỉnh cộng quy tắc, với đường bao biên độ điều khiển độ mở miệng.\u003c/li>\n\u003cli>\u003cstrong>Âm thanh:\u003c/strong> trước hết tổng hợp các gag bằng code. Sau đó dùng thư viện CC0 kèm manifest. Tự thu các câu cửa miệng của người làm cho những khoảnh khắc meme. Chỉ thêm nhạc thịnh hành ngay trong app TikTok.\u003c/li>\n\u003cli>\u003cstrong>Không bao giờ:\u003c/strong> phát hành giọng &quot;Linh&quot; của macOS, model hay công cụ căn chỉnh có giấy phép NC, edge-tts, hay clip meme rip từ bất cứ đâu.\u003c/li>\n\u003c/ol>\n\u003ch2 id=\"6-câu-hỏi-còn-bỏ-ngỏ\">6. Câu hỏi còn bỏ ngỏ\u003c/h2>\n\u003cul>\n\u003cli>Chưa ai nghe thử giọng nào. Các preset miền Nam của VieNeu, HoaiMy và NamMinh của Azure, Google Chirp 3 HD và các công cụ voice design đều cần một bài nghe thử mù (blind test) trên chính những câu thoại ngắn của series.\u003c/li>\n\u003cli>Azure có duyệt Personal Voice hay Professional Voice cho một nhà sáng tạo cá nhân không? Cả hai đều thuộc diện Limited Access.\u003c/li>\n\u003cli>VieNeu v3 Turbo chạy nhanh đến đâu trên máy Mac của người làm, và một LoRA đã merge có chạy được qua PyTorch trên Apple Silicon (MPS) không?\u003c/li>\n\u003cli>Model tiếng Việt huấn luyện trên giọng đọc (read speech) của MFA căn chỉnh tốt đến đâu với lối thoại hài miền Nam nói nhanh, la hét? Model G2P TP.HCM của nó có dùng được không, hay dự án nên tự viết một bộ sinh phát âm nhỏ dựa trên quy tắc?\u003c/li>\n\u003cli>Một model căn chỉnh CC BY-NC có bị tính là dùng thương mại không, khi chỉ có dữ liệu thời gian đi vào video? Ghi chú này giả định là có và loại các model đó ra.\u003c/li>\n\u003cli>Chương trình Creator Rewards của TikTok có mở cho tài khoản Việt Nam vào cuối 2026 không? Các nguồn mâu thuẫn nhau.\u003c/li>\n\u003cli>Quy trình tải về và việc đánh dấu Content ID của Pixabay, cùng giá các gói trả phí của Zapsplat và Uppbeat, không kiểm tra được bằng script.\u003c/li>\n\u003cli>Chưa truy ra được người nói gốc đằng sau các clip tiếng Việt hàng đầu (&quot;ối dồi ôi&quot;, &quot;trời ơi cứu tui&quot;, &quot;10 điểm&quot;).\u003c/li>\n\u003c/ul>\n\u003c/article>\n\n\n\u003c/main>\n\u003cfooter>\u003cdiv class=\"wrap\">\u003cspan>Ghi chú gốc: \u003ccode>research/2026-11-15-voices-lipsync-and-meme-sounds.md\u003c/code>\u003c/span>\u003ca href=\"https://bauloc.github.io/artifact/5lbcr8a0.html\" target=\"_top\">Mục lục nghiên cứu\u003c/a>\u003c/div>\u003c/footer>\n\u003cbutton class=\"totop\" type=\"button\" aria-label=\"Lên đầu trang\" title=\"Lên đầu trang\">\u003csvg class=\"ico \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m18 15-6-6-6 6\"/>\u003c/svg>\u003c/button>\n\u003cscript>\n(function(){var b=document.querySelector('.totop');\nfunction on(){b.classList.toggle('on',window.scrollY>600)}window.addEventListener('scroll',on,{passive:true});on();\nb.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});\nvar toc=document.querySelector('details.toc');if(toc&&matchMedia('(max-width: 640px)').matches)toc.removeAttribute('open');})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n"</script>
-<script>(function () {
-  var frame = document.getElementById('artifact');
-  var block = document.getElementById('artifact-source');
-  if (!frame || !block) return;
-  var source;
-  try {
-    source = JSON.parse(block.textContent);
-  } catch (error) {
-    return;
-  }
-  if (typeof source !== 'string') return;
-  var key = "bauloc:artifact:" + frame.getAttribute('data-id');
-  var saved = null;
-  try {
-    saved = window.localStorage.getItem(key);
-  } catch (error) {}
-  function put(items, name, value) {
-    Object.defineProperty(items, name, { value: value, enumerable: true, writable: true, configurable: true });
-  }
-  function kept() {
-    var items = {};
-    try {
-      var stored = JSON.parse(window.localStorage.getItem(key));
-      if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
-        Object.keys(stored).forEach(function (name) {
-          if (typeof stored[name] === 'string') put(items, name, stored[name]);
-        });
-      }
-    } catch (error) {}
-    return items;
-  }
-  window.addEventListener('message', function (event) {
-    var data = event.data;
-    if (event.source !== frame.contentWindow || !data || data.type !== "bauloc:artifact-storage") return;
-    var items;
-    if (data.op === 'clear') {
-      items = {};
-    } else if (typeof data.key !== 'string' || data.key.length > 500000) {
-      return;
-    } else if (data.op === 'remove') {
-      items = kept();
-      delete items[data.key];
-    } else if (data.op === 'set' && typeof data.value === 'string' && data.value.length <= 500000) {
-      items = kept();
-      put(items, data.key, data.value);
-    } else {
-      return;
-    }
-    var json = JSON.stringify(items);
-    if (json.length > 500000) return;
-    try {
-      window.localStorage.setItem(key, json);
-    } catch (error) {}
-  });
-  function literal(text) {
-    if (text === null) return 'null';
-    return JSON.stringify(text).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  }
-  var text = source.charCodeAt(0) === 0xfeff ? source.slice(1) : source;
-  var lead = /^(?:\s|<!-{2}(?:(?!-{2}>)[\s\S])*-{2}>|<\?[^>]*>)*<!doctype[^>]*>/i.exec(text);
-  var at = lead ? lead[0].length : 0;
-  var shim = '<script>(' + "function (saved, served) {\n  var host = window.parent;\n  var mark = \"bauloc:artifact-storage:\";\n  function storage(seed, save) {\n    var items = new Map();\n    if (seed && typeof seed === 'object' && !Array.isArray(seed)) {\n      Object.keys(seed).forEach(function (name) {\n        if (typeof seed[name] === 'string') items.set(name, seed[name]);\n      });\n    }\n    function changed(change, undo) {\n      if (!save) return;\n      var plain = {};\n      items.forEach(function (value, name) {\n        Object.defineProperty(plain, name, { value: value, enumerable: true, writable: true, configurable: true });\n      });\n      var json = JSON.stringify(plain);\n      if (undo && json.length > 500000) {\n        undo();\n        throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');\n      }\n      save(json, change);\n    }\n    var api = {\n      getItem: function (name) {\n        name = String(name);\n        return items.has(name) ? items.get(name) : null;\n      },\n      setItem: function (name, value) {\n        name = String(name);\n        value = String(value);\n        var had = items.has(name);\n        var old = items.get(name);\n        if (had && old === value) return;\n        items.set(name, value);\n        changed({ op: 'set', key: name, value: value }, function () {\n          if (had) items.set(name, old);\n          else items.delete(name);\n        });\n      },\n      removeItem: function (name) {\n        name = String(name);\n        if (items.delete(name)) changed({ op: 'remove', key: name }, null);\n      },\n      clear: function () {\n        if (items.size === 0) return;\n        items.clear();\n        changed({ op: 'clear' }, null);\n      },\n      key: function (index) {\n        var at = Number(index) >>> 0;\n        return at < items.size ? Array.from(items.keys())[at] : null;\n      }\n    };\n    var proto = Object.create(typeof Storage === 'function' ? Storage.prototype : Object.prototype);\n    Object.keys(api).forEach(function (name) {\n      Object.defineProperty(proto, name, { value: api[name], enumerable: true, writable: true, configurable: true });\n    });\n    Object.defineProperty(proto, 'length', {\n      enumerable: true,\n      configurable: true,\n      get: function () {\n        return items.size;\n      }\n    });\n    function isItem(name) {\n      return typeof name === 'string' && items.has(name);\n    }\n    return new Proxy(Object.create(proto), {\n      get: function (target, name, receiver) {\n        return isItem(name) && !(name in proto) ? items.get(name) : Reflect.get(target, name, receiver);\n      },\n      set: function (target, name, value, receiver) {\n        if (typeof name !== 'string') return Reflect.set(target, name, value, receiver);\n        api.setItem(name, value);\n        return true;\n      },\n      has: function (target, name) {\n        return isItem(name) || Reflect.has(target, name);\n      },\n      deleteProperty: function (target, name) {\n        if (!isItem(name)) return Reflect.deleteProperty(target, name);\n        api.removeItem(name);\n        return true;\n      },\n      ownKeys: function (target) {\n        return Array.from(items.keys()).concat(\n          Reflect.ownKeys(target).filter(function (name) {\n            return !isItem(name);\n          })\n        );\n      },\n      getOwnPropertyDescriptor: function (target, name) {\n        if (!isItem(name)) return Reflect.getOwnPropertyDescriptor(target, name);\n        return { value: items.get(name), writable: true, enumerable: true, configurable: true };\n      },\n      defineProperty: function (target, name, descriptor) {\n        if (typeof name !== 'string' || !('value' in descriptor)) {\n          return Reflect.defineProperty(target, name, descriptor);\n        }\n        api.setItem(name, descriptor.value);\n        return true;\n      }\n    });\n  }\n  function install(object, name, value) {\n    try {\n      Object.defineProperty(object, name, {\n        enumerable: true,\n        configurable: true,\n        get: function () {\n          return value;\n        }\n      });\n    } catch (error) {}\n  }\n  function parsed(text) {\n    try {\n      var value = typeof text === 'string' ? JSON.parse(text) : null;\n      return value && typeof value === 'object' && !Array.isArray(value) ? value : null;\n    } catch (error) {\n      return null;\n    }\n  }\n  function nameProperty() {\n    try {\n      for (var object = window; object; object = Object.getPrototypeOf(object)) {\n        var found = Object.getOwnPropertyDescriptor(object, 'name');\n        if (found) return found.get && found.set ? found : null;\n      }\n    } catch (error) {}\n    return null;\n  }\n  var named = served ? nameProperty() : null;\n  function frameName() {\n    try {\n      var value = named ? named.get.call(window) : window.name;\n      return typeof value === 'string' ? value : '';\n    } catch (error) {\n      return '';\n    }\n  }\n  function mirror(text) {\n    try {\n      if (named) named.set.call(window, text);\n      else window.name = text;\n    } catch (error) {}\n  }\n  var current = served ? frameName() : '';\n  var mirrored = current.indexOf(mark) === 0 ? current.slice(mark.length) : null;\n  if (named) {\n    var own = mirrored === null ? current : '';\n    try {\n      Object.defineProperty(window, 'name', {\n        enumerable: true,\n        configurable: true,\n        get: function () {\n          return own;\n        },\n        set: function (value) {\n          own = String(value);\n        }\n      });\n    } catch (error) {}\n  }\n  install(window, 'localStorage', storage(parsed(mirrored) || parsed(saved), function (items, change) {\n    if (!served) return;\n    mirror(mark + items);\n    if (!host || host === window) return;\n    try {\n      host.postMessage(Object.assign({ type: \"bauloc:artifact-storage\" }, change), '*');\n    } catch (error) {}\n  }));\n  install(window, 'sessionStorage', storage(null, null));\n  var jar = new Map();\n  try {\n    Object.defineProperty(document, 'cookie', {\n      enumerable: true,\n      configurable: true,\n      get: function () {\n        var pairs = [];\n        jar.forEach(function (value, name) {\n          pairs.push(name ? name + '=' + value : value);\n        });\n        return pairs.join('; ');\n      },\n      set: function (text) {\n        var parts = String(text).split(';');\n        var pair = parts.shift();\n        var at = pair.indexOf('=');\n        var name = at < 0 ? '' : pair.slice(0, at).trim();\n        var value = (at < 0 ? pair : pair.slice(at + 1)).trim();\n        var expired = parts.some(function (part) {\n          var attribute = /^\\s*(max-age|expires)\\s*=\\s*(.*?)\\s*$/i.exec(part);\n          if (!attribute) return false;\n          if (attribute[1].toLowerCase() === 'max-age') {\n            return /^-?\\d+$/.test(attribute[2]) && Number(attribute[2]) <= 0;\n          }\n          var when = Date.parse(attribute[2]);\n          return !isNaN(when) && when <= Date.now();\n        });\n        if (expired) jar.delete(name);\n        else jar.set(name, value);\n      }\n    });\n  } catch (error) {}\n  try {\n    var getAttribute = Element.prototype.getAttribute;\n    var hasAttribute = Element.prototype.hasAttribute;\n    var setAttribute = Element.prototype.setAttribute;\n    var findBase = Document.prototype.querySelector;\n    var formAction = Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'action').get;\n    var away = served ? '_top' : '_blank';\n    var targetOf = function (element, name) {\n      if (hasAttribute.call(element, name)) return getAttribute.call(element, name) || '';\n      var base = findBase.call(document, 'base[target]');\n      return (base && getAttribute.call(base, 'target')) || '';\n    };\n    var staysInFrame = function (target) {\n      target = target.toLowerCase();\n      return target === '' || target === '_self';\n    };\n    var address = function (value) {\n      try {\n        return value ? new URL(value, document.baseURI).href : '';\n      } catch (error) {\n        return '';\n      }\n    };\n    window.addEventListener('click', function (event) {\n      if (event.defaultPrevented || event.button !== 0) return;\n      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;\n      var path = event.composedPath ? event.composedPath() : [];\n      var link = null;\n      for (var i = 0; i < path.length && !link; i++) {\n        if (path[i].localName === 'a' && path[i].hasAttribute('href')) link = path[i];\n      }\n      if (!link || !staysInFrame(targetOf(link, 'target'))) return;\n      var href = link.getAttribute('href');\n      if (href.charAt(0) === '#') {\n        event.preventDefault();\n        location.hash = href;\n      } else if (typeof link.href === 'string' && /^https?:/i.test(link.href)) {\n        link.setAttribute('target', away);\n      }\n    });\n    window.addEventListener('submit', function (event) {\n      var form = event.target;\n      if (event.defaultPrevented || !(form instanceof HTMLFormElement)) return;\n      var button = event.submitter || null;\n      var byButton = button !== null && hasAttribute.call(button, 'formtarget');\n      var target = byButton ? getAttribute.call(button, 'formtarget') || '' : targetOf(form, 'target');\n      if (!staysInFrame(target)) return;\n      var action = button !== null && hasAttribute.call(button, 'formaction') ? address(getAttribute.call(button, 'formaction')) : formAction.call(form);\n      if (typeof action !== 'string' || !/^https?:/i.test(action)) return;\n      if (byButton) setAttribute.call(button, 'formtarget', away);\n      else setAttribute.call(form, 'target', away);\n    });\n  } catch (error) {}\n}" + ')(' + literal(saved) + ', true)</' + 'script>';
-  frame.srcdoc = text.slice(0, at) + shim + text.slice(at);
-  frame.focus();
-})();</script>
+<body id="top">
+<header class="hero"><div class="wrap">
+<a class="crumb" href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Mục lục nghiên cứu</a>
+<p class="eyebrow">Ghi chú nghiên cứu</p>
+<h1>Giọng tiếng Việt, lip-sync và âm thanh meme cho một kênh hoạt hình có kiếm tiền</h1>
+<ul class="chips"><li class="chip">giọng nói AI</li><li class="chip">lip-sync</li><li class="chip">bản quyền âm thanh</li><li class="chip">YouTube Shorts</li></ul>
+<div class="meta">
+<div><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Bắt đầu <b>20:57 · Chủ Nhật, 15/11/2026</b></div>
+
+<div><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Khoảng <b>24 phút</b> đọc</div>
+</div>
+</div></header>
+<main class="wrap">
+<section class="card idea"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Ý tưởng ban đầu</h2><p>Tôi làm một series hài tiếng Việt vẽ bằng code trên máy Mac Apple Silicon, đăng YouTube Shorts có kiếm tiền và TikTok. Công cụ nào cho mỗi nhân vật một giọng tiếng Việt nghe rõ, kể cả nhân bản giọng của chính tôi; làm sao để miệng vẽ bằng code khớp với giọng; và những âm thanh meme, hiệu ứng âm thanh miễn phí nào phổ biến ở Việt Nam có thể lưu trong dự án để dùng lại mà không vướng bản quyền?</p></section>
+<section class="card answer"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> Kết luận nhanh</h2><p>Giọng: lựa chọn miễn phí tốt nhất là VieNeu-TTS v3 (Apache-2.0, chạy offline trên Mac, có giọng ba miền, nhân bản giọng từ 3-8 s, cho phép kiếm tiền); phần lớn giọng miễn phí khác chỉ cho dùng phi thương mại, còn các dịch vụ trả phí dùng được gồm ElevenLabs, Google Cloud và Gemini TTS, Azure gói trả phí, FPT.AI và Vbee. Lip-sync: miệng vector chỉ cần danh sách khẩu hình có mốc thời gian, lấy từ chính TTS engine hoặc căn chỉnh bằng Montreal Forced Aligner hay stable-ts cộng quy tắc chính tả tiếng Việt; công cụ AI tạo khuôn mặt biết nói không áp dụng được. Âm thanh meme: gần như không clip nào có giấy phép và Việt Nam không có fair use, nên chỉ lưu hiệu ứng CC0, âm thanh tự tạo bằng code và bản tự thu câu cửa miệng; nhạc thịnh hành chỉ thêm ngay trong app TikTok.</p></section>
+<details class="toc" open><summary><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg> Mục lục bài</summary><ol><li><a href="#mục-lục">Mục lục</a></li><li><a href="#1-giọng-nói-tts-tiếng-việt-và-nhân-bản-giọng">1. Giọng nói: TTS tiếng Việt và nhân bản giọng</a><ul><li><a href="#miễn-phí-chạy-cục-bộ-dùng-được-trong-video-kiếm-tiền">Miễn phí, chạy cục bộ, dùng được trong video kiếm tiền</a></li><li><a href="#miễn-phí-nhưng-không-dùng-được-trong-video-kiếm-tiền">Miễn phí nhưng không dùng được trong video kiếm tiền</a></li><li><a href="#dịch-vụ-trả-phí-cho-phép-dùng-thương-mại">Dịch vụ trả phí cho phép dùng thương mại</a></li><li><a href="#bối-cảnh-chính-sách">Bối cảnh chính sách</a></li></ul></li><li><a href="#2-lip-sync-cho-miệng-vẽ-bằng-code">2. Lip-sync cho miệng vẽ bằng code</a></li><li><a href="#3-hiệu-ứng-âm-thanh-miễn-phí-an-toàn-khi-kiếm-tiền">3. Hiệu ứng âm thanh miễn phí, an toàn khi kiếm tiền</a></li><li><a href="#4-âm-thanh-meme-ở-việt-nam">4. Âm thanh meme ở Việt Nam</a></li><li><a href="#5-thiết-lập-đề-xuất">5. Thiết lập đề xuất</a></li><li><a href="#6-câu-hỏi-còn-bỏ-ngỏ">6. Câu hỏi còn bỏ ngỏ</a></li></ol></details>
+<article class="prose"><p><strong>Câu hỏi.</strong> Với một series hài tiếng Việt vẽ bằng code, đăng trên YouTube Shorts (có bật kiếm tiền) và TikTok, làm trên máy Mac Apple Silicon:</p>
+<ul>
+<li>công cụ nào có thể cho mỗi nhân vật một giọng tiếng Việt nghe rõ, kể cả bản nhân bản (clone) giọng của chính người làm;</li>
+<li>làm sao để khẩu hình miệng vẽ bằng code khớp với giọng đó;</li>
+<li>những âm thanh meme và hiệu ứng âm thanh miễn phí nào đang phổ biến ở Việt Nam có thể lưu trong dự án và dùng lại mà không vướng bản quyền?</li>
+</ul>
+<p><strong>Trả lời.</strong></p>
+<ul>
+<li><strong>Giọng nói.</strong> Lựa chọn miễn phí tốt nhất là <strong>VieNeu-TTS v3</strong> (code và weights theo Apache-2.0). Nó chạy offline trên Mac, có preset giọng miền Bắc, miền Trung và miền Nam, nhân bản giọng từ 3-8 s âm thanh, và model card của nó cho phép rõ ràng việc dùng trong nội dung kiếm tiền. Phần lớn các giọng tiếng Việt miễn phí khác chỉ cho dùng phi thương mại nên không dùng được: giọng &quot;Linh&quot; của macOS, viXTTS, các bản fine-tune tiếng Việt của F5-TTS, VietTTS và các giọng Piper. Mẹo dùng edge-tts thì hoàn toàn không có giấy phép. Các dịch vụ trả phí cho phép dùng thương mại: ElevenLabs (từ US$6/tháng), Google Cloud và Gemini TTS, Azure ở gói trả phí, FPT.AI và Vbee.</li>
+<li><strong>Lip-sync.</strong> Miệng vector cần một danh sách khẩu hình có mốc thời gian, không cần video AI. Tiếng Việt có nhịp theo âm tiết (syllable-timed) và viết gần như đúng theo cách đọc, nên chỉ cần mốc thời gian của từng âm tiết cộng với quy tắc chính tả là đã trông ổn.<ul>
+<li>Lấy mốc thời gian từ chính TTS engine (viseme của Azure, timestamp theo ký tự của ElevenLabs), hoặc căn (align) đoạn văn đã biết với âm thanh bằng Montreal Forced Aligner hay stable-ts.</li>
+<li>Chế độ không phụ thuộc ngôn ngữ của Rhubarb Lip Sync là phương án dự phòng không cần cài đặt gì thêm.</li>
+<li>Các công cụ AI tạo khuôn mặt biết nói (Wav2Lip, SadTalker, LatentSync, MuseTalk, Hedra, HeyGen) chỉ vẽ lại điểm ảnh của một khuôn mặt mà chúng nhận diện được, nên không áp dụng cho nhân vật vector phẳng.</li>
+</ul>
+</li>
+<li><strong>Âm thanh meme.</strong> Gần như không clip meme nổi tiếng nào có giấy phép. Chúng được cắt từ bài hát, phim, TV, game, quảng cáo, streamer hoặc video cá nhân, và Việt Nam không có ngoại lệ sử dụng hợp lý kiểu fair use hay ngoại lệ cho nhại lại (parody). Những gì có thể lưu và dùng lại:<ul>
+<li>hiệu ứng âm thanh CC0 (Freesound CC0, Kenney, OpenGameArt CC0, BigSoundBank);</li>
+<li>âm thanh tự tạo từ đầu bằng code;</li>
+<li>bản tự thu các câu cửa miệng của chính người làm;</li>
+<li>nhạc thịnh hành được thêm ngay trong app TikTok lúc đăng, chỉ dùng cho TikTok.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Thời điểm kiểm tra:</strong> mọi link đều được mở ngày 2026-11-15, trừ khi dòng đó ghi khác. Giá, danh sách giọng và giấy phép model thay đổi thường xuyên.</p>
+<p><strong>Phương pháp.</strong> Bốn người nghiên cứu trên web lần lượt phụ trách TTS và nhân bản giọng, lip-sync, nguồn hiệu ứng âm thanh miễn phí, và âm thanh meme Việt Nam. Mỗi mảng có một người kiểm chứng (fact-checker) riêng mở lại nguồn và cố bác bỏ từng nhận định:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mảng</th>
+<th>Số nhận định được kiểm tra</th>
+<th>Xác nhận</th>
+<th>Đã sửa</th>
+<th>Bị bác bỏ</th>
+<th>Chưa kiểm chứng được</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TTS và nhân bản giọng</td>
+<td>52</td>
+<td>42</td>
+<td>6</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Lip-sync</td>
+<td>52</td>
+<td>49</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Âm thanh meme</td>
+<td>38</td>
+<td>31</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Hiệu ứng âm thanh</td>
+<td>40</td>
+<td>29</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td><strong>182</strong></td>
+<td><strong>151</strong></td>
+<td><strong>29</strong></td>
+<td><strong>1</strong></td>
+<td><strong>7</strong></td>
+</tr>
+</tbody></table>
+</div><p>Các chỉnh sửa đã được áp dụng vào nội dung bên dưới. Mục 6 liệt kê những gì còn bỏ ngỏ. Chưa ai nghe thử mẫu giọng nào, nên mọi nhận định về độ tự nhiên hay chất giọng vùng miền đều cần thử A/B trên chính lời thoại của series.</p>
+<p><strong>Dự án đã làm gì với nghiên cứu này:</strong> repo VideoBuilder giờ có một thư viện âm thanh CC0 (<code>assets/sfx</code>: 40 âm thanh và 4 gói với 416 file, giấy phép của từng cái đều được kiểm tra lại trên trang nguồn, kèm một manifest ghi nguồn và hash SHA-256). Repo cũng có một loader (<code>A.sample(id)</code>) và các âm thanh gag tự tạo từ đầu (boom, wah-wah, dramatic stab, chuông chùa, ding, buzzer, bộ lọc giọng loa phóng thanh). <code>docs/meme-sounds.md</code> chứa danh mục meme kèm cách an toàn để tạo ra tiếng cười cho từng meme.</p>
+<h2 id="mục-lục">Mục lục</h2>
+<ol>
+<li><a href="#1-giọng-nói-tts-tiếng-việt-và-nhân-bản-giọng">Giọng nói: TTS tiếng Việt và nhân bản giọng</a></li>
+<li><a href="#2-lip-sync-cho-miệng-vẽ-bằng-code">Lip-sync cho miệng vẽ bằng code</a></li>
+<li><a href="#3-hiệu-ứng-âm-thanh-miễn-phí-an-toàn-khi-kiếm-tiền">Hiệu ứng âm thanh miễn phí, an toàn khi kiếm tiền</a></li>
+<li><a href="#4-âm-thanh-meme-ở-việt-nam">Âm thanh meme ở Việt Nam</a></li>
+<li><a href="#5-thiết-lập-đề-xuất">Thiết lập đề xuất</a></li>
+<li><a href="#6-câu-hỏi-còn-bỏ-ngỏ">Câu hỏi còn bỏ ngỏ</a></li>
+</ol>
+<h2 id="1-giọng-nói-tts-tiếng-việt-và-nhân-bản-giọng">1. Giọng nói: TTS tiếng Việt và nhân bản giọng</h2>
+<h3 id="miễn-phí-chạy-cục-bộ-dùng-được-trong-video-kiếm-tiền">Miễn phí, chạy cục bộ, dùng được trong video kiếm tiền</h3>
+<p><strong>VieNeu-TTS v3 Turbo</strong> (<a href="https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo" target="_blank" rel="noopener">model card</a>, <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">GitHub</a>, <a href="https://pypi.org/project/vieneu/" target="_blank" rel="noopener">PyPI <code>vieneu</code></a>) là lựa chọn miễn phí duy nhất &quot;sạch&quot; về giấy phép:</p>
+<ul>
+<li><strong>Giấy phép:</strong> code, weights, bản xuất ONNX và các giọng preset đều theo Apache-2.0. Card ghi rằng âm thanh tạo ra &quot;may be used in commercial and monetized content … no additional license or fee&quot; (được dùng trong nội dung thương mại và có kiếm tiền … không cần thêm giấy phép hay phí).</li>
+<li><strong>Lịch sử:</strong> v3 Turbo ra mắt lần đầu vào tháng 6/2026 (repo tạo ngày 2026-06-05, vieneu 3.0.0 lên PyPI ngày 2026-06-07). Card được cập nhật lần cuối ngày 2026-09-23. SDK mới nhất là 3.8.4 (2026-11-10).</li>
+<li><strong>Giọng:</strong> một model Việt-Anh được huấn luyện từ đầu trên khoảng 10,000 h giọng nói. Đầu ra là 48 kHz mono.<ul>
+<li>Card của bản 3.7.1 liệt kê 23 preset: 13 giọng miền Bắc, 2 giọng miền Trung và 8 giọng miền Nam.</li>
+<li>Các preset miền Nam là Adam, Minh Triết, Thái Sơn và Đức Trí (nam), và Kim Thanh, Mỹ Duyên, Thùy Dung và Thục Đoan (nữ).</li>
+<li>SDK 3.8.2 trở lên có 25 preset (15 miền Bắc, 2 miền Trung, 8 miền Nam), và giọng mặc định được đổi tên từ Minh Quân thành Hải Đăng. Hãy ghim (pin) phiên bản để danh sách giọng không đổi.</li>
+<li>Không preset nào được gắn nhãn là giọng người già.</li>
+</ul>
+</li>
+<li><strong>Nhân bản giọng:</strong> zero-shot từ một đoạn 3-8 s. Muốn giống hơn thì cần fine-tune LoRA trên 10-30 phút âm thanh, việc này cần GPU CUDA, và model đã fine-tune chưa chạy được trên nhánh CPU/ONNX.</li>
+<li><strong>Trên Mac:</strong> <code>uv sync</code> cài một bản build ONNX chạy CPU, không cần torch. <code>uv run python -m apps.openai_speech</code> dựng một endpoint <code>POST /v1/audio/speech</code> tương thích OpenAI trên localhost, mà Node có thể gọi bằng <code>fetch</code>.</li>
+<li><strong>Lưu ý:</strong> một số biến thể 0.3B GGUF và LoRA cũ hơn theo giấy phép CC-BY-NC-4.0, nên chỉ dùng v3 Turbo, Nano hoặc v2. Dữ liệu huấn luyện không được công bố. Một số tên preset trùng tên những người nổi tiếng có thật.</li>
+</ul>
+<p><strong>VoxCPM2</strong> (<a href="https://huggingface.co/openbmb/VoxCPM2" target="_blank" rel="noopener">openbmb</a>) cũng theo Apache-2.0, hỗ trợ 30 ngôn ngữ, trong đó có tiếng Việt. Nó có thể thiết kế giọng (voice design) từ một mô tả bằng chữ (&quot;an old man from Hanoi, slow, raspy&quot;: một ông cụ Hà Nội, nói chậm, giọng khàn) và nhân bản giọng, và chạy trên Mac qua các bản port MLX trong mlx-audio. Chất lượng tiếng Việt của nó chưa được kiểm chứng.</p>
+<p><strong>Higgs TTS 3</strong> (<a href="https://huggingface.co/bosonai/higgs-tts-3-4b" target="_blank" rel="noopener">Boson AI</a>) chỉ cho dùng phi thương mại, trừ khoản &quot;Creator Use Grant&quot; của nó. Khoản cho phép đó cho dùng trong video kiếm tiền trên kênh của chính bạn, với điều kiện mọi video đều ghi công Boson AI.</p>
+<h3 id="miễn-phí-nhưng-không-dùng-được-trong-video-kiếm-tiền">Miễn phí nhưng không dùng được trong video kiếm tiền</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lựa chọn</th>
+<th>Vì sao không</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Giọng &quot;Linh&quot; của macOS (<code>say -v Linh</code>)</td>
+<td>Giấy phép macOS (§2F, <a href="https://www.apple.com/legal/sla/docs/macOS27.pdf" target="_blank" rel="noopener">macOS 27</a>) chỉ cho dùng System Voices &quot;for your personal, non-commercial use&quot; (cho mục đích cá nhân, phi thương mại) và cấm phát hành chúng vì mục đích thương mại. Personal Voice của Apple cũng bị giới hạn như vậy. Dùng làm giọng giữ chỗ để canh thời gian trong lúc dựng một tập thì không sao.</td>
+</tr>
+<tr>
+<td>viXTTS (<a href="https://huggingface.co/capleaf/viXTTS" target="_blank" rel="noopener">capleaf/viXTTS</a>)</td>
+<td>Coqui Public Model License: phi thương mại, và áp dụng cả cho đầu ra. Bộ dữ liệu viVoice theo CC-BY-NC-SA. Nó còn cho kết quả kém với những câu dưới 10 từ.</td>
+</tr>
+<tr>
+<td>Các bản fine-tune tiếng Việt của F5-TTS (<a href="https://huggingface.co/hynt/F5-TTS-Vietnamese-ViVoice" target="_blank" rel="noopener">hynt</a>)</td>
+<td>CC-BY-NC-SA. Weights gốc của F5-TTS theo CC-BY-NC. Repo bản 100h giờ trả về HTTP 401.</td>
+</tr>
+<tr>
+<td>VietTTS, OmniVoice</td>
+<td>Các model huấn luyện sẵn theo CC-BY-NC.</td>
+</tr>
+<tr>
+<td>Các giọng tiếng Việt của Piper (<a href="https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN" target="_blank" rel="noopener">rhasspy</a>)</td>
+<td>vivos theo CC-BY-NC-SA. 25hours_single được fine-tune từ giọng en_US Ryan, mà bộ dữ liệu của giọng này theo CC-BY-NC-SA. vais1000 được fine-tune từ giọng Lessac, vốn được huấn luyện trên dữ liệu chỉ dành cho nghiên cứu. Không giọng nào có chuỗi giấy phép thương mại sạch, và tất cả đều nghe như robot và đều là giọng miền Bắc.</td>
+</tr>
+<tr>
+<td>edge-tts (<a href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">GitHub</a>)</td>
+<td>Một client không chính thức cho dịch vụ Read Aloud của Edge, vốn không có giấy phép cho kiểu sử dụng này. Một câu trả lời trên Microsoft Q&amp;A năm 2024 (tác giả ẩn danh) cảnh báo rằng dùng nó mà không có subscription Azure có thể vi phạm điều khoản. Chính các giọng này có thể dùng hợp pháp trên Azure trả phí.</td>
+</tr>
+</tbody></table>
+</div><h3 id="dịch-vụ-trả-phí-cho-phép-dùng-thương-mại">Dịch vụ trả phí cho phép dùng thương mại</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dịch vụ</th>
+<th>Giọng tiếng Việt</th>
+<th>Nhân bản giọng</th>
+<th>Giá (kiểm tra 2026-11-15)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://elevenlabs.io/docs/overview/models" target="_blank" rel="noopener">ElevenLabs</a></td>
+<td>v4, v4 Turbo, v3 và Flash v2.5 hỗ trợ tiếng Việt; Multilingual v2 thì không. Có thể tìm thấy giọng miền Nam trong thư viện cộng đồng.</td>
+<td>Instant từ 1-2 phút âm thanh (gói Starter trở lên). Professional từ ít nhất 30 phút, lý tưởng là 1-3 giờ, chỉ với giọng của chính mình, có xác minh (gói Creator trở lên).</td>
+<td>Gói miễn phí là phi thương mại. Starter US$6/tháng, Creator US$22/tháng.</td>
+</tr>
+<tr>
+<td><a href="https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types" target="_blank" rel="noopener">Google Cloud TTS</a></td>
+<td>30 giọng Chirp 3 HD, cùng Neural2, WaveNet và Standard.</td>
+<td>Instant Custom Voice hỗ trợ vi-VN, nhưng chỉ cho người dùng nằm trong danh sách cho phép (allow-list), thông qua bộ phận bán hàng.</td>
+<td>Miễn phí 1M ký tự Chirp 3 HD mỗi tháng.</td>
+</tr>
+<tr>
+<td><a href="https://ai.google.dev/gemini-api/docs/speech-generation" target="_blank" rel="noopener">Gemini TTS</a> (gemini-3.8-flash-tts / -lite)</td>
+<td>Đã GA cho tiếng Việt. Phong cách, chất giọng vùng miền và cảm xúc được điều khiển bằng prompt.</td>
+<td>Sao chép giọng (voice replication) từ một đoạn 10-30 s cộng một câu đồng ý nói bằng tiếng Việt, trên project Tier 1 trả phí. Trên Google Cloud, voice design và voice replication vẫn ở giai đoạn Preview.</td>
+<td>Flash: US$9 cho 1M audio token đến hết 2026-12-31. Flash-Lite: US$6 cho 1M (US$12 từ 2027-01-01). Đầu ra có watermark SynthID.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts" target="_blank" rel="noopener">Azure AI Speech</a></td>
+<td>HoaiMy (nữ), NamMinh (nam), và Linh MAI-Voice-2-Flash (preview).</td>
+<td>Personal Voice và Professional Voice hỗ trợ vi-VN nhưng thuộc diện Limited Access, được duyệt qua một biểu mẫu.</td>
+<td>Neural US$15 cho 1M ký tự. <strong>Quyền thương mại với đầu ra chỉ áp dụng cho gói trả phí</strong> (Microsoft Product Terms, được trích trong một câu trả lời Microsoft Q&amp;A ngày 2026-03-03), nên âm thanh tạo trên gói miễn phí F0 không được bảo đảm quyền này.</td>
+</tr>
+<tr>
+<td><a href="https://docs.fpt.ai/docs/en/speech/api/text-to-speech/" target="_blank" rel="noopener">FPT.AI</a></td>
+<td>banmai, lannhi (nữ miền Nam), leminh, myan, thuminh, giahuy, linhsan (nữ miền Nam). Không có giọng nam miền Nam.</td>
+<td>Không có trên API.</td>
+<td>Miễn phí 100k ký tự mỗi tháng. Trang điều khoản của họ trả về 404, nên cần xác nhận quyền dùng lại với bộ phận hỗ trợ.</td>
+</tr>
+<tr>
+<td><a href="https://vbee.vn/en/pricing" target="_blank" rel="noopener">Vbee</a></td>
+<td>Thư viện lớn, trải khắp các vùng miền.</td>
+<td>Nhân bản nhanh ở mọi gói; nhân bản chuyên nghiệp ở các gói theo năm.</td>
+<td>Đầu ra thuộc về khách hàng, và các giọng trong thư viện được phép dùng để kiếm tiền (điều khoản §3.1.5, §4.2).</td>
+</tr>
+<tr>
+<td><a href="https://platform.minimax.io/docs/api-reference/speech-t2a-http.md" target="_blank" rel="noopener">MiniMax Speech 2.8</a>, <a href="https://docs.fish.audio/developer-guide/models-pricing/models-overview" target="_blank" rel="noopener">Fish Audio</a></td>
+<td>Có hỗ trợ tiếng Việt, chất lượng chưa kiểm chứng.</td>
+<td>Cả hai đều nhân bản giọng được.</td>
+<td>MiniMax HD US$100 cho 1M ký tự. Fish US$15 cho 1M byte UTF-8 (mỗi chữ cái tiếng Việt chiếm 2-3 byte).</td>
+</tr>
+<tr>
+<td>OpenAI TTS</td>
+<td>Dùng được, nhưng các giọng được &quot;optimized for English&quot; (tối ưu cho tiếng Anh).</td>
+<td>Chỉ qua bộ phận bán hàng.</td>
+<td><strong>Đã bị khai tử (deprecated):</strong> tts-1, tts-1-hd và gpt-4o-mini-tts ngừng hoạt động ngày 2027-01-06. Đừng xây dựng dựa trên nó.</td>
+</tr>
+</tbody></table>
+</div><p>Viettel AI, VNPT SmartVoice, VAIS và Zalo AI có tồn tại, nhưng họ chỉ báo giá theo yêu cầu hoặc sau khi tạo tài khoản, và không đọc được điều khoản của họ.</p>
+<h3 id="bối-cảnh-chính-sách">Bối cảnh chính sách</h3>
+<ul>
+<li>YouTube chỉ yêu cầu khai báo dùng AI với nội dung trông như thật. &quot;Creators don&#39;t need to disclose non-realistic content that&#39;s made with AI&quot; (nhà sáng tạo không cần khai báo nội dung không giống thật được làm bằng AI), và video hoạt hình hoàn toàn được nêu làm ví dụ. &quot;Cloning one&#39;s own voice to create voice overs&quot; (nhân bản giọng của chính mình để lồng tiếng) được liệt kê là một thay đổi nhỏ (<a href="https://support.google.com/youtube/answer/14328491" target="_blank" rel="noopener">trang trợ giúp</a>).</li>
+<li>Rủi ro thực sự với việc kiếm tiền là chính sách &quot;inauthentic content&quot; (nội dung không chân thực). Bản làm rõ tháng 7/2026 của YouTube nêu đích danh &quot;videos where characters are put in the same situation over and over again with the same outcome&quot; (video mà nhân vật bị đặt vào cùng một tình huống lặp đi lặp lại với cùng một kết cục) và &quot;templated storylines&quot; (cốt truyện theo khuôn mẫu) (Tubefilter, 2026-07-13). Mỗi tập cần một tình huống thực sự mới.</li>
+<li>Giọng tổng hợp không khớp với tham chiếu Content ID. Rủi ro nằm ở giấy phép model và việc nhân bản giọng người khác khi chưa được đồng ý. YouTube giờ còn có &quot;likeness claims&quot; (khiếu nại về hình ảnh, giọng nói giống người thật) cho nội dung AI trùng với khuôn mặt hoặc giọng nói của một người có thật.</li>
+</ul>
+<h2 id="2-lip-sync-cho-miệng-vẽ-bằng-code">2. Lip-sync cho miệng vẽ bằng code</h2>
+<p><strong>Dữ liệu cần tạo:</strong> với mỗi câu thoại, một danh sách khẩu hình có mốc thời gian, cộng với độ mở miệng (0-1) cho từng khung hình. Bộ khẩu hình của Rhubarb dùng rất tốt:</p>
+<ul>
+<li>A: khép môi (m, b, p)</li>
+<li>B: hé môi, hai hàm răng chạm nhau</li>
+<li>C: mở</li>
+<li>D: mở rộng</li>
+<li>E: hơi tròn môi</li>
+<li>F: chu môi</li>
+<li>G: răng chạm môi dưới (f, v)</li>
+<li>H: lưỡi nâng lên (l)</li>
+<li>X: nghỉ</li>
+</ul>
+<p>Lưu dữ liệu theo schema JSON của Rhubarb, để có thể thả đầu ra của Rhubarb vào mà không cần sửa: <code>{ words, mouthCues: [{ start, end, value }], envelope }</code>.</p>
+<p><strong>Vì sao quy tắc dùng được cho tiếng Việt:</strong></p>
+<ul>
+<li>Mỗi âm tiết khi viết, cách nhau bằng dấu cách, là một nhịp mở-đóng miệng, và chính tả gần sát với cách phát âm.</li>
+<li>Thanh điệu thể hiện qua cao độ chứ không qua khẩu hình môi, nên hãy bỏ năm dấu thanh (NFD) và giữ các dấu của nguyên âm (ă, â, ê, ô, ơ, ư).</li>
+<li>Phụ âm đầu b, m, p → A (ít nhất một khung hình); ph → G; v → G với người nói giọng Hà Nội nhưng → B với giọng Sài Gòn thông tục; l → H.</li>
+<li>Với người nói giọng miền Nam, -n và -t sau nguyên âm hàng sau nghe như -ng và -c. Sau nguyên âm tròn môi, nhiều người khép môi lại ([ŋ͡m], [k͡p]), nên những vần như ông, ung và óc khép về A.</li>
+<li>Microsoft công bố một bảng ánh xạ âm vị sang viseme cho vi-VN, làm cơ sở cho các ánh xạ này (<a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis-viseme" target="_blank" rel="noopener">tài liệu viseme của Azure</a>).</li>
+</ul>
+<p><strong>Lấy mốc thời gian từ đâu:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>Cho ra</th>
+<th>Giấy phép và chi phí</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Azure TTS <code>visemeReceived</code> + <code>wordBoundary</code></td>
+<td>ID viseme và thời gian từng từ, tính bằng tick 100 ns</td>
+<td>Chỉ gói trả phí mới được dùng thương mại; Node SDK theo MIT</td>
+<td>Chỉ các giọng chuẩn (HoaiMy, NamMinh) phát ra viseme vi-VN. Các giọng HD (DragonHD) không hỗ trợ viseme hay bookmark.</td>
+</tr>
+<tr>
+<td>Timestamp của ElevenLabs</td>
+<td>Thời điểm bắt đầu và kết thúc của từng ký tự</td>
+<td>Gói trả phí</td>
+<td>v3 và Flash dùng <code>/v1/text-to-speech/{voice}/with-timestamps</code>. v4 dùng <code>/v1/text-to-dialogue/with-timestamps</code>. Forced Alignment API của họ không liệt kê tiếng Việt.</td>
+</tr>
+<tr>
+<td>Timepoint <code>&lt;mark&gt;</code> của Google TTS (v1beta1)</td>
+<td>Chỉ những thời điểm bạn đánh dấu</td>
+<td>Trả phí</td>
+<td>Chirp 3 HD không hỗ trợ <code>&lt;mark&gt;</code>, nên chính những giọng tự nhiên nhất lại không cho mốc thời gian.</td>
+</tr>
+<tr>
+<td><a href="https://montreal-forced-aligner.readthedocs.io/" target="_blank" rel="noopener">Montreal Forced Aligner</a> 3.4.3</td>
+<td>TextGrid ở mức âm vị (phone)</td>
+<td>Code theo MIT; model tiếng Việt theo CC BY 4.0</td>
+<td>Các model <code>vietnamese_mfa</code> và <code>vietnamese_ho_chi_minh_city_mfa</code> / <code>vietnamese_hanoi_mfa</code>. Model phát hành theo CC BY 4.0, nhưng được huấn luyện một phần trên VIVOS (CC BY-NC-SA) và GlobalPhone (giấy phép ELRA): cần lưu ý về nguồn gốc dữ liệu.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jianfch/stable-ts" target="_blank" rel="noopener">stable-ts</a> 2.19.1</td>
+<td>Thời gian từng từ (= âm tiết) cho một đoạn văn đã biết: <code>--align line.txt --language vi</code></td>
+<td>MIT; weights Whisper theo Apache-2.0 hoặc MIT</td>
+<td>Chạy trên Apple Silicon qua MLX Whisper. Công cụ căn chỉnh đơn giản nhất cho việc này.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">whisper.cpp</a> 1.9.5</td>
+<td>Transcript và thời gian từng từ ở mức ước chừng</td>
+<td>MIT</td>
+<td>Chạy Metal gốc. Dùng để kiểm tra một bản thu thực tế đã nói gì.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/DanielSWolf/rhubarb-lip-sync" target="_blank" rel="noopener">Rhubarb Lip Sync</a> 1.14.0</td>
+<td>Mouth cue lấy thẳng từ âm thanh</td>
+<td>MIT</td>
+<td>Bộ nhận dạng <code>phonetic</code> không phụ thuộc ngôn ngữ nhưng giải mã bằng model âm vị tiếng Anh. Chỉ phát hành bản x86_64 (chạy qua Rosetta), trừ khi tự build cho arm64.</td>
+</tr>
+<tr>
+<td>Đường bao biên độ (amplitude envelope)</td>
+<td>Chỉ độ mở miệng</td>
+<td>Code tự viết</td>
+<td>Dùng được với mọi giọng; kết hợp với khẩu hình.</td>
+</tr>
+</tbody></table>
+</div><p><strong>Tránh dùng cho kênh kiếm tiền:</strong> model căn chỉnh tiếng Việt mặc định của WhisperX (<code>nguyenvulebinh/wav2vec2-base-vi-vlsp2020</code>), phần lớn checkpoint wav2vec2 tiếng Việt, và mọi bộ weights MMS / ctc-forced-aligner. Tất cả đều theo CC BY-NC 4.0. Allosaurus theo GPL, giấy phép model không ghi rõ và không còn được bảo trì. Papagayo-NG (GPL) là một GUI thao tác bằng tay, không còn hoạt động từ 2023.</p>
+<p><strong>Công cụ AI tạo khuôn mặt biết nói không áp dụng được ở đây.</strong> Wav2Lip là phi thương mại. SadTalker, LatentSync và MuseTalk có giấy phép thoáng nhưng cần một khuôn mặt raster nhận diện được. Hedra (từ US$20/tháng) và HeyGen (từ US$29/tháng) render nguyên cả clip raster. Không công cụ nào xuất ra tham số miệng cho một rig vector.</p>
+<h2 id="3-hiệu-ứng-âm-thanh-miễn-phí-an-toàn-khi-kiếm-tiền">3. Hiệu ứng âm thanh miễn phí, an toàn khi kiếm tiền</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>Giấy phép</th>
+<th>Dùng thương mại mà không cần ghi công?</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://freesound.org/help/faq/" target="_blank" rel="noopener">Freesound</a></td>
+<td>Theo từng âm thanh</td>
+<td>Được với CC0; CC-BY cần ghi công; không được với CC-BY-NC và Sampling+</td>
+<td>File gốc cần đăng nhập miễn phí. Các file MP3 xem trước chất lượng cao (HQ) công khai đo được khoảng 170-240 kbps (VBR), tốt hơn mức 128 kbps ghi trong tài liệu.</td>
+</tr>
+<tr>
+<td><a href="https://kenney.nl/support" target="_blank" rel="noopener">Kenney</a></td>
+<td>CC0</td>
+<td>Được</td>
+<td>10 gói âm thanh định dạng OGG. Tải về qua một link có chữ ký, tồn tại khoảng 5 phút và chỉ cần header Referer.</td>
+</tr>
+<tr>
+<td><a href="https://opengameart.org/content/100-cc0-sfx" target="_blank" rel="noopener">OpenGameArt</a></td>
+<td>Theo từng mục</td>
+<td>Được với các mục CC0</td>
+<td>Kiểm tra giấy phép trên từng trang; bộ lọc CC0 không đáng tin.</td>
+</tr>
+<tr>
+<td><a href="https://bigsoundbank.com/droit.html" target="_blank" rel="noopener">BigSoundBank</a></td>
+<td>CC0 / WTFPL / public domain với các âm thanh &quot;Free and Royalty Free&quot;</td>
+<td>Được</td>
+<td>Trang này ghi các âm thanh đó &quot;are not registered in Content ID or in any other recognition system&quot; (không được đăng ký trong Content ID hay bất kỳ hệ thống nhận dạng nào khác). Một trong những nguồn sạch nhất.</td>
+</tr>
+<tr>
+<td><a href="https://mixkit.co/license/" target="_blank" rel="noopener">Mixkit</a></td>
+<td>Mixkit Sound Effects Free License</td>
+<td>Được</td>
+<td>Giấy phép cấm bất kỳ ai đăng ký các âm thanh này với Content ID. Điều khoản người dùng (điều 9) cấm tải hàng loạt bằng script, nên hãy tải bằng tay.</td>
+</tr>
+<tr>
+<td><a href="https://pixabay.com/service/terms/" target="_blank" rel="noopener">Pixabay</a></td>
+<td>Pixabay Content License</td>
+<td>Được</td>
+<td>Một số người đóng góp có đăng ký bản nhạc với Content ID; hãy bỏ qua mọi thứ được đánh dấu là đã đăng ký. Trang này chặn request từ script.</td>
+</tr>
+<tr>
+<td><a href="https://sonniss.com/gdc-bundle-license/" target="_blank" rel="noopener">Sonniss GDC bundles</a></td>
+<td>Royalty-free, không giới hạn số người dùng</td>
+<td>Được</td>
+<td>7.5 GB+ mỗi năm; không được dùng để huấn luyện AI, không được bán lại dưới dạng SFX.</td>
+</tr>
+<tr>
+<td>YouTube Audio Library</td>
+<td>Theo từng bản</td>
+<td>Được, nhưng chỉ trên YouTube</td>
+<td>Trang trợ giúp không nói gì về các nền tảng khác, nên không dùng cho video cũng đăng lên TikTok.</td>
+</tr>
+<tr>
+<td>Zapsplat, Uppbeat</td>
+<td>Gói miễn phí bắt buộc ghi công</td>
+<td>Không (gói miễn phí)</td>
+<td>Gói trả phí bỏ yêu cầu ghi công; giá chưa kiểm chứng.</td>
+</tr>
+<tr>
+<td><a href="https://sound-effects.bbcrewind.co.uk/licensing" target="_blank" rel="noopener">BBC Sound Effects</a></td>
+<td>RemArc (phi thương mại)</td>
+<td><strong>Không</strong></td>
+<td>Cấm kiếm tiền và cấm tải lên mạng xã hội. Người dùng thương mại &quot;must purchase the sound from Pro Sound Effects&quot; (phải mua âm thanh từ Pro Sound Effects).</td>
+</tr>
+</tbody></table>
+</div><p><strong>Sự thật về Content ID:</strong></p>
+<ul>
+<li>YouTube không chấp nhận làm tham chiếu Content ID: nội dung Creative Commons, tư liệu thuộc phạm vi công cộng, &quot;Sound effects, soundbeds, or production loops&quot; (hiệu ứng âm thanh, nền âm thanh hay vòng lặp sản xuất), hay nội dung được cấp phép không độc quyền (<a href="https://support.google.com/youtube/answer/2605065" target="_blank" rel="noopener">điều kiện</a>).</li>
+<li>Vẫn có trường hợp khớp nhầm khi một âm thanh CC0 nằm bên trong một bài hát đã được đăng ký. FAQ của Freesound nói những trường hợp này &quot;most often&quot; (thường nhất) được giải quyết bằng khiếu nại ngược (dispute), và những âm thanh &quot;modified with plugins, stretched or slowed&quot; (đã chỉnh bằng plugin, kéo giãn hay làm chậm) ít bị khớp hơn.</li>
+<li>Giữ một manifest (URL nguồn, giấy phép, ngày, hash) làm bằng chứng.</li>
+</ul>
+<h2 id="4-âm-thanh-meme-ở-việt-nam">4. Âm thanh meme ở Việt Nam</h2>
+<p><strong>Mọi người đang dùng gì (2024-2026):</strong></p>
+<ul>
+<li>SFX và clip toàn cầu: vine boom, bruh, tiếng &quot;wow&quot; anime, đoạn lộ diện (reveal) của Among Us, FAHHH, sad violin, &quot;dun dun dunnn&quot;, metal pipe, Astronomia và &quot;Oh No&quot;.</li>
+<li>Clip câu cửa miệng tiếng Việt: &quot;ối dồi ôi&quot;, &quot;gòi gòi tới công chuyện&quot;, &quot;trời ơi cứu tui&quot;, &quot;dữ chưa&quot;, &quot;ét o ét&quot;, &quot;gét gô&quot;, &quot;còn cái nịt&quot;, câu &quot;trình&quot; của HIEUTHUHAI, và các clip của Khá Bảnh và Huấn Hoa Hồng.</li>
+<li>Bài hát: See Tình, Bắc Bling, Super Idol.</li>
+<li>Bảng xếp hạng Việt Nam của Myinstants là tín hiệu cụ thể nhất (<a href="https://www.myinstants.com/en/index/vn/" target="_blank" rel="noopener">đang thịnh hành</a>, <a href="https://www.myinstants.com/en/best_of_all_time/vn/" target="_blank" rel="noopener">mọi thời đại</a>). Số đếm ở đó là lượt &quot;views&quot; trên toàn thế giới của trang từng nút bấm, không phải lượt phát ở Việt Nam. Vine boom có khoảng 12M và &quot;ối dồi ôi&quot; khoảng 133k.</li>
+</ul>
+<p>Danh mục đầy đủ, kèm nguồn gốc, rủi ro và phương án an toàn cho từng meme, nằm trong <code>docs/meme-sounds.md</code> của VideoBuilder. Các điểm chính:</p>
+<ul>
+<li><strong>Vine boom</strong> lấy từ &quot;Cinematic Session: Industrial Samples &amp; Impacts&quot; (2012) của Bluezone. Có thể mua giấy phép hợp pháp: Bluezone vẫn bán gói này với giá €16.95, royalty-free trọn đời.</li>
+<li><strong>&quot;Ối dồi ôi&quot;</strong>: file trên Myinstants có tên <code>y2mate-mp3cut_…</code>, là tên của một công cụ tải video YouTube, nên nó được cắt từ video YouTube của ai đó. Hãy coi nó là bản rip của bên thứ ba. Bản thân cụm từ này là một thán từ bình thường mà ai cũng nói được.</li>
+<li><strong>&quot;Oh no, oh no, no no no&quot;</strong> chính là giọng hát gốc năm 1964 của the Shangri-Las trong &quot;Remember (Walking in the Sand)&quot;, được dùng lại trong bản remix của Capone và Kreepa.</li>
+<li><strong>&quot;Dun dun dunnn&quot;</strong> lấy từ nhạc phim Young Frankenstein của John Morris (1974). <strong>Coffin dance</strong> là &quot;Astronomia&quot; của Tony Igy. <strong>To Be Continued</strong> là &quot;Roundabout&quot; của Yes. Tất cả đều có rủi ro cao.</li>
+<li><strong>&quot;Ét o ét&quot;</strong> lấy từ Bà Toạn Vlogs (2022). <strong>&quot;Gét gô&quot;</strong> lấy từ Tới Trời Thần (2022). <strong>&quot;Còn cái nịt&quot;</strong> lấy từ Tiến Bịp (2021), kéo theo cả vấn đề an toàn thương hiệu (brand safety) lẫn bản quyền.</li>
+</ul>
+<p><strong>Content ID xử lý một clip meme ngắn trong Short như thế nào:</strong></p>
+<ul>
+<li>YouTube không công bố độ dài khớp tối thiểu, và khiếu nại cũng có thể được tạo thủ công.</li>
+<li>Một khiếu nại với Short dài 1-3 phút sẽ chặn Short đó trên toàn thế giới. Với Short dưới 60 s, chính sách của bên khiếu nại được áp dụng: chặn, theo dõi hoặc kiếm tiền.</li>
+<li>Với nội dung của bên thứ ba không phải âm nhạc (TV, phim, streamer), YouTube nói không có khoản nào được ghi nhận &quot;even when a Content ID monetize policy is set&quot; (kể cả khi đã đặt chính sách kiếm tiền của Content ID), nên bên khiếu nại không kiếm được gì và thường chọn chặn hoặc theo dõi.</li>
+<li>Short chủ yếu gồm clip của người khác bị coi là &quot;non-original&quot; (không nguyên bản) và vi phạm quy định về nội dung dùng lại.</li>
+<li>Từ 2027-02-01, muốn được chia sẻ doanh thu Shorts cần ít nhất 10M lượt xem Shorts đủ điều kiện trong 90 ngày.</li>
+</ul>
+<p><strong>Luật Việt Nam:</strong></p>
+<ul>
+<li>Điều 25 Luật Sở hữu trí tuệ là một danh sách đóng các ngoại lệ. &quot;Trích dẫn hợp lý&quot; phải nhằm bình luận hoặc minh họa, có ghi nguồn, và không ảnh hưởng đến việc khai thác bình thường tác phẩm. Không có ngoại lệ cho nhại lại (parody).</li>
+<li>Luật này lại được sửa đổi bởi Luật 131/2025/QH15 (thông qua ngày 2025-12-10, có hiệu lực từ 2026-04-01). Nghị định 134/2026/NĐ-CP (có hiệu lực từ 2026-04-09) sửa đổi Nghị định 17/2023.</li>
+<li>Phạt hành chính và buộc gỡ bỏ thuộc phạm vi Nghị định 341/2025/NĐ-CP.</li>
+<li>Ngày 2026-05-15, Bộ Công an khởi tố năm vụ án hình sự theo Điều 225 Bộ luật Hình sự (BH Media, Lululola, 1900 Group, Mây Sài Gòn, Giọng ca để đời) và khởi tố CEO của BH Media. Ngày 2026-08-05, công an TP.HCM khởi tố một ca sĩ vì đăng tải lên YouTube khi chưa được cấp phép.</li>
+</ul>
+<p><strong>Thư viện của các nền tảng:</strong></p>
+<ul>
+<li>Điều khoản của TikTok không cấp phép bản ghi âm nào để dùng ở nơi khác và cấm kiếm tiền từ âm thanh đó trên dịch vụ khác. Tài khoản doanh nghiệp chỉ thấy Commercial Music Library (khoảng 1M bài hát; <a href="https://www.tiktok.com/legal/page/row/terms-of-service/en" target="_blank" rel="noopener">trang</a> cập nhật tháng 7/2026).</li>
+<li>&quot;Sounds&quot; của CapCut chỉ dành cho mục đích cá nhân, phi thương mại. Các mục trên CapCut được đánh dấu &quot;commercial&quot; là &quot;Dual Use Materials&quot; (tư liệu dùng kép), mà việc dùng thương mại chỉ giới hạn ở mục đích quảng bá, tiếp thị, quảng cáo và in ấn.</li>
+<li>Vì vậy không âm thanh nào trong số này được đưa vào bản master cũng được tải lên YouTube.</li>
+</ul>
+<p><strong>Những gì có thể lưu trong dự án:</strong></p>
+<ul>
+<li>file CC0 kèm manifest;</li>
+<li>các gag tự tổng hợp của chính series;</li>
+<li>bản tự thu câu cửa miệng và thán từ của chính người làm;</li>
+<li>sáng tác của chính mình;</li>
+<li>giai điệu thuộc phạm vi công cộng do chính dự án render.</li>
+</ul>
+<p><strong>Những gì không được lưu:</strong></p>
+<ul>
+<li>bản rip từ Myinstants, TikTok, YouTube hay CapCut;</li>
+<li>bất kỳ âm thanh nào từ bài hát, phim, TV, quảng cáo, anime hay game, kể cả giai điệu có bản quyền được hát lại hay tổng hợp lại;</li>
+<li>clip của streamer và người có ảnh hưởng (influencer);</li>
+<li>giả giọng những người thật có thể nhận ra;</li>
+<li>âm thanh thương hiệu như tiếng chuông Zalo.</li>
+</ul>
+<h2 id="5-thiết-lập-đề-xuất">5. Thiết lập đề xuất</h2>
+<ol>
+<li><strong>Giọng nói trước mắt:</strong> giữ các giọng ríu rít vô nghĩa (gibberish) của engine, hoặc cài VieNeu-TTS v3 cục bộ và ghim phiên bản.<ul>
+<li>Preset miền Nam cho dàn nhân vật miền Nam.</li>
+<li>Với nhân vật ông cụ Hà Nội, dùng một preset nam miền Bắc, làm chậm và hạ cao độ, hoặc dùng voice design của VoxCPM2 sau khi nghe thử.</li>
+</ul>
+</li>
+<li><strong>Giọng của người làm:</strong> thu từng câu thoại dưới dạng WAV 48 kHz mono.<ul>
+<li>Kiểm tra bản thu bằng whisper.cpp.</li>
+<li>Căn mốc thời gian bằng MFA (mức âm vị) hoặc stable-ts (mức âm tiết).</li>
+<li>Ánh xạ sang khẩu hình bằng các quy tắc cho tiếng Việt.</li>
+<li>Với câu thoại mới không thu âm, nhân bản giọng bằng VieNeu (3-8 s, chạy cục bộ) hoặc ElevenLabs Professional Voice Cloning (30 phút trở lên, trả phí).</li>
+</ul>
+</li>
+<li><strong>Dữ liệu lip-sync:</strong> mỗi câu thoại một file JSON theo schema của Rhubarb. Dùng viseme của Azure nếu chọn Azure, còn không thì dùng căn chỉnh cộng quy tắc, với đường bao biên độ điều khiển độ mở miệng.</li>
+<li><strong>Âm thanh:</strong> trước hết tổng hợp các gag bằng code. Sau đó dùng thư viện CC0 kèm manifest. Tự thu các câu cửa miệng của người làm cho những khoảnh khắc meme. Chỉ thêm nhạc thịnh hành ngay trong app TikTok.</li>
+<li><strong>Không bao giờ:</strong> phát hành giọng &quot;Linh&quot; của macOS, model hay công cụ căn chỉnh có giấy phép NC, edge-tts, hay clip meme rip từ bất cứ đâu.</li>
+</ol>
+<h2 id="6-câu-hỏi-còn-bỏ-ngỏ">6. Câu hỏi còn bỏ ngỏ</h2>
+<ul>
+<li>Chưa ai nghe thử giọng nào. Các preset miền Nam của VieNeu, HoaiMy và NamMinh của Azure, Google Chirp 3 HD và các công cụ voice design đều cần một bài nghe thử mù (blind test) trên chính những câu thoại ngắn của series.</li>
+<li>Azure có duyệt Personal Voice hay Professional Voice cho một nhà sáng tạo cá nhân không? Cả hai đều thuộc diện Limited Access.</li>
+<li>VieNeu v3 Turbo chạy nhanh đến đâu trên máy Mac của người làm, và một LoRA đã merge có chạy được qua PyTorch trên Apple Silicon (MPS) không?</li>
+<li>Model tiếng Việt huấn luyện trên giọng đọc (read speech) của MFA căn chỉnh tốt đến đâu với lối thoại hài miền Nam nói nhanh, la hét? Model G2P TP.HCM của nó có dùng được không, hay dự án nên tự viết một bộ sinh phát âm nhỏ dựa trên quy tắc?</li>
+<li>Một model căn chỉnh CC BY-NC có bị tính là dùng thương mại không, khi chỉ có dữ liệu thời gian đi vào video? Ghi chú này giả định là có và loại các model đó ra.</li>
+<li>Chương trình Creator Rewards của TikTok có mở cho tài khoản Việt Nam vào cuối 2026 không? Các nguồn mâu thuẫn nhau.</li>
+<li>Quy trình tải về và việc đánh dấu Content ID của Pixabay, cùng giá các gói trả phí của Zapsplat và Uppbeat, không kiểm tra được bằng script.</li>
+<li>Chưa truy ra được người nói gốc đằng sau các clip tiếng Việt hàng đầu (&quot;ối dồi ôi&quot;, &quot;trời ơi cứu tui&quot;, &quot;10 điểm&quot;).</li>
+</ul>
+</article>
+
+
+</main>
+<footer><div class="wrap"><span>Ghi chú gốc: <code>research/2026-11-15-voices-lipsync-and-meme-sounds.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Mục lục nghiên cứu</a></div></footer>
+<button class="totop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<script>
+(function(){var b=document.querySelector('.totop');
+function on(){b.classList.toggle('on',window.scrollY>600)}window.addEventListener('scroll',on,{passive:true});on();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+var toc=document.querySelector('details.toc');if(toc&&matchMedia('(max-width: 640px)').matches)toc.removeAttribute('open');})();
+</script>
 </body>
 </html>
