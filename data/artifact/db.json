@@ -1,17 +1,28 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T10:54:58.784Z",
+  "updated_at": "2026-12-12T14:59:54.979Z",
   "entries": [
+    {
+      "id": "j07ywdbj",
+      "title": "Làm sao để bản đọc trên web của các ghi chú nghiên cứu đẹp, chuyên nghiệp và có menu trái để nhảy nhanh tới từng mục?",
+      "category": "Kỹ thuật & thiết bị",
+      "visibility": "private",
+      "file_name": "2026-12-12-trang-artifact-chuyen-nghiep.html",
+      "size": 805819,
+      "sandbox": false,
+      "created_at": "2026-12-12T14:59:54.979Z",
+      "updated_at": "2026-12-12T14:59:54.979Z"
+    },
     {
       "id": "5lbcr8a0",
       "title": "Mục lục nghiên cứu",
       "category": "Tổng hợp",
       "visibility": "private",
       "file_name": "muc-luc-nghien-cuu.html",
-      "size": 81260,
+      "size": 84420,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "a774m8kq",
@@ -19,10 +30,10 @@
       "category": "Kiếm tiền & sản phẩm",
       "visibility": "private",
       "file_name": "2026-12-10-html5-game-platforms-that-pay.html",
-      "size": 62463,
+      "size": 83768,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "3hlfhj0y",
@@ -30,10 +41,10 @@
       "category": "Kỹ thuật & thiết bị",
       "visibility": "private",
       "file_name": "2026-12-09-free-android-group-control-over-lan.html",
-      "size": 55590,
+      "size": 77165,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "h94e4w16",
@@ -41,10 +52,10 @@
       "category": "Kiếm tiền & sản phẩm",
       "visibility": "private",
       "file_name": "2026-12-08-open-source-bases-for-admob-apps.html",
-      "size": 38979,
+      "size": 59482,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "qjuxdu3b",
@@ -52,10 +63,10 @@
       "category": "Kiếm tiền & sản phẩm",
       "visibility": "private",
       "file_name": "2026-12-08-admob-app-ideas.html",
-      "size": 79453,
+      "size": 100947,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "92e8v1wu",
@@ -63,10 +74,10 @@
       "category": "Kỹ thuật & thiết bị",
       "visibility": "private",
       "file_name": "2026-12-07-ios-sheet-close-button-glitch.html",
-      "size": 29098,
+      "size": 50808,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "x3livp64",
@@ -74,10 +85,10 @@
       "category": "Kỹ thuật & thiết bị",
       "visibility": "private",
       "file_name": "2026-12-05-web-bluetooth-e-ink-tag-on-mac-and-android.html",
-      "size": 34616,
+      "size": 55381,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "ozq7gip8",
@@ -85,10 +96,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-12-04-chat-message-rail.html",
-      "size": 26954,
+      "size": 47777,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "z8uylf1d",
@@ -96,10 +107,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-12-03-local-ai-models-for-a-ryzen-7940hs-pc.html",
-      "size": 79585,
+      "size": 100722,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "7932wfcv",
@@ -107,10 +118,10 @@
       "category": "Kiếm tiền & sản phẩm",
       "visibility": "private",
       "file_name": "2026-12-02-earning-online-with-a-ryzen-7940hs-pc.html",
-      "size": 112303,
+      "size": 133824,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "mutnf6z6",
@@ -118,10 +129,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-12-02-orca-chat-stuck-on-limited-account.html",
-      "size": 39950,
+      "size": 60410,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "9npomq4m",
@@ -129,10 +140,10 @@
       "category": "Đời sống",
       "visibility": "private",
       "file_name": "2026-12-02-vietnam-infant-vaccine-schedule.html",
-      "size": 81320,
+      "size": 102260,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "2j0jrhc6",
@@ -140,10 +151,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-11-30-driving-local-claude-code.html",
-      "size": 31455,
+      "size": 51964,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "vg944lk8",
@@ -151,10 +162,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-11-30-sharing-artifacts-with-the-org.html",
-      "size": 33048,
+      "size": 53633,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "lxihh3g3",
@@ -162,10 +173,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-11-30-building-an-agent-harness.html",
-      "size": 91877,
+      "size": 112706,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "bmh8mwx6",
@@ -173,10 +184,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-11-30-orca-claude-usage-not-checked.html",
-      "size": 34962,
+      "size": 55578,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "scss3hyd",
@@ -184,10 +195,10 @@
       "category": "Kiếm tiền & sản phẩm",
       "visibility": "private",
       "file_name": "2026-11-26-ohmygame-ai-game-studio.html",
-      "size": 4086077,
+      "size": 4106099,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "8rjb05th",
@@ -195,10 +206,10 @@
       "category": "AI & Claude",
       "visibility": "private",
       "file_name": "2026-11-24-claude-code-on-byteplus-modelark.html",
-      "size": 58361,
+      "size": 79519,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "vzfqlkgd",
@@ -206,10 +217,10 @@
       "category": "Kỹ thuật & thiết bị",
       "visibility": "private",
       "file_name": "2026-11-23-macbook-disk-cleanup.html",
-      "size": 37792,
+      "size": 58822,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "l2rl6dyx",
@@ -217,10 +228,10 @@
       "category": "Video & nội dung",
       "visibility": "private",
       "file_name": "2026-11-18-open-source-cross-platform-video-editor.html",
-      "size": 87639,
+      "size": 109319,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "pszgzg1k",
@@ -228,10 +239,10 @@
       "category": "Video & nội dung",
       "visibility": "private",
       "file_name": "2026-11-15-voices-lipsync-and-meme-sounds.html",
-      "size": 60722,
+      "size": 81236,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "4ktd8gfe",
@@ -239,10 +250,10 @@
       "category": "Video & nội dung",
       "visibility": "private",
       "file_name": "2026-11-14-simple-funny-animated-videos.html",
-      "size": 5729392,
+      "size": 6092053,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-12T10:54:58.784Z"
+      "updated_at": "2026-12-12T14:59:54.979Z"
     },
     {
       "id": "l5c5ru5a",
