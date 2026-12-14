@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ mã nguồn mở nào trên GitHub tạo video bằng AI chạy trên máy, miễn phí, để làm phim, affiliate Shopee, TikTok và review sản phẩm?</title>
+<meta name="description" content="Có đủ mảnh ghép nhưng chưa có bộ nào vừa local, vừa miễn phí, vừa an toàn giấy phép làm trọn gói: ghép MoneyPrinterTurbo (MIT, có tiếng Việt) hoặc ClipForge cho video affiliate, AutoClip, CapCap và pyvideotrans cho cắt clip, phụ đề, lồng tiếng, Wan 2.2 5B (Apache-2.0) qua stable-diffusion.cpp hoặc Amuse cho cảnh video AI, và Toonflow nối ComfyUI cho phim ngắn. Trên PC 780M, kịch bản, giọng, phụ đề, ghép và ảnh sản phẩm chạy tốt, nhưng video AI chỉ vài cảnh mỗi đêm; avatar dựng từ ảnh và model 14B cần GPU NVIDIA hoặc thuê GPU, nên video review tốt nhất vẫn là tự quay rồi sửa khẩu hình bằng FaceFusion edtalk_256. Phải gắn nhãn AI theo Luật AI 134/2025, TikTok và Shopee, dùng thử sản phẩm và báo quảng cáo theo Luật Quảng cáo sửa đổi, và tránh MiniMax H3, HunyuanVideo cùng các model thử đồ phi thương mại.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Research">
+<script>(function(){try{var m=localStorage.getItem('bauloc:theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.theme{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.theme:hover{border-color:var(--line-2);background:var(--hover)}.theme .ico{width:19px;height:19px;vertical-align:0}
+.theme .i-sun{display:none}:root[data-theme=dark] .theme .i-sun{display:block}:root[data-theme=dark] .theme .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .i-sun{display:block}:root:not([data-theme=light]) .theme .i-moon{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-size:.875rem;line-height:1.25;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}
+.totop{position:fixed;z-index:25;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--page);color:var(--ink);font:inherit;font-size:.9375rem;font-weight:500;box-shadow:var(--pop);cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s linear .15s}
+.totop.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .15s,transform .15s}
+.totop .ico{width:18px;height:18px;vertical-align:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+html{scroll-padding-top:68px}
+@media (min-width:1024px){html{scroll-padding-top:32px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--page)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "sum" "toc" "body";max-width:728px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (min-width:600px){.cols{padding:0 24px}}
+.hero{grid-area:hero;padding-top:8px}.summary{grid-area:sum}.toc{grid-area:toc}.doc{grid-area:body;min-width:0;font-size:1.0625rem}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{position:fixed;left:16px;top:16px;z-index:60;background:var(--page);color:var(--ink);padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);box-shadow:var(--pop);text-decoration:none;font-weight:600}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-left:-10px}
+.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 6px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.9375rem}
+.crumb:hover{color:var(--ink);background:var(--hover)}
+.hero h1{margin:14px 0 0;color:var(--ink);font-size:clamp(1.625rem,1rem + 2vw,2.25rem);line-height:1.28;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+.meta>div{display:flex;align-items:center;gap:6px}.meta dt{display:flex;align-items:center;gap:6px}.meta dd{margin:0;color:var(--text)}
+.meta .ico{width:16px;height:16px;vertical-align:0}
+.summary{margin:28px 0 36px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.sum{padding:16px 20px 18px}.sum+.sum{border-top:1px solid var(--line)}
+.sum h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.9375rem;line-height:1.4;font-weight:600;color:var(--ink)}
+.sum h2 .ico{width:18px;height:18px;vertical-align:0}.sum.idea h2 .ico{color:var(--idea)}.sum.answer h2 .ico{color:var(--ok)}
+.sum p{margin:0;font-size:1.0625rem;line-height:1.68;text-wrap:pretty}.sum.answer p{color:var(--ink)}
+.toc-title{margin:0;font-size:.9375rem;font-weight:600;color:var(--ink);line-height:1.4}
+.tl,.tl ol{list-style:none;margin:0;padding:0}
+.tl a{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:0 .375rem;align-items:baseline;color:var(--muted);text-decoration:none}
+.tl .t-h3 a{grid-template-columns:minmax(0,1fr)}
+.tl .n{font-variant-numeric:tabular-nums}.tl .n .ico{width:15px;height:15px;vertical-align:-2px}
+.tl .t{text-wrap:pretty}.tl .i-idea{color:var(--idea)}.tl .i-ok{color:var(--ok)}
+/* The current entry changes colour and gets a marker, never weight: bold text is wider, the
+   label could wrap onto another line, and the page under the inline list would jump. */
+.tl a:hover{color:var(--ink)}.tl a[aria-current]{color:var(--ink)}
+@media (min-width:1024px){
+.cols{max-width:none;grid-template-columns:224px minmax(0,680px);column-gap:48px;justify-content:center;grid-template-areas:"toc hero" "toc sum" "toc body";grid-template-rows:auto auto 1fr}
+.hero{padding-top:28px}.doc{font-size:1.125rem}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:36px 6px 32px 0;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px 14px;min-height:28px}
+.toc-top{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;color:var(--muted);text-decoration:none;padding:2px 6px;border-radius:6px}
+.toc-top:hover{color:var(--ink);background:var(--hover)}.toc-top .ico{width:15px;height:15px;vertical-align:0}
+.toc .tl{border-left:1px solid var(--line);font-size:.875rem;line-height:1.45}
+.toc .tl a{padding:5px 6px 5px 12px;margin-left:-1px;border-left:2px solid transparent}
+.toc .tl a[aria-current]{border-left-color:var(--accent)}
+.toc .tl a:focus-visible,.toc-top:focus-visible{outline-offset:-2px;border-radius:6px}
+.toc .tl .t-h3 a{padding-left:calc(12px + 1.875rem)}
+.toc .tl li.gap{margin-top:10px}
+.toc.fold .t-h2:not(.open)>ol{display:none}
+.bar,.sheet,.totop{display:none!important}
+}
+@media (min-width:1280px){.cols{grid-template-columns:248px minmax(0,688px);column-gap:64px}}
+@media (max-width:1023.98px){
+.toc{margin:0 0 40px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.toc.mini{display:none}
+.toc-head{padding:14px 16px 10px}.toc-top{display:none}
+.toc .tl>.t-pre,.toc .tl ol{display:none}.toc .tl>li{border-top:1px solid var(--line)}
+.toc .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.toc .tl .n{color:var(--muted)}.toc .tl a:active{background:var(--hover)}
+.toc .tl a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}
+.toc .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;height:48px;background:var(--page);border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+.bar.on{transform:none;visibility:visible;transition:transform .2s ease}
+.bar-btn{display:flex;align-items:center;gap:6px;width:100%;max-width:728px;height:47px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.bar-btn:focus-visible{outline-offset:-3px}
+.bar-lbl{flex:none;font-size:.9375rem;font-weight:600}.bar-sep{width:16px;height:16px;color:var(--muted);vertical-align:0}
+.bar-cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;color:var(--text)}
+.bar-down{color:var(--muted);vertical-align:0}
+}
+@media (min-width:600px) and (max-width:1023.98px){.bar-btn{padding:0 24px}}
+.sheet{position:fixed;inset:0 0 auto;margin:0 auto;width:100%;max-width:728px;max-height:min(85vh,calc(100vh - 24px));max-height:min(85dvh,calc(100dvh - 24px));padding:0;border:0;border-radius:0 0 18px 18px;background:var(--page);color:var(--text);box-shadow:var(--pop);overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:rgb(9 9 11/.45)}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 6px 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.sheet-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;padding:0}
+.sheet-x:hover{color:var(--ink);background:var(--hover)}.sheet-x .ico{width:20px;height:20px;vertical-align:0}
+.sheet-nav{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:0 0 max(8px,env(safe-area-inset-bottom))}
+.sheet .tl>li+li{border-top:1px solid var(--line)}
+.sheet .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.sheet .tl .t-h3 a{grid-template-columns:minmax(0,1fr);min-height:40px;padding:8px 16px 8px calc(16px + 2.125rem);font-size:.9375rem;color:var(--muted)}
+.sheet .tl ol{padding-bottom:6px}.sheet .tl a[aria-current]{color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.sheet .tl a:active{background:var(--hover)}
+.sheet .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+html.sheet-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.sheet[open]{animation:sheet-in .18s ease-out}.sheet[open]::backdrop{animation:fade-in .18s ease-out}}
+@keyframes sheet-in{from{transform:translateY(-12px);opacity:0}}@keyframes fade-in{from{opacity:0}}
+.prose{color:var(--text);line-height:1.7;overflow-wrap:break-word}
+@media (min-width:1024px){.prose{line-height:1.72}}
+.prose>:first-child,.intro>:first-child{margin-top:0}
+.prose p{margin:0 0 1em;text-wrap:pretty}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.375em}
+.prose li{margin:.3em 0;text-wrap:pretty}.prose li::marker{color:var(--muted)}.prose ol>li::marker{font-variant-numeric:tabular-nums}
+.prose li>p{margin:.3em 0}.prose li>ul,.prose li>ol{margin:.3em 0 .5em}
+.prose strong{color:var(--ink);font-weight:600}
+.prose h2,.post>h2{margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink);font-size:1.4em;line-height:1.32;font-weight:700;letter-spacing:-.008em;text-wrap:balance}
+.prose h3{margin:32px 0 10px;color:var(--ink);font-size:1.18em;line-height:1.38;font-weight:600;text-wrap:balance}
+.prose h4{margin:24px 0 8px;color:var(--ink);font-size:1em;line-height:1.45;font-weight:600}
+.prose h2+h3{margin-top:18px}
+.prose a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}.prose a:hover{text-decoration-color:currentColor}
+.prose blockquote{margin:1.25em 0;padding:.1em 0 .1em 1.1em;border-left:3px solid var(--line-2);color:var(--text)}
+.prose blockquote>:last-child{margin-bottom:0}
+.prose code{font-size:.86em;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:.08em .32em;overflow-wrap:anywhere}
+.prose pre{margin:1.25em 0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+.prose pre code{font-size:inherit;background:none;border:0;padding:0;white-space:pre;overflow-wrap:normal}
+.table-wrap{margin:1.5em 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+background:linear-gradient(to right,var(--page) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--page) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.14),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.14),transparent) right/12px 100% no-repeat scroll}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.prose th,.prose td{padding:9px 12px;text-align:left;vertical-align:top}
+.prose th{background:var(--soft);color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);vertical-align:bottom}
+.prose td{border-top:1px solid var(--line)}.prose tr:first-child td{border-top:0}
+.prose th code,.prose td code{font-size:.9em}
+.prose img,.prose video{max-width:100%;height:auto;display:block;margin:1.25em auto;border-radius:10px;border:1px solid var(--line)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.private{font-size:max(.8em,.875rem);color:var(--muted);white-space:nowrap}
+.callout{margin:1.5em 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.callout>:last-child{margin-bottom:0}.callout .callout-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;color:var(--ink);font-size:.9375em}
+.callout-h .ico{width:18px;height:18px;vertical-align:0}.c-note .ico{color:var(--accent)}.c-tip .ico{color:var(--ok)}.c-important .ico{color:var(--imp)}.c-warning .ico{color:var(--warn)}.c-caution .ico{color:var(--danger)}
+.post{margin-top:0}
+.updates,.files{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px}
+.updates li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2px 16px;padding:12px 16px}
+.updates li+li,.files li+li{border-top:1px solid var(--line)}
+.updates time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.7}
+.updates p{margin:0;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.attach{display:grid;gap:16px}
+.attach figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--page)}
+.attach img,.attach video{width:100%;height:auto;border-radius:8px;display:block;background:var(--soft)}
+.attach figcaption{font-size:.875rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:8px}
+.attach details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+.files li{padding:12px 16px;font-size:1rem;line-height:1.5}.files .cap{display:block;color:var(--muted);font-size:.9375rem;margin-top:2px}
+.foot{margin-top:56px}
+.foot-in{grid-area:body;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.6}
+.foot-in code{font-size:.9375em;overflow-wrap:anywhere}
+@media (max-width:599.98px){
+.summary{margin:24px 0 32px}.sum{padding:14px 16px 16px}
+.prose h2,.post>h2{margin-top:36px;padding-top:24px;font-size:1.36em}
+.prose h3{margin-top:28px}
+.prose pre{font-size:13.5px;padding:12px 14px}
+.prose table{font-size:14.5px;min-width:calc(var(--cols,2) * 8em)}.prose th,.prose td{padding:8px 10px}
+.updates li{grid-template-columns:minmax(0,1fr)}
+.foot-in{flex-direction:column;padding-bottom:88px}
+}
+
+@page{margin:18mm}
+@media print{
+:root:is([data-theme],:not([data-theme])){color-scheme:light;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+body{background:#fff!important;font-size:11pt}
+.toc,.bar,.sheet,.totop,.theme,.crumb,.skip,.tail,.tools{display:none!important}
+.cols{display:block;max-width:none;padding:0}.doc{font-size:11pt}.hero{padding-top:0}
+.prose h2,.prose h3,.prose h4,.post>h2{break-after:avoid}.prose p,.prose li{orphans:3;widows:3}
+pre,figure,blockquote,.callout,.summary,.sum,tr,img,video{break-inside:avoid}
+.prose pre,.prose pre code{white-space:pre-wrap;overflow:visible}.table-wrap{overflow:visible;background:none}
+.prose td,.prose th{overflow-wrap:anywhere}.prose code{background:none}
+a{color:inherit}.card,.list,.summary{box-shadow:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#bai">Bỏ qua mục lục</a>
+<div class="bar" id="bar"><button class="bar-btn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg><span class="bar-lbl">Mục lục</span><svg class="ico bar-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="bar-cur" id="bar-cur"></span><svg class="ico bar-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<main class="cols">
+<header class="hero">
+<div class="hero-top"><a class="crumb" href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Tất cả bài nghiên cứu</a><button class="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button></div>
+<h1>Bộ mã nguồn mở nào trên GitHub tạo video bằng AI chạy trên máy, miễn phí, để làm phim, affiliate Shopee, TikTok và review sản phẩm?</h1>
+<ul class="chips" aria-label="Chủ đề"><li class="chip">Video AI</li><li class="chip">Affiliate</li><li class="chip">AI cục bộ</li><li class="chip">Mã nguồn mở</li><li class="chip">Quy định nền tảng</li></ul>
+<dl class="meta">
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Bắt đầu</dt><dd>Thứ Hai, 14/12/2026 lúc 20:36</dd></div>
+
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Đọc</dt><dd>khoảng 25 phút</dd></div>
+</dl>
+</header>
+<section class="summary">
+<div class="sum idea" id="y-tuong"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Ý tưởng ban đầu</h2><p>Tôi muốn tìm trên GitHub các bộ mã nguồn mở có AI chạy cục bộ, miễn phí, để tạo video: làm phim, làm affiliate Shopee, TikTok, review sản phẩm. Máy tôi là PC Windows Ryzen 9 7940HS / Radeon 780M / 32 GB, và một máy Mac.</p></div>
+<div class="sum answer" id="ket-luan"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>Kết luận nhanh</h2><p>Có đủ mảnh ghép nhưng chưa có bộ nào vừa local, vừa miễn phí, vừa an toàn giấy phép làm trọn gói: ghép MoneyPrinterTurbo (MIT, có tiếng Việt) hoặc ClipForge cho video affiliate, AutoClip, CapCap và pyvideotrans cho cắt clip, phụ đề, lồng tiếng, Wan 2.2 5B (Apache-2.0) qua stable-diffusion.cpp hoặc Amuse cho cảnh video AI, và Toonflow nối ComfyUI cho phim ngắn. Trên PC 780M, kịch bản, giọng, phụ đề, ghép và ảnh sản phẩm chạy tốt, nhưng video AI chỉ vài cảnh mỗi đêm; avatar dựng từ ảnh và model 14B cần GPU NVIDIA hoặc thuê GPU, nên video review tốt nhất vẫn là tự quay rồi sửa khẩu hình bằng FaceFusion edtalk_256. Phải gắn nhãn AI theo Luật AI 134/2025, TikTok và Shopee, dùng thử sản phẩm và báo quảng cáo theo Luật Quảng cáo sửa đổi, và tránh MiniMax H3, HunyuanVideo cùng các model thử đồ phi thương mại.</p></div>
+</section>
+<nav class="toc fold" id="toc" aria-label="Mục lục bài">
+<div class="toc-head"><p class="toc-title">Mục lục</p><a class="toc-top" href="#top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Đầu trang</a></div>
+<ol class="tl"><li class="t-pre"><a href="#y-tuong"><span class="n"><svg class="ico i-idea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="t">Ý tưởng ban đầu</span></a></li><li class="t-pre"><a href="#ket-luan"><span class="n"><svg class="ico i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></span><span class="t">Kết luận nhanh</span></a></li><li class="t-intro gap"><a href="#mo-dau"><span class="n"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></svg></span><span class="t">Mở đầu</span></a></li><li class="t-h2"><a href="#1-bức-tranh-chung-bốn-lớp-công-cụ"><span class="n">1</span><span class="t">Bức tranh chung: bốn lớp công cụ</span></a></li><li class="t-h2"><a href="#2-bộ-tự-động-làm-video-ngắn-không-lộ-mặt"><span class="n">2</span><span class="t">Bộ tự động làm video ngắn không lộ mặt</span></a></li><li class="t-h2"><a href="#3-cắt-clip-lồng-tiếng-và-phụ-đề-tiếng-việt"><span class="n">3</span><span class="t">Cắt clip, lồng tiếng và phụ đề tiếng Việt</span></a></li><li class="t-h2"><a href="#4-tạo-cảnh-bằng-model-video"><span class="n">4</span><span class="t">Tạo cảnh bằng model video</span></a><ol><li class="t-h3"><a href="#công-cụ-chạy-model"><span class="t">Công cụ chạy model</span></a></li><li class="t-h3"><a href="#model-video"><span class="t">Model video</span></a></li></ol></li><li class="t-h2"><a href="#5-người-dẫn-khẩu-hình-và-ảnh-sản-phẩm-cho-video-review"><span class="n">5</span><span class="t">Người dẫn, khẩu hình và ảnh sản phẩm cho video review</span></a><ol><li class="t-h3"><a href="#người-dẫn-và-khẩu-hình"><span class="t">Người dẫn và khẩu hình</span></a></li><li class="t-h3"><a href="#ảnh-sản-phẩm-và-thử-đồ"><span class="t">Ảnh sản phẩm và thử đồ</span></a></li></ol></li><li class="t-h2"><a href="#6-làm-phim-ngắn-ai"><span class="n">6</span><span class="t">Làm phim ngắn AI</span></a></li><li class="t-h2"><a href="#7-quy-tắc-của-tiktok-shopee-youtube-và-luật-việt-nam"><span class="n">7</span><span class="t">Quy tắc của TikTok, Shopee, YouTube và luật Việt Nam</span></a><ol><li class="t-h3"><a href="#gắn-nhãn-nội-dung-ai"><span class="t">Gắn nhãn nội dung AI</span></a></li><li class="t-h3"><a href="#affiliate-và-quảng-cáo"><span class="t">Affiliate và quảng cáo</span></a></li><li class="t-h3"><a href="#nội-dung-không-nguyên-bản"><span class="t">Nội dung không nguyên bản</span></a></li><li class="t-h3"><a href="#bản-quyền-khi-review-phim"><span class="t">Bản quyền khi review phim</span></a></li><li class="t-h3"><a href="#thuế-nguồn-thứ-cấp"><span class="t">Thuế (nguồn thứ cấp)</span></a></li></ol></li><li class="t-h2"><a href="#8-bộ-công-cụ-đề-xuất-cho-máy-của-bạn"><span class="n">8</span><span class="t">Bộ công cụ đề xuất cho máy của bạn</span></a><ol><li class="t-h3"><a href="#video-affiliate-không-lộ-mặt"><span class="t">Video affiliate không lộ mặt</span></a></li><li class="t-h3"><a href="#video-review-có-người-dẫn"><span class="t">Video review có người dẫn</span></a></li><li class="t-h3"><a href="#phim-ngắn-ai"><span class="t">Phim ngắn AI</span></a></li><li class="t-h3"><a href="#review-phim"><span class="t">Review phim</span></a></li><li class="t-h3"><a href="#khi-nào-nên-thuê-gpu"><span class="t">Khi nào nên thuê GPU</span></a></li></ol></li><li class="t-h2"><a href="#9-các-repo-nên-tránh"><span class="n">9</span><span class="t">Các repo nên tránh</span></a></li><li class="t-h2"><a href="#vẫn-chưa-chắc-chắn"><span class="n"></span><span class="t">Vẫn chưa chắc chắn</span></a></li><li class="t-h2"><a href="#nguồn"><span class="n"></span><span class="t">Nguồn</span></a></li><li class="t-h2"><a href="#cách-nghiên-cứu-này-được-thực-hiện"><span class="n"></span><span class="t">Cách nghiên cứu này được thực hiện</span></a></li></ol>
+</nav>
+<div class="doc">
+<article class="prose" id="bai" tabindex="-1"><div class="intro" id="mo-dau"><p><strong>Câu hỏi</strong> (2026-12-14): Tìm trên GitHub các bộ mã nguồn mở có AI chạy cục bộ (local), miễn phí, để tạo video: làm phim, làm affiliate Shopee, TikTok, review sản phẩm…</p>
+<p><strong>Trả lời.</strong> Có đủ mảnh ghép, nhưng chưa có bộ nào bấm một nút là ra video bán hàng mà vừa chạy hẳn trên máy, vừa miễn phí, vừa an toàn về giấy phép. Thực tế là ghép 3-4 công cụ.</p>
+<p><strong>Bộ nên dùng, theo việc:</strong></p>
+<ul>
+<li><strong>Video ngắn không lộ mặt cho affiliate:</strong> MoneyPrinterTurbo (MIT, giao diện tiếng Việt, nhận file giọng có sẵn), cộng ảnh hay clip sản phẩm thật. Thẻ giá vẽ bằng code, theo ý tưởng của ClipForge.</li>
+<li><strong>Cắt video dài thành clip:</strong> AutoClip (MIT, có tiếng Việt, chạy offline với Ollama) và auto-editor.</li>
+<li><strong>Lồng tiếng, phụ đề tiếng Việt:</strong> CapCap (Apache-2.0, có sẵn VieNeu, chỉ chạy Windows), pyvideotrans (GPL-3.0, nhận dạng giọng nói chạy được trên GPU AMD qua Vulkan), VideoLingo (hợp với Mac).</li>
+<li><strong>Cảnh quay bằng model video:</strong> Wan 2.2 5B (Apache-2.0) qua stable-diffusion.cpp hoặc Amuse trên PC; LTX-2.x trên Mac nhiều RAM; WanGP hoặc ComfyUI khi có GPU NVIDIA.</li>
+<li><strong>Người dẫn cho video review:</strong> tự quay bằng điện thoại là tốt nhất. Lồng lại tiếng thì sửa khẩu hình bằng FaceFusion <code>edtalk_256</code> (chạy trên 780M qua DirectML) hoặc MuseTalk. Avatar dựng từ một tấm ảnh (InfiniteTalk, LongCat Avatar, EchoMimic v3) cần GPU NVIDIA.</li>
+<li><strong>Phim ngắn AI:</strong> Toonflow (MIT, có README tiếng Việt) để viết kịch bản và storyboard, rồi nối vào ComfyUI. WanGP Showrunner là bộ duy nhất làm trọn gói hoàn toàn trên máy, nhưng cần NVIDIA.</li>
+</ul>
+<p><strong>Trên PC Ryzen 9 7940HS / Radeon 780M:</strong> kịch bản, giọng, phụ đề, ghép video và ảnh sản phẩm đều chạy tốt. Video AI thì mỗi đêm chỉ được vài cảnh.</p>
+<p><strong>Quy tắc phải theo:</strong></p>
+<ul>
+<li>Gắn nhãn AI: Luật Trí tuệ nhân tạo 134/2025/QH15 có hiệu lực từ 2026-03-01; TikTok, Shopee và YouTube cũng bắt buộc.</li>
+<li>Không dựng người thật giả, không dựng &quot;chuyên gia&quot; AI. Hình AI phải đúng sản phẩm.</li>
+<li>Luật Quảng cáo sửa đổi: phải dùng thử sản phẩm và báo là quảng cáo.</li>
+<li>YouTube không trả tiền cho nội dung làm hàng loạt theo khuôn.</li>
+<li>Tránh model cấm vùng (MiniMax H3, HunyuanVideo) và model chỉ cho dùng phi thương mại (huobao-drama, CatVTON, IDM-VTON, Wav2Lip…).</li>
+</ul>
+<p>Mọi thông tin dưới đây được kiểm tra ngày 2026-12-14, trừ khi dòng đó ghi khác. Số sao, lần push cuối và giấy phép lấy từ GitHub API hôm đó. Tính năng, khả năng chạy local và yêu cầu phần cứng phần lớn lấy từ README, chưa cài thử. Máy mục tiêu là PC Windows Ryzen 9 7940HS / Radeon 780M / 32 GB (xem <a href="https://bauloc.github.io/artifact/n3se6e0w.html" target="_top">ghi chú về Amuse trên PC này</a>) và một máy Mac Apple Silicon chưa rõ dung lượng bộ nhớ.</p>
+</div><h2 id="1-bức-tranh-chung-bốn-lớp-công-cụ">1. Bức tranh chung: bốn lớp công cụ</h2>
+<p>Một video affiliate hay một phim ngắn đều đi qua bốn lớp, và mỗi lớp có công cụ riêng:</p>
+<div class="table-wrap" role="region" aria-label="Bảng: 1. Bức tranh chung: bốn lớp công cụ" tabindex="0"><table style="--cols:3">
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Việc</th>
+<th>Chạy trên 780M?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kịch bản</td>
+<td>LLM viết lời, chọn ý bán hàng, chia cảnh</td>
+<td>Có: LM Studio hoặc llama.cpp qua Vulkan (<a href="https://bauloc.github.io/artifact/z8uylf1d.html" target="_top">ghi chú 2026-12-03</a>)</td>
+</tr>
+<tr>
+<td>Giọng và phụ đề</td>
+<td>TTS tiếng Việt, nhận dạng giọng nói, dịch, lồng tiếng</td>
+<td>Có: VieNeu-TTS, Whisper</td>
+</tr>
+<tr>
+<td>Hình</td>
+<td>Clip tự quay, clip stock, ảnh AI, video AI, avatar</td>
+<td>Ảnh có; video AI chậm; avatar từ ảnh thì không</td>
+</tr>
+<tr>
+<td>Ghép và xuất</td>
+<td>Ghép cảnh, chữ, nhạc, xuất 9:16</td>
+<td>Có: FFmpeg, các bộ ở §2</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Phân biệt &quot;chạy local&quot; với &quot;mã nguồn mở nhưng gọi API trả phí&quot;.</strong> Rất nhiều repo tự gọi là local nhưng phần hình lại gửi lên Seedance, Kling, Veo, Sora hay fal.ai. Bảng dưới ghi rõ phần nào cần mạng hay API key. Phần lớn các bộ cũng dùng Edge TTS cho giọng đọc. Đó là dịch vụ đám mây của Microsoft, gọi qua một endpoint không chính thức, và điều khoản dùng thương mại không rõ. Bạn đã có VieNeu-TTS (Apache-2.0) thì nên thay vào.</p>
+<p><strong>Đừng tin số sao.</strong> Vài repo năm 2026 lên hàng chục nghìn sao chỉ trong vài tháng mà gần như không có issue (ví dụ hypit 33k sao sau 4,5 tháng). Bảng vẫn ghi số sao, nhưng đánh giá dựa trên lần push cuối, giấy phép và README.</p>
+<h2 id="2-bộ-tự-động-làm-video-ngắn-không-lộ-mặt">2. Bộ tự động làm video ngắn không lộ mặt</h2>
+<p>Các bộ này đi từ chủ đề hoặc sản phẩm, qua kịch bản, giọng đọc và hình, tới phụ đề và video dọc hoàn chỉnh.</p>
+<div class="table-wrap" role="region" aria-label="Bảng: 2. Bộ tự động làm video ngắn không lộ mặt" tabindex="0"><table style="--cols:6">
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Làm gì</th>
+<th>Sao / push / giấy phép</th>
+<th>Phần cần mạng</th>
+<th>Tiếng Việt</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">MoneyPrinterTurbo</a></td>
+<td>Chủ đề → kịch bản → giọng → clip stock hoặc clip của bạn → phụ đề → 9:16</td>
+<td>149k / 2026-12-14 / MIT; v1.3.12</td>
+<td>LLM dùng được Ollama (local); clip stock Pexels/Pixabay cần key miễn phí; Edge TTS là đám mây, nhưng nhận được file giọng của bạn</td>
+<td>Giao diện tiếng Việt, giọng vi-VN, kèm font BeVietnamPro</td>
+<td><strong>Dùng</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/xixihhhh/clipforge" target="_blank" rel="noopener">ClipForge</a></td>
+<td>Ảnh hoặc link sản phẩm → điểm bán hàng → kịch bản → video, có thẻ giá và thông số vẽ bằng code</td>
+<td>1.7k / 2026-12-07 / AGPL-3.0; v0.12.0</td>
+<td>&quot;Free path&quot; dùng Ollama, stock CC, Edge hoặc KittenTTS; bản đẹp hơn gọi model video trả phí</td>
+<td>TTS miễn phí chưa có tiếng Việt</td>
+<td><strong>Thử</strong>, và học ý tưởng thẻ giá</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YILS-LIN/short-video-factory" target="_blank" rel="noopener">short-video-factory</a></td>
+<td>Prompt + clip của bạn → kịch bản + giọng → cắt ghép hàng loạt video sản phẩm</td>
+<td>6.5k / 2026-12-14 / AGPL-3.0; v1.5.0</td>
+<td>LLM kiểu OpenAI (dùng local được); chỉ có Edge TTS</td>
+<td>&quot;zh, en and more&quot;</td>
+<td>Thử</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lumtekvn/lumreels" target="_blank" rel="noopener">LumReels</a></td>
+<td>Văn bản → cảnh HTML/SVG/WebGL do AI viết code → MP4 9:16</td>
+<td>801 / 2026-12-13 / MIT; tạo ngày 2026-11-27</td>
+<td>Mặc định dùng Claude để viết cảnh; Ollama hoặc LM Studio là tuỳ chọn</td>
+<td>Giao diện tiếng Việt, giọng VieNeu, 25 font đủ dấu</td>
+<td><strong>Thử</strong> (gần với cách làm bằng code của bạn)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ATH-MaaS/Pixelle-Video" target="_blank" rel="noopener">Pixelle-Video</a></td>
+<td>Video ngắn có lời dẫn, hình từ ComfyUI</td>
+<td>30.9k / 2026-06-14 / Apache-2.0</td>
+<td>ComfyUI local hoặc RunningHub; Ollama</td>
+<td>Chưa rõ</td>
+<td>Thử cho video giải thích</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Ghi chú:</strong></p>
+<ul>
+<li><strong>MoneyPrinterTurbo:</strong> có chế độ dùng file âm thanh tải lên (<code>--custom-audio-file</code>), nên đưa thẳng giọng VieNeu vào được. Có bản desktop cho Windows x64 và macOS arm64; GPU là tuỳ chọn. Bản Docker GPU nhắm tới NVIDIA. Nhiều tích hợp trong README là nhà tài trợ trả phí. Phần miễn phí gồm Ollama, clip của bạn hoặc Pexels/Pixabay, và faster-whisper.</li>
+<li><strong>ClipForge:</strong> giá, thông số và nút kêu gọi mua được vẽ bằng code chứ không do AI vẽ. Nhờ vậy giá không bị méo hay sai, lỗi kinh điển của ảnh AI. Ý tưởng này nên đưa vào pipeline Node canvas của bạn. Tính năng &quot;viral replication&quot; chép lại cấu trúc video của người khác, nên dùng cẩn thận. AGPL chỉ thành vấn đề khi bạn sửa code rồi phân phối hoặc chạy nó làm dịch vụ cho người khác.</li>
+<li><strong>LumReels:</strong> dùng <code>pip install vieneu</code> cho giọng và HyperFrames (Apache-2.0) để render HTML bằng Chrome không cửa sổ. Repo mới hai tuần tuổi. Nếu thay Claude bằng LLM local, chất lượng cảnh nhiều khả năng kém hẳn (chưa thử).</li>
+</ul>
+<h2 id="3-cắt-clip-lồng-tiếng-và-phụ-đề-tiếng-việt">3. Cắt clip, lồng tiếng và phụ đề tiếng Việt</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: 3. Cắt clip, lồng tiếng và phụ đề tiếng Việt" tabindex="0"><table style="--cols:6">
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Làm gì</th>
+<th>Sao / push / giấy phép</th>
+<th>Chạy local?</th>
+<th>Tiếng Việt / máy</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">AutoClip</a></td>
+<td>Video dài hoặc bản ghi livestream → các clip 9:16 xếp hạng, có phụ đề và ảnh bìa</td>
+<td>24.1k / 2026-12-14 / MIT; v1.7.5</td>
+<td>&quot;100% offline&quot; với Ollama hoặc LM Studio cùng Whisper hoặc SenseVoice</td>
+<td>Giao diện có tiếng Việt; bản desktop Windows và Mac</td>
+<td><strong>Dùng</strong> cho video của chính bạn</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WyattBlue/auto-editor" target="_blank" rel="noopener">auto-editor</a></td>
+<td>Cắt bỏ đoạn im lặng hoặc không chuyển động (dòng lệnh)</td>
+<td>6.4k / 2026-12-13 / Unlicense</td>
+<td>Hoàn toàn local</td>
+<td>Không phụ thuộc ngôn ngữ</td>
+<td><strong>Dùng</strong> cho video tự quay</td>
+</tr>
+<tr>
+<td><a href="https://github.com/notepower2k1/CapCap" target="_blank" rel="noopener">CapCap</a></td>
+<td>Nhận dạng giọng hoặc chữ trên hình → dịch → lồng tiếng → timeline → bản nháp CapCut</td>
+<td>429 / 2026-12-13 / Apache-2.0; v9.4.0</td>
+<td>faster-whisper, Ollama, <strong>VieNeu</strong>, Piper đều local</td>
+<td>Làm cho tiếng Việt trước; <strong>chỉ Windows</strong>; không có NVIDIA thì chạy CPU</td>
+<td><strong>Dùng</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jianchang512/pyvideotrans" target="_blank" rel="noopener">pyvideotrans</a></td>
+<td>Dịch video, nhận dạng giọng, lồng tiếng</td>
+<td>20.1k / 2026-12-14 / GPL-3.0; v4.21</td>
+<td>faster-whisper, Ollama, dịch máy local, Piper; có kênh TTS tuỳ chỉnh</td>
+<td>File exe Windows; nhận dạng giọng trên GPU AMD qua Whisper.NET Vulkan</td>
+<td><strong>Dùng</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Huanshere/VideoLingo" target="_blank" rel="noopener">VideoLingo</a></td>
+<td>Nhận dạng → cắt phụ đề → dịch → lồng tiếng</td>
+<td>19.6k / 2026-11-13 / Apache-2.0; v3.2.0</td>
+<td>Qwen3-ASR local, LLM kiểu OpenAI, adapter TTS tuỳ chỉnh</td>
+<td>Xuất được tiếng Việt; Windows không NVIDIA chạy CPU &quot;slow&quot;; Mac dùng MLX</td>
+<td>Thử (tốt nhất trên Mac)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/linyqh/NarratoAI" target="_blank" rel="noopener">NarratoAI</a></td>
+<td>Phim → LLM có thị giác viết lời bình → giọng → tự cắt, xuất bản nháp JianYing</td>
+<td>12.1k / 2026-10-24 / MIT; v0.8.7</td>
+<td>Endpoint kiểu OpenAI nên dùng model local được, nhưng nặng; cấu hình mặc định trỏ tới SiliconFlow (đám mây)</td>
+<td>Giao diện en/zh; giọng Edge vi-VN</td>
+<td>Thử, có cảnh báo bản quyền (§7)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Ghi chú:</strong></p>
+<ul>
+<li><p><strong>CapCap:</strong> có sẵn VieNeu v3 Turbo bản ONNX và giọng Piper tiếng Việt. Có hai chế độ nên tránh, vì nhiều khả năng vi phạm điều khoản của các dịch vụ đó:</p>
+<ul>
+<li>&quot;Browser AI&quot; điều khiển một phiên Gemini hoặc ChatGPT đang đăng nhập trên web;</li>
+<li>tuỳ chọn CapCut TTS dùng giọng của CapCut bên ngoài CapCut.</li>
+</ul>
+<p>README nói có mã hoá AMD AMF, nhưng tài liệu yêu cầu lại nói máy không NVIDIA dùng libx264 trên CPU.</p>
+</li>
+<li><p><strong>pyvideotrans:</strong> là công cụ duy nhất có tài liệu nhận dạng giọng trên GPU AMD dưới Windows (Vulkan), dù mới thử trên RX 6650 XT. GPL-3.0 không ảnh hưởng nếu chỉ chạy để làm video. VieNeu có thể nối qua kênh TTS API, có lẽ cần một wrapper HTTP nhỏ (suy luận, chưa thử).</p>
+</li>
+<li><p><strong>AutoClip, auto-editor:</strong> chỉ dùng cho video của chính bạn: livestream, buổi quay review dài.</p>
+</li>
+</ul>
+<h2 id="4-tạo-cảnh-bằng-model-video">4. Tạo cảnh bằng model video</h2>
+<h3 id="công-cụ-chạy-model">Công cụ chạy model</h3>
+<div class="table-wrap" role="region" aria-label="Bảng: Công cụ chạy model" tabindex="0"><table style="--cols:5">
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Sao / push / giấy phép</th>
+<th>Trên PC AMD (Windows)</th>
+<th>Trên Mac</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/leejet/stable-diffusion.cpp" target="_blank" rel="noopener">stable-diffusion.cpp</a></td>
+<td>8.3k / 2026-12-13 / MIT</td>
+<td><strong>Vulkan</strong> hoặc ROCm; chạy Wan 2.1/2.2, preset FastWan 5B 3 bước, VACE 1.3B, LTX-2.x, HunyuanVideo 1.5 (<a href="https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/wan.md" target="_blank" rel="noopener">wan.md</a>)</td>
+<td>Metal</td>
+<td>Engine đáng tin nhất trên 780M</td>
+</tr>
+<tr>
+<td><a href="https://github.com/saddam213/AmuseAI" target="_blank" rel="noopener">Amuse</a></td>
+<td>792 / 2026-12-13 / Apache-2.0 (bản cài: Amuse License 2.0)</td>
+<td>Vulkan (chạy trên sd.cpp)</td>
+<td>Không</td>
+<td>Giao diện dễ nhất trên PC này (<a href="https://bauloc.github.io/artifact/n3se6e0w.html" target="_top">ghi chú Amuse</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lemonade-sdk/lemonade" target="_blank" rel="noopener">Lemonade</a></td>
+<td>6.4k / 2026-12-14 / Apache-2.0</td>
+<td>Vulkan, ROCm; API <code>/v1/videos</code> (thử nghiệm)</td>
+<td>Metal</td>
+<td>Xếp hàng tạo cảnh qua đêm bằng script</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">ComfyUI</a></td>
+<td>151k / 2026-12-14 / GPL-3.0</td>
+<td>ROCm PyTorch, có bản portable cho AMD</td>
+<td>MPS</td>
+<td>Linh hoạt nhất; công cụ giữ nhân vật qua <a href="https://github.com/kijai/ComfyUI-WanVideoWrapper" target="_blank" rel="noopener">WanVideoWrapper</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepbeepmeep/WanGP" target="_blank" rel="noopener">WanGP</a></td>
+<td>13.1k / 2026-12-13 / WanGP Community License 2.0</td>
+<td>ROCm qua TheRock; tài liệu AMD liệt kê gfx1103 (780M)</td>
+<td>Không có tài liệu</td>
+<td>Bộ tất cả trong một tốt nhất khi có NVIDIA</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dgrauet/ltx-2-mlx" target="_blank" rel="noopener">ltx-2-mlx</a>, <a href="https://github.com/hao-ai-lab/FastVideo" target="_blank" rel="noopener">FastVideo FastMetal</a>, Draw Things</td>
+<td>175 / 4.9k / app đóng</td>
+<td>—</td>
+<td>MLX, Metal</td>
+<td>Đường chạy LTX-2.5 và Wan 5B trên Mac</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lllyasviel/FramePack" target="_blank" rel="noopener">FramePack</a></td>
+<td>17.5k / <strong>2025-10-16</strong> / Apache-2.0</td>
+<td>Không: cần NVIDIA RTX 30xx trở lên</td>
+<td>Không</td>
+<td>Bỏ qua</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>ROCm cho 780M nay đã có.</strong> Bảng hỗ trợ của TheRock (bộ ROCm mới của AMD) ghi gfx1103 trên Windows là &quot;Build Passing&quot;, &quot;Sanity Tested&quot; và &quot;Release Ready&quot; (<a href="https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md" target="_blank" rel="noopener">SUPPORTED_GPUS.md</a>). Nhờ vậy ComfyUI và WanGP có đường chạy chính thức. Chưa ai công bố số đo video trên 780M qua ROCm.</li>
+<li><strong>WanGP:</strong> giấy phép cho dùng miễn phí, kể cả trong công ty, và được bán video làm ra. Không được bán lại hay đóng gói chính WanGP vào sản phẩm trả phí (<a href="https://github.com/deepbeepmeep/WanGP/blob/main/LICENSE.txt" target="_blank" rel="noopener">LICENSE.txt</a>).</li>
+</ul>
+<h3 id="model-video">Model video</h3>
+<div class="table-wrap" role="region" aria-label="Bảng: Model video" tabindex="0"><table style="--cols:5">
+<thead>
+<tr>
+<th>Model</th>
+<th>Giấy phép</th>
+<th>Bộ nhớ</th>
+<th>Trên 780M / Mac</th>
+<th>Dùng cho</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wan 2.1 1.3B, VACE 1.3B</td>
+<td>Apache-2.0</td>
+<td>10-12 GB</td>
+<td>Chạy được nhưng chậm (20-40 phút cho 33 khung hình, ước tính)</td>
+<td>Bản nháp; VACE dựng video theo ảnh tham chiếu</td>
+</tr>
+<tr>
+<td><strong>Wan 2.2 TI2V 5B</strong> (FastWan 3 bước, <a href="https://huggingface.co/amd/HummingbirdXT" target="_blank" rel="noopener">Hummingbird-XT</a>)</td>
+<td>Apache-2.0</td>
+<td>24 GB trong Amuse; sd.cpp FastWan chạy với <code>--max-vram 7</code></td>
+<td><strong>Lựa chọn tốt nhất trên 780M</strong>; Mac 16 GB trở lên có FastMetal 5B</td>
+<td>Biến ảnh sản phẩm thành clip, cảnh chèn (B-roll)</td>
+</tr>
+<tr>
+<td>Wan 2.2 A14B, S2V, Animate</td>
+<td>Apache-2.0</td>
+<td>GGUF + Lightning 4 bước cần GPU NVIDIA 12-16 GB</td>
+<td>780M: hàng giờ mỗi clip</td>
+<td>Cảnh có nhân vật</td>
+</tr>
+<tr>
+<td><strong>LTX-2.3 / 2.5</strong> (có âm thanh)</td>
+<td>LTX-2 Community: miễn phí khi doanh thu dưới US$10M/năm</td>
+<td>khoảng 37 GB (INT8)</td>
+<td>780M: không; <strong>Mac: nhanh nhất</strong></td>
+<td>Cảnh thoại có tiếng, cảnh sản phẩm</td>
+</tr>
+<tr>
+<td>Kandinsky 6.0 Lite</td>
+<td>MIT</td>
+<td>NVIDIA 16 GB: 174 s mỗi clip</td>
+<td>780M: chỉ qua ROCm, nhiều khả năng trên 30 phút</td>
+<td>Cảnh nói chuyện có tiếng</td>
+</tr>
+<tr>
+<td>HunyuanVideo 1.5</td>
+<td>Tencent: <strong>không áp dụng ở EU, Anh, Hàn Quốc</strong></td>
+<td>14 GB có offload</td>
+<td>Chậm</td>
+<td>Tránh cho video đăng toàn cầu</td>
+</tr>
+<tr>
+<td>MiniMax H3 và các bản phái sinh</td>
+<td><strong>Loại trừ EU, Anh, Hàn Quốc và Mỹ</strong></td>
+<td>Lớn</td>
+<td>Không</td>
+<td><strong>Tránh</strong>: TikTok và YouTube có người xem ở Mỹ</td>
+</tr>
+<tr>
+<td>Wan 2.5 / 2.6 / 3.0</td>
+<td>Đóng, chỉ có API</td>
+<td>—</td>
+<td>—</td>
+<td>Không chạy local được</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>Số đo trên iGPU gần nhất:</strong> trên Strix Halo (Radeon 8060S), một clip 121 khung hình 704×1280 mất 15,000 s với Wan 2.2 5B, và 460 s với Hummingbird-XT 3 bước (<a href="https://rocm.blogs.amd.com/artificial-intelligence/hummingbirdxt/README.html" target="_blank" rel="noopener">blog ROCm của AMD</a>). 780M có khoảng một phần ba sức tính và băng thông của 8060S. Ước tính là 20-30 phút cho clip 720p và 8-15 phút cho 480×832, chưa đo.</li>
+<li><strong>Tạo sản phẩm từ ảnh thật, đừng tạo từ chữ.</strong> Text-to-video sẽ bịa logo và nhãn. Lấy ảnh sản phẩm thật rồi cho image-to-video quay vòng hoặc đẩy máy vào gần trong 2-3 giây.</li>
+</ul>
+<h2 id="5-người-dẫn-khẩu-hình-và-ảnh-sản-phẩm-cho-video-review">5. Người dẫn, khẩu hình và ảnh sản phẩm cho video review</h2>
+<h3 id="người-dẫn-và-khẩu-hình">Người dẫn và khẩu hình</h3>
+<div class="table-wrap" role="region" aria-label="Bảng: Người dẫn và khẩu hình" tabindex="0"><table style="--cols:6">
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Việc</th>
+<th>Sao / push</th>
+<th>Giấy phép (thương mại?)</th>
+<th>Phần cứng</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/facefusion/facefusion" target="_blank" rel="noopener">FaceFusion</a></td>
+<td>Sửa khẩu hình video có sẵn theo tiếng mới, tách nền, upscale</td>
+<td>31.1k / 2026-12-12</td>
+<td>OpenRAIL-AS. Khẩu hình <code>edtalk_256</code> dùng Apache-2.0 (được); <code>wav2lip</code> Non-Commercial (không)</td>
+<td>ONNX qua <strong>DirectML (AMD Windows)</strong>, CoreML (Mac), CPU</td>
+<td><strong>Dùng</strong>, thử đầu tiên</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TMElyralab/MuseTalk" target="_blank" rel="noopener">MuseTalk 1.5</a></td>
+<td>Sửa khẩu hình</td>
+<td>7.2k / 2026-11-30</td>
+<td>MIT; nhưng NOTICE bảo hỏi chủ bộ dữ liệu HDTF trước khi dùng thương mại</td>
+<td>NVIDIA từ 4 GB; có bản MLX bên thứ ba cho Mac</td>
+<td>Dùng trên Mac hoặc GPU thuê</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bytedance/LatentSync" target="_blank" rel="noopener">LatentSync 1.6</a></td>
+<td>Sửa khẩu hình, nét hơn</td>
+<td>6.4k / 2025-06-20</td>
+<td>Apache / OpenRAIL++, nhưng nạp model InsightFace chỉ cho nghiên cứu</td>
+<td>NVIDIA 18 GB</td>
+<td>GPU thuê</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MeiGen-AI/InfiniteTalk" target="_blank" rel="noopener">InfiniteTalk</a></td>
+<td>Ảnh hoặc video + giọng → người nói; lồng lại cả video</td>
+<td>8.6k / 2026-05-22</td>
+<td>Apache-2.0</td>
+<td>Wan 14B; một người dùng Strix Halo báo khoảng 1 giờ cho 4 s</td>
+<td>GPU thuê</td>
+</tr>
+<tr>
+<td><a href="https://github.com/meituan-longcat/LongCat-Video" target="_blank" rel="noopener">LongCat-Video Avatar 1.6</a></td>
+<td>Ảnh + giọng → người dẫn, clip dài</td>
+<td>9.9k / 2026-11-15</td>
+<td>MIT</td>
+<td>NVIDIA, 13.6B</td>
+<td>GPU thuê</td>
+</tr>
+<tr>
+<td><a href="https://github.com/antgroup/echomimic_v3" target="_blank" rel="noopener">EchoMimic v3</a>, <a href="https://github.com/Francis-Rings/StableAvatar" target="_blank" rel="noopener">StableAvatar</a></td>
+<td>Ảnh + giọng, nửa người</td>
+<td>1.2k / 1.3k</td>
+<td>Apache / MIT</td>
+<td>NVIDIA 12-18 GB</td>
+<td>GPU thuê 16-24 GB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mrbizarro/Phosphene" target="_blank" rel="noopener">Phosphene</a></td>
+<td>App Mac: ảnh + giọng → clip khớp miệng (LTX-2.5)</td>
+<td>640 / 2026-12-14</td>
+<td>App MIT; LTX miễn phí dưới US$10M</td>
+<td>Apple Silicon từ 16 GB</td>
+<td><strong>Thử trên Mac</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/duixcom/Duix-Avatar" target="_blank" rel="noopener">Duix-Avatar</a> (trước là HeyGem)</td>
+<td>Nhân bản video và giọng của bạn thành người dẫn</td>
+<td>16.8k / 2026-04-21</td>
+<td>Giấy phép riêng: cần giấy phép thương mại khi trên 1,000 người dùng/tháng (README ghi khác)</td>
+<td><strong>Chỉ NVIDIA</strong></td>
+<td>Bỏ qua</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>Đường tốt nhất là tự quay.</strong> Cầm sản phẩm thật, nói vào máy điện thoại. Cách này miễn phí, sạch giấy phép, và đúng yêu cầu của Luật Quảng cáo sửa đổi là phải dùng thử sản phẩm (§7). Khi cần lồng lại lời tiếng Việt, mới sửa khẩu hình bằng FaceFusion <code>edtalk_256</code>.</li>
+<li><strong>Với FaceFusion, chọn model cho dùng thương mại:</strong> khẩu hình <code>edtalk_256</code> và bộ dò mặt <code>yunet</code> (MIT). Các bộ dò mặc định <code>retinaface</code>, <code>scrfd</code> và <code>arcface</code> là phi thương mại (<a href="https://github.com/facefusion/facefusion/blob/master/facefusion/processors/modules/lip_syncer/core.py" target="_blank" rel="noopener">lip_syncer/core.py</a>). Công dụng chính của FaceFusion là ghép mặt, nên chỉ dùng trên mặt của chính bạn.</li>
+<li><strong>Tiếng Việt:</strong> các model khẩu hình dùng bộ mã hoá Whisper (đa ngôn ngữ) hoặc wav2vec2. Chưa thấy ai báo cáo thử với tiếng Việt.</li>
+</ul>
+<h3 id="ảnh-sản-phẩm-và-thử-đồ">Ảnh sản phẩm và thử đồ</h3>
+<div class="table-wrap" role="region" aria-label="Bảng: Ảnh sản phẩm và thử đồ" tabindex="0"><table style="--cols:4">
+<thead>
+<tr>
+<th>Việc</th>
+<th>Công cụ</th>
+<th>Giấy phép</th>
+<th>Trên 780M</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tách nền</td>
+<td><a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener">rembg</a> + <a href="https://github.com/ZhengPeng7/BiRefNet" target="_blank" rel="noopener">BiRefNet</a></td>
+<td>MIT (tránh model <code>bria-rmbg</code> CC BY-NC trong rembg)</td>
+<td>CPU là đủ cho ảnh</td>
+</tr>
+<tr>
+<td>Đặt sản phẩm vào cảnh, đổi đồ bằng ảnh tham chiếu</td>
+<td>FLUX.2 klein 4B</td>
+<td>Apache-2.0 (bản 9B là phi thương mại)</td>
+<td>khoảng 2 phút mỗi ảnh qua sd.cpp Vulkan (ghi chú 2026-12-03)</td>
+</tr>
+<tr>
+<td>Đổi ánh sáng theo nền mới</td>
+<td><a href="https://github.com/lllyasviel/IC-Light" target="_blank" rel="noopener">IC-Light</a></td>
+<td>Code Apache; trọng số không gắn giấy phép trên HF</td>
+<td>comfyui-rocm, SD1.5 512 px 12.6 s</td>
+</tr>
+<tr>
+<td>Đưa sản phẩm vào video</td>
+<td>VACE, Phantom 1.3B</td>
+<td>Apache-2.0</td>
+<td>Qua đêm, khoảng 40-80 phút mỗi clip (ước tính)</td>
+</tr>
+<tr>
+<td>Upscale</td>
+<td>Real-ESRGAN ncnn-vulkan, Upscayl</td>
+<td>BSD-3; app Upscayl AGPL (không ảnh hưởng ảnh xuất ra)</td>
+<td>Upscayl từng crash trên 7940HS (ghi chú 2026-12-03)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Thử đồ ảo (virtual try-on):</strong> gần như mọi model chuyên dụng đều chỉ cho dùng phi thương mại: CatVTON, IDM-VTON, OOTDiffusion, FitDiT, Magic-TryOn, Voost (CC BY-NC); Any2AnyTryon (FLUX.1-dev). <a href="https://github.com/fashn-AI/fashn-vton-1.5" target="_blank" rel="noopener">FASHN VTON 1.5</a> dùng Apache-2.0, nhưng bộ phân vùng người mà nó tự tải về theo giấy phép SegFormer của NVIDIA, chỉ cho nghiên cứu. Với bài đăng có kiếm tiền, hãy quay đồ thật hoặc dùng FLUX.2 klein 4B.</p>
+<h2 id="6-làm-phim-ngắn-ai">6. Làm phim ngắn AI</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: 6. Làm phim ngắn AI" tabindex="0"><table style="--cols:5">
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Sao / push / giấy phép</th>
+<th>Local hay đám mây</th>
+<th>Tự động hoá phần nào</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WanGP Showrunner (<a href="https://github.com/deepbeepmeep/WanGP/blob/main/docs/SHOWRUNNER.md" target="_blank" rel="noopener">tài liệu</a>)</td>
+<td>Nằm trong WanGP</td>
+<td><strong>Hoàn toàn local</strong>: Qwen local lập kế hoạch, video, TTS, nhạc, đổi giọng</td>
+<td>Ý tưởng → danh sách cảnh → dàn diễn viên với giọng cố định → quay → tự kiểm tra cảnh → dựng; có định dạng &quot;Short film&quot;</td>
+<td>Bộ trọn gói local duy nhất; cấu hình mặc định giả định NVIDIA, trên 780M không thực tế</td>
+</tr>
+<tr>
+<td><a href="https://github.com/HBAI-Ltd/Toonflow-app" target="_blank" rel="noopener">Toonflow</a></td>
+<td>24.5k / 2026-12-12 / MIT; v2.0.12</td>
+<td>Mặc định đám mây; nối được <strong>LLM local và ComfyUI</strong></td>
+<td>Kịch bản, storyboard, ảnh tham chiếu nhân vật, tạo ảnh và clip trên một canvas; app Windows, Mac, Linux, Android; có README tiếng Việt</td>
+<td><strong>Giao diện tốt nhất</strong> để nối vào ComfyUI của bạn</td>
+</tr>
+<tr>
+<td><a href="https://github.com/HKUDS/ViMax" target="_blank" rel="noopener">ViMax</a></td>
+<td>13.4k / 2026-12-14 / MIT; v1.3.0</td>
+<td>Đám mây (Seedance, Veo, H3…)</td>
+<td>Ý tưởng, kịch bản hoặc tiểu thuyết → video nhiều cảnh, giữ nhân vật</td>
+<td>Chỉ đám mây</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zenstory-ai/drama-skills" target="_blank" rel="noopener">drama-skills</a></td>
+<td>5.8k / MIT</td>
+<td>Skill cho Claude Code hoặc Codex</td>
+<td>Tiểu thuyết → kịch bản → storyboard → prompt</td>
+<td>Chỉ khâu lên kế hoạch</td>
+</tr>
+<tr>
+<td><a href="https://github.com/chatfire-AI/huobao-drama" target="_blank" rel="noopener">huobao-drama</a></td>
+<td>18.4k / 2026-12-06 / <strong>CC BY-NC-SA 4.0</strong></td>
+<td>Đám mây</td>
+<td>Kịch bản → nhân vật → storyboard → ghép</td>
+<td><strong>Bỏ qua</strong>: phi thương mại</td>
+</tr>
+<tr>
+<td><a href="https://github.com/xuanyustudio/LocalMiniDrama" target="_blank" rel="noopener">LocalMiniDrama</a></td>
+<td>2.7k / MIT</td>
+<td>&quot;Local&quot; chỉ là dữ liệu nằm trên máy; video vẫn qua Seedance, Kling, Vidu</td>
+<td>Truyện → storyboard → video</td>
+<td>Tên gây hiểu lầm</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Cách làm phim 30-60 giây trên PC 780M (miễn phí, chạy qua đêm):</strong></p>
+<ol>
+<li><strong>Viết kịch bản</strong> và danh sách 12-20 cảnh, mỗi cảnh 2-4 giây (Claude hoặc drama-skills).</li>
+<li><strong>Khoá nhân vật bằng ảnh tĩnh, không bằng video.</strong> Làm bảng thiết kế nhân vật rồi tạo một khung hình chính cho mỗi cảnh, bằng model ảnh nhận ảnh tham chiếu trong Amuse hoặc sd.cpp.</li>
+<li><strong>Cho từng khung hình chuyển động</strong> bằng Wan 2.2 5B FastWan 3 bước ở 480×832, qua sd.cpp Vulkan hoặc Amuse, xếp hàng bằng Lemonade <code>/v1/videos</code>. Mỗi cảnh khoảng 8-15 phút (chưa đo), tức 3-5 giờ một đêm.</li>
+<li><strong>Viết kịch bản né chỗ yếu về khẩu hình:</strong> lời dẫn ngoài hình, cảnh phản ứng, quay sau lưng. Thêm giọng VieNeu, rồi dựng trong CapCut hoặc DaVinci.</li>
+<li><strong>Nếu Mac có từ 32 GB trở lên:</strong> dựng cảnh thoại bằng LTX-2.3/2.5 (Draw Things hoặc ltx-2-mlx), có sẵn tiếng.</li>
+</ol>
+<h2 id="7-quy-tắc-của-tiktok-shopee-youtube-và-luật-việt-nam">7. Quy tắc của TikTok, Shopee, YouTube và luật Việt Nam</h2>
+<h3 id="gắn-nhãn-nội-dung-ai">Gắn nhãn nội dung AI</h3>
+<ul>
+<li><strong>Luật Trí tuệ nhân tạo 134/2025/QH15</strong> (hiệu lực 2026-03-01).<ul>
+<li>Người dùng AI cho mục đích nghề nghiệp hay thương mại là &quot;bên triển khai&quot; (Điều 3), nên một kênh có kiếm tiền gần như chắc chắn thuộc nhóm này.</li>
+<li>Phải thông báo rõ khi nội dung AI có thể làm người xem nhầm là thật (Điều 11.3).</li>
+<li>Âm thanh, hình ảnh, video mô phỏng ngoại hình hay giọng nói của người thật phải có nhãn dễ nhận biết (Điều 11.4).</li>
+<li>Cấm xoá hay làm giả nhãn (Điều 7).</li>
+<li>Nguồn: <a href="https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm" target="_blank" rel="noopener">bản tiếng Anh chính thức</a>.</li>
+</ul>
+</li>
+<li><strong>Nghị định 142/2026/NĐ-CP, Điều 18</strong> (hiệu lực 2026-05-01): nhãn đặt trên nội dung, trong tiêu đề hay mô tả, trên giao diện nền tảng, hoặc bằng âm thanh (<a href="https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html" target="_blank" rel="noopener">lsvn</a>, nguồn thứ cấp).</li>
+<li><strong>TikTok</strong> (Community Guidelines hiệu lực 2026-09-24): phải gắn nhãn nội dung AI có cảnh hay người trông như thật. Cấm dù có nhãn: hình người dưới 18 tuổi, người thường khi chưa xin phép, người nổi tiếng quảng cáo giả (<a href="https://www.tiktok.com/community-guidelines/en/integrity-authenticity" target="_blank" rel="noopener">integrity-authenticity</a>, <a href="https://www.tiktok.com/transparency/en/supporting-responsible-transparent-ai-generated-content/" target="_blank" rel="noopener">AI-generated content</a>).</li>
+<li><strong>Shopee Video:</strong> phải bật nhãn &quot;Video tạo bởi AI&quot; cho video do AI tạo hay chỉnh sửa một phần hoặc toàn bộ. Shopee dẫn Điều 11 Luật AI 134/2025 (<a href="https://help.shopee.vn/portal/10/article/202687" target="_blank" rel="noopener">trợ giúp Shopee</a>). Các điểm chính:<ul>
+<li><strong>Bị cấm:</strong> dùng logo, hình, giọng của người khác; giả người nổi tiếng; thông tin sai về sản phẩm; tạo đánh giá giả; nội dung lặp lại; và &quot;Sử dụng cùng một AI avatar trên nhiều tài khoản khác nhau&quot;.</li>
+<li><strong>Phạt:</strong> video AI không gắn nhãn bị xoá và trừ 1 điểm. Điểm cộng dồn theo quý: từ 6 điểm khoá đăng video 3 ngày, 9 điểm 7 ngày, 12 điểm 30 ngày, 15 điểm khoá vĩnh viễn (<a href="https://help.shopee.vn/portal/10/article/185893" target="_blank" rel="noopener">bảng xử lý</a>).</li>
+<li><strong>Ngày áp dụng:</strong> hai trang ghi hai ngày khác nhau (23/09/2026 và 19/10/2026).</li>
+</ul>
+</li>
+<li><strong>YouTube:</strong> phải khai báo nội dung tổng hợp trông như thật. Không cần khai báo: nội dung hoạt hình hay không giống thật, kịch bản viết bằng AI, và &quot;cloning your own voice for voice-overs or dubs&quot; (nhân bản giọng của chính bạn để đọc lời) (<a href="https://support.google.com/youtube/answer/14328491" target="_blank" rel="noopener">trợ giúp YouTube</a>).</li>
+</ul>
+<h3 id="affiliate-và-quảng-cáo">Affiliate và quảng cáo</h3>
+<ul>
+<li><p><strong>Luật Quảng cáo sửa đổi</strong> (Luật 75/2025/QH15, hiệu lực 2026-01-01, Điều 15a) đặt ba nghĩa vụ cho người có ảnh hưởng:</p>
+<ul>
+<li>phải kiểm tra người quảng cáo và giấy tờ sản phẩm;</li>
+<li>&quot;chưa sử dụng hoặc chưa hiểu rõ về sản phẩm… thì không được giới thiệu&quot;;</li>
+<li>phải &quot;thông báo về việc quảng cáo ngay trước và trong khi thực hiện&quot;.</li>
+</ul>
+<p>Nguồn: <a href="https://luatvietnam.vn/thuong-mai/luat-quang-cao-sua-doi-2025-so-75-2025-qh15-404208-d1.html" target="_blank" rel="noopener">luatvietnam</a>.</p>
+</li>
+<li><p><strong>TikTok Shop Việt Nam:</strong></p>
+<ul>
+<li>Hình AI phải khớp sản phẩm về màu, kích thước, chất liệu và công dụng. Không ảnh trước/sau giả, không kể chuyện bịa, không nhân vật AI đóng vai chuyên gia (<a href="https://seller-vn.tiktok.com/university/essay?knowledge_id=6832782790018833" target="_blank" rel="noopener">trang nội dung AIGC</a>, chỉ đọc được qua trích đoạn tìm kiếm).</li>
+<li>Livestream không được dùng giọng AI (<a href="https://seller-vn.tiktok.com/university/essay?knowledge_id=6837791128880898" target="_blank" rel="noopener">trang nội dung không nguyên bản</a>, trích đoạn).</li>
+<li>Video có hoa hồng phải bật công tắc khai báo nội dung thương mại (<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>).</li>
+</ul>
+</li>
+<li><p><strong>Luật Thương mại điện tử 122/2025/QH15</strong> (hiệu lực 2026-07-01): người làm tiếp thị liên kết phải cung cấp thông tin định danh, và gỡ link tới hàng vi phạm khi được yêu cầu (<a href="https://moj.gov.vn/portal/tin-tuc/infographic/tu-ngay-0172026-nguoi-lam-livestream-ban-hang-bat-buoc-phai-xac-thuc-danh-tinh-tfs1wv50f7.html" target="_blank" rel="noopener">Bộ Tư pháp</a>).</p>
+</li>
+</ul>
+<h3 id="nội-dung-không-nguyên-bản">Nội dung không nguyên bản</h3>
+<ul>
+<li><p><strong>YouTube</strong> đổi tên &quot;repetitious content&quot; thành &quot;inauthentic content&quot; từ 2025-07-15. Hai loại không được kiếm tiền:</p>
+<ul>
+<li>&quot;AI-generated content made with generic or unoriginal templates giving the impression of mass production&quot; (nội dung AI theo khuôn, trông như sản xuất hàng loạt);</li>
+<li>ghép clip phim với &quot;little or no narrative&quot; (gần như không có lời bình).</li>
+</ul>
+<p>Hai loại được phép: dựng nhân vật và câu chuyện bạn tự nghĩ ra bằng AI, và dùng clip để phê bình. Chính sách áp dụng cho cả kênh, nên bị tắt kiếm tiền là tắt cả kênh (<a href="https://support.google.com/youtube/answer/1311392" target="_blank" rel="noopener">chính sách kiếm tiền</a>).</p>
+</li>
+<li><p><strong>TikTok:</strong> nội dung &quot;unoriginal or reused material without anything new&quot; (lấy lại mà không thêm gì mới) không được đưa lên For You.</p>
+</li>
+<li><p><strong>TikTok Shop Việt Nam:</strong> coi chiêu thêm filter hay chèn khung hình để lách bộ phát hiện là vi phạm.</p>
+</li>
+</ul>
+<h3 id="bản-quyền-khi-review-phim">Bản quyền khi review phim</h3>
+<ul>
+<li><strong>Mức phạt:</strong> Nghị định 341/2025/NĐ-CP (hiệu lực 2026-02-15) phạt tối đa 250 triệu đồng với cá nhân vi phạm quyền tác giả (<a href="https://nhandan.vn/quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-quyen-tac-gia-quyen-lien-quan-co-hieu-luc-tu-1522026-post934880.html" target="_blank" rel="noopener">Nhân Dân</a>).</li>
+<li><strong>Shopee:</strong> xếp phim và phim truyền hình vào nhóm vi phạm sở hữu trí tuệ.</li>
+<li><strong>TikTok Việt Nam:</strong> từng nói sẽ gỡ video tóm tắt phim trong 48 giờ sau khi chủ quyền khiếu nại (<a href="https://nguoiquansat.vn/sap-quet-sach-cac-video-review-phim-trai-phep-tren-tiktok-214117.html" target="_blank" rel="noopener">Người Quan Sát</a>, 2025-04-26, nguồn thứ cấp).</li>
+</ul>
+<p>Các bộ như NarratoAI làm ra được video review phim, nhưng chỉ an toàn hơn khi dùng đoạn ngắn kèm lời bình thật, không kể lại cả phim.</p>
+<h3 id="thuế-nguồn-thứ-cấp">Thuế (nguồn thứ cấp)</h3>
+<ul>
+<li><strong>Ngưỡng doanh thu:</strong> Nghị định 141/2026/NĐ-CP nâng ngưỡng doanh thu không phải nộp thuế của cá nhân kinh doanh lên 1 tỷ đồng/năm, áp dụng từ 2026-01-01 (<a href="https://baodautu.vn/chinh-thuc-ban-hanh-nghi-dinh-nang-nguong-chiu-thue-voi-ho-kinh-doanh-len-1-ty-dongnam-d581336.html" target="_blank" rel="noopener">Báo Đầu tư</a>).</li>
+<li><strong>Thuế suất:</strong> Công văn 7403/CT-TMĐT xếp thu nhập tiếp thị liên kết không có hợp đồng lao động vào thu nhập kinh doanh, thuế thu nhập cá nhân 5% (<a href="https://luatvietnam.vn/tin-van-ban-moi/ca-nhan-lam-tiep-thi-lien-ket-tren-san-thuong-mai-dien-tu-ap-dung-thue-suat-thue-tncn-5-186-113421-article.html" target="_blank" rel="noopener">luatvietnam</a>).</li>
+</ul>
+<h2 id="8-bộ-công-cụ-đề-xuất-cho-máy-của-bạn">8. Bộ công cụ đề xuất cho máy của bạn</h2>
+<h3 id="video-affiliate-không-lộ-mặt">Video affiliate không lộ mặt</h3>
+<ol>
+<li><strong>Kịch bản:</strong> model 8-14B trong LM Studio (Vulkan), hoặc Claude. Có thể dùng prompt &quot;điểm bán hàng&quot; của ClipForge.</li>
+<li><strong>Giọng:</strong> VieNeu-TTS.</li>
+<li><strong>Hình:</strong> ảnh và clip sản phẩm thật, cộng cảnh chèn từ Pexels/Pixabay. Muốn có chuyển động thì cho ảnh sản phẩm chạy qua Wan 2.2 5B, mỗi cảnh 2-3 giây.</li>
+<li><strong>Ghép:</strong> MoneyPrinterTurbo ở chế độ dùng file âm thanh có sẵn, font BeVietnamPro, phụ đề Whisper.</li>
+<li><strong>Thẻ giá, thông số, lời kêu gọi mua:</strong> vẽ bằng code trong pipeline Node canvas.</li>
+<li><strong>Gắn nhãn và khai báo:</strong> bật nhãn AI và công tắc nội dung thương mại; nói và ghi chữ &quot;quảng cáo / tiếp thị liên kết&quot;.</li>
+</ol>
+<h3 id="video-review-có-người-dẫn">Video review có người dẫn</h3>
+<ol>
+<li><strong>Tự quay</strong> bằng điện thoại, cầm sản phẩm thật.</li>
+<li><strong>Cắt im lặng:</strong> auto-editor.</li>
+<li><strong>Phụ đề:</strong> pyvideotrans (Whisper Vulkan) hoặc CapCap.</li>
+<li><strong>Lồng lại lời:</strong> sửa khẩu hình bằng FaceFusion <code>edtalk_256</code> trên DirectML.</li>
+<li><strong>Ảnh sản phẩm:</strong> tách nền bằng rembg + BiRefNet, đặt vào cảnh bằng FLUX.2 klein 4B.</li>
+</ol>
+<h3 id="phim-ngắn-ai">Phim ngắn AI</h3>
+<p>Làm theo năm bước ở §6. Lên kịch bản và storyboard trong Toonflow, nối vào ComfyUI (ROCm) hoặc dùng sd.cpp/Amuse. Mỗi đêm chỉ ra được 15-30 giây phim.</p>
+<h3 id="review-phim">Review phim</h3>
+<ol>
+<li><strong>Phụ đề:</strong> pyvideotrans hoặc whisper.cpp Vulkan.</li>
+<li><strong>Lời bình:</strong> tự viết, hoặc để NarratoAI viết bằng LLM local.</li>
+<li><strong>Giọng:</strong> VieNeu.</li>
+<li><strong>Dựng:</strong> xuất bản nháp CapCut từ CapCap rồi dựng tay. Chỉ dùng đoạn ngắn kèm phê bình thật.</li>
+</ol>
+<h3 id="khi-nào-nên-thuê-gpu">Khi nào nên thuê GPU</h3>
+<p>Thuê GPU khi cần avatar dựng từ ảnh, model 14B (Wan A14B, InfiniteTalk, LongCat Avatar), LTX-2.5 có tiếng, hoặc WanGP Showrunner chạy trọn gói. Card NVIDIA 16-32 GB chạy được hết các thứ đó qua ComfyUI hoặc WanGP. Mini PC không có khe PCIe, nên muốn gắn card thì phải dùng eGPU (chưa kiểm tra máy có USB4 hay OCuLink). Ghi chú này chưa so giá thuê GPU.</p>
+<h2 id="9-các-repo-nên-tránh">9. Các repo nên tránh</h2>
+<ul>
+<li><strong>Khuyến khích chép hay đăng lại video của người khác</strong> (rủi ro bản quyền, và vi phạm quy định &quot;không nguyên bản&quot; của TikTok và Shopee):<ul>
+<li><a href="https://github.com/hypit-ai/hypit" target="_blank" rel="noopener">hypit</a>: &quot;clone any viral video&quot;, có ghép mặt;</li>
+<li>Clipcat-ai/clipcat-skill;</li>
+<li>gitbixxs/TikTok-Shop: chép 1:1;</li>
+<li>ShoFast: tải video TikTok không watermark để đăng lại kiếm affiliate Shopee;</li>
+<li>các công cụ xoá watermark.</li>
+</ul>
+</li>
+<li><strong>Phi thương mại hoặc không có giấy phép:</strong> huobao-drama, BigBanana-AI-Director (CC BY-NC-SA); JJYB_AI_VideoAutoCut; AutoDubVN và ReviewTrans (không có giấy phép, tức giữ mọi quyền); Wav2Lip; Sonic; các model thử đồ ở §5; trọng số CausVid (CC BY-NC).</li>
+<li><strong>Gọi là local nhưng không phải:</strong> AI-Youtube-Shorts-Generator (chế độ &quot;local&quot; vẫn cần key OpenAI hoặc Gemini), LocalMiniDrama.</li>
+<li><strong>Bỏ dở hoặc lưu trữ:</strong> ShortGPT (push cuối 2025-02), MoneyPrinterPlus, story-flicks, reelsmaker, short-video-maker (đã archive), MovieAgent, StoryDiffusion, FramePack (cần NVIDIA, push cuối 2025-10).</li>
+<li><strong>Cần NVIDIA và quá nặng cho máy này:</strong> Duix-Avatar, LiveAvatar (48-80 GB), MAGREF (khoảng 70 GB).</li>
+</ul>
+<h2 id="vẫn-chưa-chắc-chắn">Vẫn chưa chắc chắn</h2>
+<ul>
+<li><strong>Chưa cài, chưa chạy công cụ nào.</strong> Mọi tính năng, khả năng chạy local và yêu cầu phần cứng đều lấy từ README. Thời gian trên 780M đều là ước tính.</li>
+<li><strong>ROCm trên 780M dưới Windows:</strong> ComfyUI hay WanGP có chạy ổn định không, và dùng được bao nhiêu bộ nhớ chung? Một báo cáo tháng 12/2025 gặp màn hình đen khi bật cuDNN (<a href="https://github.com/ROCm/TheRock/issues/2524" target="_blank" rel="noopener">TheRock #2524</a>).</li>
+<li><strong>Tiếng Việt:</strong> chất lượng khẩu hình với tiếng Việt chưa ai báo cáo. Nối VieNeu vào pyvideotrans hay VideoLingo có cần wrapper không?</li>
+<li><strong>Shopee:</strong> ngày áp dụng nhãn AI (23/09 hay 19/10/2026), và toàn văn điều khoản affiliate (trang trả lỗi 503 khi kiểm tra).</li>
+<li><strong>TikTok Shop Việt Nam:</strong> các trang về AIGC và nội dung không nguyên bản chỉ đọc được qua trích đoạn tìm kiếm. Mức trừ điểm sức khoẻ tài khoản và Creator Rewards ở Việt Nam chưa xác minh.</li>
+<li><strong>Luật:</strong> chưa thấy nghị định quy định mức phạt riêng cho việc không gắn nhãn AI.</li>
+<li><strong>Giấy phép:</strong> trọng số IC-Light, MuseTalk (bộ dữ liệu HDTF) và Duix (LICENSE và README mâu thuẫn) chưa rõ.</li>
+<li><strong>Máy Mac:</strong> dung lượng bộ nhớ quyết định có chạy được LTX-2.x và Phosphene hay không.</li>
+</ul>
+<h2 id="nguồn">Nguồn</h2>
+<p><strong>Bộ tự động và lồng tiếng:</strong> <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">MoneyPrinterTurbo</a> · <a href="https://github.com/xixihhhh/clipforge" target="_blank" rel="noopener">ClipForge</a> · <a href="https://github.com/YILS-LIN/short-video-factory" target="_blank" rel="noopener">short-video-factory</a> · <a href="https://github.com/lumtekvn/lumreels" target="_blank" rel="noopener">LumReels</a> · <a href="https://github.com/ATH-MaaS/Pixelle-Video" target="_blank" rel="noopener">Pixelle-Video</a> · <a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">AutoClip</a> · <a href="https://github.com/WyattBlue/auto-editor" target="_blank" rel="noopener">auto-editor</a> · <a href="https://github.com/notepower2k1/CapCap" target="_blank" rel="noopener">CapCap</a> · <a href="https://github.com/jianchang512/pyvideotrans" target="_blank" rel="noopener">pyvideotrans</a> · <a href="https://github.com/Huanshere/VideoLingo" target="_blank" rel="noopener">VideoLingo</a> · <a href="https://github.com/linyqh/NarratoAI" target="_blank" rel="noopener">NarratoAI</a></p>
+<p><strong>Model và công cụ chạy:</strong> <a href="https://github.com/leejet/stable-diffusion.cpp" target="_blank" rel="noopener">stable-diffusion.cpp</a> · <a href="https://github.com/saddam213/AmuseAI" target="_blank" rel="noopener">Amuse</a> · <a href="https://github.com/lemonade-sdk/lemonade" target="_blank" rel="noopener">Lemonade</a> · <a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">ComfyUI</a> · <a href="https://github.com/deepbeepmeep/WanGP" target="_blank" rel="noopener">WanGP</a> · <a href="https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md" target="_blank" rel="noopener">TheRock, SUPPORTED_GPUS.md</a> · <a href="https://rocm.blogs.amd.com/artificial-intelligence/hummingbirdxt/README.html" target="_blank" rel="noopener">Hummingbird-XT, blog ROCm</a> · <a href="https://github.com/dgrauet/ltx-2-mlx" target="_blank" rel="noopener">ltx-2-mlx</a> · <a href="https://github.com/hao-ai-lab/FastVideo" target="_blank" rel="noopener">FastVideo</a> · <a href="https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x" target="_blank" rel="noopener">LTX-2 LICENSE</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE" target="_blank" rel="noopener">MiniMax H3 LICENSE</a></p>
+<p><strong>Người dẫn và ảnh sản phẩm:</strong> <a href="https://github.com/facefusion/facefusion" target="_blank" rel="noopener">FaceFusion</a> · <a href="https://github.com/TMElyralab/MuseTalk" target="_blank" rel="noopener">MuseTalk</a> · <a href="https://github.com/bytedance/LatentSync" target="_blank" rel="noopener">LatentSync</a> · <a href="https://github.com/MeiGen-AI/InfiniteTalk" target="_blank" rel="noopener">InfiniteTalk</a> · <a href="https://github.com/meituan-longcat/LongCat-Video" target="_blank" rel="noopener">LongCat-Video</a> · <a href="https://github.com/antgroup/echomimic_v3" target="_blank" rel="noopener">EchoMimic v3</a> · <a href="https://github.com/Francis-Rings/StableAvatar" target="_blank" rel="noopener">StableAvatar</a> · <a href="https://github.com/mrbizarro/Phosphene" target="_blank" rel="noopener">Phosphene</a> · <a href="https://github.com/duixcom/Duix-Avatar" target="_blank" rel="noopener">Duix-Avatar</a> · <a href="https://github.com/fashn-AI/fashn-vton-1.5" target="_blank" rel="noopener">FASHN VTON 1.5</a> · <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener">rembg</a> · <a href="https://github.com/ZhengPeng7/BiRefNet" target="_blank" rel="noopener">BiRefNet</a> · <a href="https://github.com/lllyasviel/IC-Light" target="_blank" rel="noopener">IC-Light</a></p>
+<p><strong>Phim ngắn AI:</strong> <a href="https://github.com/HBAI-Ltd/Toonflow-app" target="_blank" rel="noopener">Toonflow</a> · <a href="https://github.com/HKUDS/ViMax" target="_blank" rel="noopener">ViMax</a> · <a href="https://github.com/chatfire-AI/huobao-drama" target="_blank" rel="noopener">huobao-drama</a> · <a href="https://github.com/zenstory-ai/drama-skills" target="_blank" rel="noopener">drama-skills</a> · <a href="https://github.com/xuanyustudio/LocalMiniDrama" target="_blank" rel="noopener">LocalMiniDrama</a></p>
+<p><strong>Quy tắc và luật:</strong> các link trong §7 (TikTok, Shopee, YouTube, Luật AI 134/2025, Luật Quảng cáo 75/2025, Luật Thương mại điện tử 122/2025, Nghị định 341/2025, Nghị định 141/2026).</p>
+<p><strong>Ghi chú liên quan:</strong> <a href="https://bauloc.github.io/artifact/n3se6e0w.html" target="_top">2026-12-14, Amuse trên PC 7940HS</a> · <a href="https://bauloc.github.io/artifact/z8uylf1d.html" target="_top">2026-12-03, model AI cục bộ cho PC 7940HS</a> · <a href="https://bauloc.github.io/artifact/pszgzg1k.html" target="_top">2026-11-15, giọng tiếng Việt và lip-sync</a> · <a href="https://bauloc.github.io/artifact/4ktd8gfe.html" target="_top">2026-11-14, video hoạt hình ngắn</a></p>
+<h2 id="cách-nghiên-cứu-này-được-thực-hiện">Cách nghiên cứu này được thực hiện</h2>
+<ul>
+<li><strong>Bốn người nghiên cứu chạy song song,</strong> mỗi người một mảng:<ul>
+<li>bộ tự động làm video ngắn, cắt clip và lồng tiếng (hơn 70 repo);</li>
+<li>công cụ chạy model video, các model và bộ làm phim AI;</li>
+<li>người dẫn, khẩu hình, thử đồ và ảnh sản phẩm (hơn 45 repo);</li>
+<li>quy định của TikTok, Shopee, YouTube và luật Việt Nam.</li>
+</ul>
+</li>
+<li><strong>Dữ liệu repo:</strong> số sao, lần push, giấy phép và bản phát hành lấy qua GitHub API; README, file LICENSE và model card trên Hugging Face được đọc trực tiếp.</li>
+<li><strong>Kiểm tra lại:</strong> sau đó đã đối chiếu lại qua API số liệu của 25 repo chính, bảng hỗ trợ gfx1103 của TheRock, giấy phép của WanGP, huobao-drama, FaceFusion (<code>edtalk_256</code> và <code>wav2lip</code>) và MuseTalk (NOTICE), cùng hai trang trợ giúp của Shopee. Hai chỗ đã sửa:<ul>
+<li>Pixelle-Video đã chuyển sang <code>ATH-MaaS</code>;</li>
+<li>Shopee Việt Nam trừ 1 điểm cho video AI không gắn nhãn (con số 12 điểm là của Shopee Singapore).</li>
+</ul>
+</li>
+<li><strong>Chưa cài hay chạy công cụ nào trên PC 7940HS hay trên Mac.</strong></li>
+</ul>
+</article>
+
+
+</div>
+</main>
+<footer class="cols foot"><div class="foot-in"><span>Ghi chú gốc: <code>research/2026-12-14-free-local-ai-video-tools-for-affiliate-and-films.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Tất cả bài nghiên cứu</a></div></footer>
+<div class="tail" aria-hidden="true"></div>
+<dialog class="sheet" id="sheet" aria-label="Mục lục bài"><div class="sheet-head"><p class="toc-title">Mục lục</p><button class="sheet-x" type="button" aria-label="Đóng mục lục"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><nav class="sheet-nav" aria-label="Mục lục bài"></nav></dialog>
+<button class="totop" type="button"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span>Đầu trang</span></button>
+<script>(function themeClient() {
+const b = document.querySelector('.theme')
+const root = document.documentElement
+const mq = matchMedia('(prefers-color-scheme: dark)')
+const KEY = 'bauloc:theme'
+if (!b) return
+const system = () => (mq.matches ? 'dark' : 'light')
+const shown = () => root.getAttribute('data-theme') || system()
+function label() {
+const l = shown() === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'
+b.setAttribute('aria-label', l)
+b.title = l
+}
+function apply(mode) {
+if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode)
+else root.removeAttribute('data-theme')
+label()
+}
+b.addEventListener('click', () => {
+const next = shown() === 'dark' ? 'light' : 'dark'
+const mode = next === system() ? 'auto' : next
+apply(mode)
+try {
+localStorage.setItem(KEY, mode)
+} catch {}
+})
+addEventListener('storage', (e) => {
+if (e.key === KEY) apply(e.newValue)
+})
+mq.addEventListener('change', label)
+label()
+})();(function noteClient() {
+const root = document.documentElement
+const nav = document.getElementById('toc')
+if (!nav) return
+const wide = matchMedia('(min-width: 1024px)')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const hero = document.querySelector('.hero')
+const bar = document.getElementById('bar')
+const barBtn = bar.querySelector('button')
+const barCur = document.getElementById('bar-cur')
+const sheet = document.getElementById('sheet')
+const sheetNav = sheet.querySelector('.sheet-nav')
+const tail = document.querySelector('.tail')
+const copy = nav.querySelector('.tl').cloneNode(true)
+sheetNav.appendChild(copy)
+const railLinks = [...nav.querySelectorAll('.tl a')]
+const sheetLinks = [...copy.querySelectorAll('a')]
+const items = railLinks.map((a, i) => {
+const top = a.closest('.tl > li')
+const n = top.querySelector('.n').textContent.trim()
+const t = top.querySelector('.t').textContent.trim()
+return { a, s: sheetLinks[i], el: document.getElementById(a.getAttribute('href').slice(1)), top, label: n ? `${n}. ${t}` : t }
+}).filter((it) => it.el)
+const pad = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
+function pick() {
+if (pinned >= 0) return pinned
+if (innerHeight + scrollY >= root.scrollHeight - 2) return items.length - 1
+const line = pad() - 2
+let i = 0
+while (i < items.length && items[i].el.getBoundingClientRect().top < line) i++
+if (i === items.length) return i - 1
+return items[i].el.getBoundingClientRect().top < innerHeight / 2 ? i : i - 1
+}
+function reveal(a) {
+if (!wide.matches || nav.scrollHeight <= nav.clientHeight) return
+const box = nav.getBoundingClientRect()
+const r = a.getBoundingClientRect()
+if (r.top < box.top + 56) nav.scrollTop += r.top - box.top - 56
+else if (r.bottom > box.bottom - 56) nav.scrollTop += r.bottom - box.bottom + 56
+}
+let pinned = -1
+const pin = (el) => {
+pinned = items.findIndex((it) => it.el === el)
+}
+const unpin = () => {
+if (pinned >= 0) {
+pinned = -1
+queue()
+}
+}
+for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, unpin, { passive: true })
+let cur = -2
+function setActive(i) {
+if (i === cur) return
+cur = i
+for (const a of document.querySelectorAll('.tl a[aria-current]')) a.removeAttribute('aria-current')
+for (const li of nav.querySelectorAll('.t-h2.open')) li.classList.remove('open')
+const it = items[i]
+barCur.textContent = it ? it.label : ''
+if (!it) return
+it.a.setAttribute('aria-current', 'true')
+it.s.setAttribute('aria-current', 'true')
+if (it.top.classList.contains('t-h2')) it.top.classList.add('open')
+reveal(it.a)
+}
+let barOn = false
+let lastY = scrollY
+let pillOn = false
+const pill = document.querySelector('.totop')
+function update() {
+ticking = false
+setActive(pick())
+const on = !wide.matches && (nav.offsetParent ? nav : hero).getBoundingClientRect().bottom < 0
+if (on !== barOn) {
+barOn = on
+bar.classList.toggle('on', on)
+}
+const y = scrollY
+if (Math.abs(y - lastY) > 6) {
+const want = y < lastY && y > innerHeight * 1.5
+if (want !== pillOn) {
+pillOn = want
+pill.classList.toggle('on', want)
+}
+lastY = y
+}
+if (y < innerHeight && pillOn) {
+pillOn = false
+pill.classList.remove('on')
+}
+}
+let ticking = false
+const queue = () => {
+if (!ticking) {
+ticking = true
+requestAnimationFrame(update)
+}
+}
+addEventListener('scroll', queue, { passive: true })
+function roomFor(el) {
+const h = tail.offsetHeight
+const docEnd = root.scrollHeight - h
+const top = el.getBoundingClientRect().top + scrollY
+const need = Math.ceil(innerHeight - (docEnd - top) - pad())
+if (need > h) tail.style.height = `${need}px`
+}
+const focusOn = (el) => {
+if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+el.focus({ preventScroll: true })
+}
+document.addEventListener('click', (e) => {
+const a = e.target.closest('a[href^="#"]')
+const el = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1))
+if (el && el !== document.body) {
+roomFor(el)
+pin(el)
+if (e.detail === 0 && nav.contains(a)) requestAnimationFrame(() => focusOn(el))
+}
+})
+const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+if (target) {
+roomFor(target)
+pin(target)
+target.scrollIntoView()
+}
+addEventListener('resize', () => {
+cur = -2
+queue()
+})
+const toTop = (e) => {
+e.preventDefault()
+pinned = -1
+scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' })
+}
+nav.querySelector('.toc-top').addEventListener('click', toTop)
+pill.addEventListener('click', toTop)
+barBtn.addEventListener('click', () => {
+sheet.showModal()
+root.classList.add('sheet-open')
+barBtn.setAttribute('aria-expanded', 'true')
+const it = items[cur]
+if (it) {
+sheetNav.scrollTop = Math.max(0, it.s.offsetTop - sheetNav.clientHeight / 3)
+it.s.focus({ preventScroll: true })
+}
+})
+let jumpTo = null
+sheet.addEventListener('close', () => {
+root.classList.remove('sheet-open')
+barBtn.setAttribute('aria-expanded', 'false')
+if (jumpTo) {
+const el = jumpTo
+jumpTo = null
+requestAnimationFrame(() => focusOn(el))
+} else barBtn.focus({ preventScroll: true })
+})
+const closeSheet = () => {
+root.classList.remove('sheet-open')
+if (sheet.open) sheet.close()
+}
+sheet.addEventListener('click', (e) => {
+const a = e.target.closest('a')
+if (a) {
+jumpTo = document.getElementById(a.getAttribute('href').slice(1))
+closeSheet()
+} else if (e.target === sheet) closeSheet()
+})
+sheet.querySelector('.sheet-x').addEventListener('click', closeSheet)
+wide.addEventListener('change', () => {
+if (wide.matches) closeSheet()
+})
+for (const p of document.querySelectorAll('.prose pre')) {
+if (p.scrollWidth > p.clientWidth + 1) {
+p.tabIndex = 0
+p.setAttribute('role', 'region')
+p.setAttribute('aria-label', 'Đoạn code, cuộn ngang được')
+}
+}
+let opened = []
+addEventListener('beforeprint', () => {
+opened = [...document.querySelectorAll('details:not([open])')]
+for (const d of opened) d.open = true
+})
+addEventListener('afterprint', () => {
+for (const d of opened) d.open = false
+})
+update()
+})();</script>
+</body>
+</html>
