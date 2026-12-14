@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Làm sao để một app desktop Electron trên macOS chỉ cần cài một lần, rồi mỗi lần cập nhật chỉ cần khởi động lại là mọi thứ chạy tiếp như cũ?</title>
+<meta name="description" content="Được: giữ electron-updater + Squirrel.Mac như cả sáu app tham chiếu, nhưng phải ký Developer ID từ bản đầu tiên và không bao giờ đổi bundle id, team hay tên app, vì cập nhật, keychain và quyền macOS đều nhận app qua chữ ký. App cần tự đề nghị chuyển vào Applications và kiểm tra vị trí trước khi tải, vì chạy từ dmg hay Downloads thì Squirrel từ chối. Với app chạy agent: mặc định khởi động lại khi việc đang chạy xong, nếu bị cắt thì tự tiếp tục bằng --resume, mở lại đúng chỗ, và ở lần mở sau kiểm tra xem bản cập nhật đã thật sự vào chưa.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Research">
+<script>(function(){try{var m=localStorage.getItem('bauloc:theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.theme{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.theme:hover{border-color:var(--line-2);background:var(--hover)}.theme .ico{width:19px;height:19px;vertical-align:0}
+.theme .i-sun{display:none}:root[data-theme=dark] .theme .i-sun{display:block}:root[data-theme=dark] .theme .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .i-sun{display:block}:root:not([data-theme=light]) .theme .i-moon{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-size:.875rem;line-height:1.25;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}
+.totop{position:fixed;z-index:25;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--page);color:var(--ink);font:inherit;font-size:.9375rem;font-weight:500;box-shadow:var(--pop);cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s linear .15s}
+.totop.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .15s,transform .15s}
+.totop .ico{width:18px;height:18px;vertical-align:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+html{scroll-padding-top:68px}
+@media (min-width:1024px){html{scroll-padding-top:32px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--page)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "sum" "toc" "body";max-width:728px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (min-width:600px){.cols{padding:0 24px}}
+.hero{grid-area:hero;padding-top:8px}.summary{grid-area:sum}.toc{grid-area:toc}.doc{grid-area:body;min-width:0;font-size:1.0625rem}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{position:fixed;left:16px;top:16px;z-index:60;background:var(--page);color:var(--ink);padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);box-shadow:var(--pop);text-decoration:none;font-weight:600}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-left:-10px}
+.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 6px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.9375rem}
+.crumb:hover{color:var(--ink);background:var(--hover)}
+.hero h1{margin:14px 0 0;color:var(--ink);font-size:clamp(1.625rem,1rem + 2vw,2.25rem);line-height:1.28;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+.meta>div{display:flex;align-items:center;gap:6px}.meta dt{display:flex;align-items:center;gap:6px}.meta dd{margin:0;color:var(--text)}
+.meta .ico{width:16px;height:16px;vertical-align:0}
+.summary{margin:28px 0 36px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.sum{padding:16px 20px 18px}.sum+.sum{border-top:1px solid var(--line)}
+.sum h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.9375rem;line-height:1.4;font-weight:600;color:var(--ink)}
+.sum h2 .ico{width:18px;height:18px;vertical-align:0}.sum.idea h2 .ico{color:var(--idea)}.sum.answer h2 .ico{color:var(--ok)}
+.sum p{margin:0;font-size:1.0625rem;line-height:1.68;text-wrap:pretty}.sum.answer p{color:var(--ink)}
+.toc-title{margin:0;font-size:.9375rem;font-weight:600;color:var(--ink);line-height:1.4}
+.tl,.tl ol{list-style:none;margin:0;padding:0}
+.tl a{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:0 .375rem;align-items:baseline;color:var(--muted);text-decoration:none}
+.tl .t-h3 a{grid-template-columns:minmax(0,1fr)}
+.tl .n{font-variant-numeric:tabular-nums}.tl .n .ico{width:15px;height:15px;vertical-align:-2px}
+.tl .t{text-wrap:pretty}.tl .i-idea{color:var(--idea)}.tl .i-ok{color:var(--ok)}
+/* The current entry changes colour and gets a marker, never weight: bold text is wider, the
+   label could wrap onto another line, and the page under the inline list would jump. */
+.tl a:hover{color:var(--ink)}.tl a[aria-current]{color:var(--ink)}
+@media (min-width:1024px){
+.cols{max-width:none;grid-template-columns:224px minmax(0,680px);column-gap:48px;justify-content:center;grid-template-areas:"toc hero" "toc sum" "toc body";grid-template-rows:auto auto 1fr}
+.hero{padding-top:28px}.doc{font-size:1.125rem}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:36px 6px 32px 0;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px 14px;min-height:28px}
+.toc-top{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;color:var(--muted);text-decoration:none;padding:2px 6px;border-radius:6px}
+.toc-top:hover{color:var(--ink);background:var(--hover)}.toc-top .ico{width:15px;height:15px;vertical-align:0}
+.toc .tl{border-left:1px solid var(--line);font-size:.875rem;line-height:1.45}
+.toc .tl a{padding:5px 6px 5px 12px;margin-left:-1px;border-left:2px solid transparent}
+.toc .tl a[aria-current]{border-left-color:var(--accent)}
+.toc .tl a:focus-visible,.toc-top:focus-visible{outline-offset:-2px;border-radius:6px}
+.toc .tl .t-h3 a{padding-left:calc(12px + 1.875rem)}
+.toc .tl li.gap{margin-top:10px}
+.toc.fold .t-h2:not(.open)>ol{display:none}
+.bar,.sheet,.totop{display:none!important}
+}
+@media (min-width:1280px){.cols{grid-template-columns:248px minmax(0,688px);column-gap:64px}}
+@media (max-width:1023.98px){
+.toc{margin:0 0 40px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.toc.mini{display:none}
+.toc-head{padding:14px 16px 10px}.toc-top{display:none}
+.toc .tl>.t-pre,.toc .tl ol{display:none}.toc .tl>li{border-top:1px solid var(--line)}
+.toc .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.toc .tl .n{color:var(--muted)}.toc .tl a:active{background:var(--hover)}
+.toc .tl a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}
+.toc .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;height:48px;background:var(--page);border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+.bar.on{transform:none;visibility:visible;transition:transform .2s ease}
+.bar-btn{display:flex;align-items:center;gap:6px;width:100%;max-width:728px;height:47px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.bar-btn:focus-visible{outline-offset:-3px}
+.bar-lbl{flex:none;font-size:.9375rem;font-weight:600}.bar-sep{width:16px;height:16px;color:var(--muted);vertical-align:0}
+.bar-cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;color:var(--text)}
+.bar-down{color:var(--muted);vertical-align:0}
+}
+@media (min-width:600px) and (max-width:1023.98px){.bar-btn{padding:0 24px}}
+.sheet{position:fixed;inset:0 0 auto;margin:0 auto;width:100%;max-width:728px;max-height:min(85vh,calc(100vh - 24px));max-height:min(85dvh,calc(100dvh - 24px));padding:0;border:0;border-radius:0 0 18px 18px;background:var(--page);color:var(--text);box-shadow:var(--pop);overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:rgb(9 9 11/.45)}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 6px 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.sheet-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;padding:0}
+.sheet-x:hover{color:var(--ink);background:var(--hover)}.sheet-x .ico{width:20px;height:20px;vertical-align:0}
+.sheet-nav{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:0 0 max(8px,env(safe-area-inset-bottom))}
+.sheet .tl>li+li{border-top:1px solid var(--line)}
+.sheet .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.sheet .tl .t-h3 a{grid-template-columns:minmax(0,1fr);min-height:40px;padding:8px 16px 8px calc(16px + 2.125rem);font-size:.9375rem;color:var(--muted)}
+.sheet .tl ol{padding-bottom:6px}.sheet .tl a[aria-current]{color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.sheet .tl a:active{background:var(--hover)}
+.sheet .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+html.sheet-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.sheet[open]{animation:sheet-in .18s ease-out}.sheet[open]::backdrop{animation:fade-in .18s ease-out}}
+@keyframes sheet-in{from{transform:translateY(-12px);opacity:0}}@keyframes fade-in{from{opacity:0}}
+.prose{color:var(--text);line-height:1.7;overflow-wrap:break-word}
+@media (min-width:1024px){.prose{line-height:1.72}}
+.prose>:first-child,.intro>:first-child{margin-top:0}
+.prose p{margin:0 0 1em;text-wrap:pretty}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.375em}
+.prose li{margin:.3em 0;text-wrap:pretty}.prose li::marker{color:var(--muted)}.prose ol>li::marker{font-variant-numeric:tabular-nums}
+.prose li>p{margin:.3em 0}.prose li>ul,.prose li>ol{margin:.3em 0 .5em}
+.prose strong{color:var(--ink);font-weight:600}
+.prose h2,.post>h2{margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink);font-size:1.4em;line-height:1.32;font-weight:700;letter-spacing:-.008em;text-wrap:balance}
+.prose h3{margin:32px 0 10px;color:var(--ink);font-size:1.18em;line-height:1.38;font-weight:600;text-wrap:balance}
+.prose h4{margin:24px 0 8px;color:var(--ink);font-size:1em;line-height:1.45;font-weight:600}
+.prose h2+h3{margin-top:18px}
+.prose a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}.prose a:hover{text-decoration-color:currentColor}
+.prose blockquote{margin:1.25em 0;padding:.1em 0 .1em 1.1em;border-left:3px solid var(--line-2);color:var(--text)}
+.prose blockquote>:last-child{margin-bottom:0}
+.prose code{font-size:.86em;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:.08em .32em;overflow-wrap:anywhere}
+.prose pre{margin:1.25em 0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+.prose pre code{font-size:inherit;background:none;border:0;padding:0;white-space:pre;overflow-wrap:normal}
+.table-wrap{margin:1.5em 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+background:linear-gradient(to right,var(--page) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--page) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.14),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.14),transparent) right/12px 100% no-repeat scroll}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.prose th,.prose td{padding:9px 12px;text-align:left;vertical-align:top}
+.prose th{background:var(--soft);color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);vertical-align:bottom}
+.prose td{border-top:1px solid var(--line)}.prose tr:first-child td{border-top:0}
+.prose th code,.prose td code{font-size:.9em}
+.prose img,.prose video{max-width:100%;height:auto;display:block;margin:1.25em auto;border-radius:10px;border:1px solid var(--line)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.private{font-size:max(.8em,.875rem);color:var(--muted);white-space:nowrap}
+.callout{margin:1.5em 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.callout>:last-child{margin-bottom:0}.callout .callout-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;color:var(--ink);font-size:.9375em}
+.callout-h .ico{width:18px;height:18px;vertical-align:0}.c-note .ico{color:var(--accent)}.c-tip .ico{color:var(--ok)}.c-important .ico{color:var(--imp)}.c-warning .ico{color:var(--warn)}.c-caution .ico{color:var(--danger)}
+.post{margin-top:0}
+.updates,.files{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px}
+.updates li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2px 16px;padding:12px 16px}
+.updates li+li,.files li+li{border-top:1px solid var(--line)}
+.updates time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.7}
+.updates p{margin:0;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.attach{display:grid;gap:16px}
+.attach figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--page)}
+.attach img,.attach video{width:100%;height:auto;border-radius:8px;display:block;background:var(--soft)}
+.attach figcaption{font-size:.875rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:8px}
+.attach details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+.files li{padding:12px 16px;font-size:1rem;line-height:1.5}.files .cap{display:block;color:var(--muted);font-size:.9375rem;margin-top:2px}
+.foot{margin-top:56px}
+.foot-in{grid-area:body;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.6}
+.foot-in code{font-size:.9375em;overflow-wrap:anywhere}
+@media (max-width:599.98px){
+.summary{margin:24px 0 32px}.sum{padding:14px 16px 16px}
+.prose h2,.post>h2{margin-top:36px;padding-top:24px;font-size:1.36em}
+.prose h3{margin-top:28px}
+.prose pre{font-size:13.5px;padding:12px 14px}
+.prose table{font-size:14.5px;min-width:calc(var(--cols,2) * 8em)}.prose th,.prose td{padding:8px 10px}
+.updates li{grid-template-columns:minmax(0,1fr)}
+.foot-in{flex-direction:column;padding-bottom:88px}
+}
+
+@page{margin:18mm}
+@media print{
+:root:is([data-theme],:not([data-theme])){color-scheme:light;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+body{background:#fff!important;font-size:11pt}
+.toc,.bar,.sheet,.totop,.theme,.crumb,.skip,.tail,.tools{display:none!important}
+.cols{display:block;max-width:none;padding:0}.doc{font-size:11pt}.hero{padding-top:0}
+.prose h2,.prose h3,.prose h4,.post>h2{break-after:avoid}.prose p,.prose li{orphans:3;widows:3}
+pre,figure,blockquote,.callout,.summary,.sum,tr,img,video{break-inside:avoid}
+.prose pre,.prose pre code{white-space:pre-wrap;overflow:visible}.table-wrap{overflow:visible;background:none}
+.prose td,.prose th{overflow-wrap:anywhere}.prose code{background:none}
+a{color:inherit}.card,.list,.summary{box-shadow:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#bai">Bỏ qua mục lục</a>
+<div class="bar" id="bar"><button class="bar-btn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg><span class="bar-lbl">Mục lục</span><svg class="ico bar-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="bar-cur" id="bar-cur"></span><svg class="ico bar-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<main class="cols">
+<header class="hero">
+<div class="hero-top"><a class="crumb" href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Tất cả bài nghiên cứu</a><button class="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button></div>
+<h1>Làm sao để một app desktop Electron trên macOS chỉ cần cài một lần, rồi mỗi lần cập nhật chỉ cần khởi động lại là mọi thứ chạy tiếp như cũ?</h1>
+<ul class="chips" aria-label="Chủ đề"><li class="chip">Electron</li><li class="chip">macOS</li><li class="chip">cập nhật tự động</li><li class="chip">Squirrel.Mac</li><li class="chip">Claude Code</li></ul>
+<dl class="meta">
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Bắt đầu</dt><dd>Thứ Hai, 14/12/2026 lúc 11:03</dd></div>
+
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Đọc</dt><dd>khoảng 18 phút</dd></div>
+</dl>
+</header>
+<section class="summary">
+<div class="sum idea" id="y-tuong"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Ý tưởng ban đầu</h2><p>Tôi muốn người dùng cài app desktop của tôi (Electron, macOS, chạy Claude Code của chính họ) đúng một lần. Sau đó mỗi bản cập nhật chỉ cần khởi động lại là chạy tiếp như cũ, gần như không phải thao tác gì. Cần làm gì cho đúng?</p></div>
+<div class="sum answer" id="ket-luan"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>Kết luận nhanh</h2><p>Được: giữ electron-updater + Squirrel.Mac như cả sáu app tham chiếu, nhưng phải ký Developer ID từ bản đầu tiên và không bao giờ đổi bundle id, team hay tên app, vì cập nhật, keychain và quyền macOS đều nhận app qua chữ ký. App cần tự đề nghị chuyển vào Applications và kiểm tra vị trí trước khi tải, vì chạy từ dmg hay Downloads thì Squirrel từ chối. Với app chạy agent: mặc định khởi động lại khi việc đang chạy xong, nếu bị cắt thì tự tiếp tục bằng --resume, mở lại đúng chỗ, và ở lần mở sau kiểm tra xem bản cập nhật đã thật sự vào chưa.</p></div>
+</section>
+<nav class="toc fold" id="toc" aria-label="Mục lục bài">
+<div class="toc-head"><p class="toc-title">Mục lục</p><a class="toc-top" href="#top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Đầu trang</a></div>
+<ol class="tl"><li class="t-pre"><a href="#y-tuong"><span class="n"><svg class="ico i-idea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="t">Ý tưởng ban đầu</span></a></li><li class="t-pre"><a href="#ket-luan"><span class="n"><svg class="ico i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></span><span class="t">Kết luận nhanh</span></a></li><li class="t-intro gap"><a href="#mo-dau"><span class="n"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></svg></span><span class="t">Mở đầu</span></a></li><li class="t-h2"><a href="#1-cập-nhật-trên-macos-diễn-ra-thế-nào"><span class="n">1</span><span class="t">Cập nhật trên macOS diễn ra thế nào</span></a><ol><li class="t-h3"><a href="#những-trường-hợp-cập-nhật-hỏng"><span class="t">Những trường hợp cập nhật hỏng</span></a></li><li class="t-h3"><a href="#đề-nghị-chuyển-vào-applications"><span class="t">Đề nghị chuyển vào Applications</span></a></li></ol></li><li class="t-h2"><a href="#2-sáu-app-tham-chiếu-cập-nhật-thế-nào"><span class="n">2</span><span class="t">Sáu app tham chiếu cập nhật thế nào</span></a></li><li class="t-h2"><a href="#3-ba-cách-giữ-việc-đang-chạy-qua-lần-khởi-động-lại"><span class="n">3</span><span class="t">Ba cách giữ việc đang chạy qua lần khởi động lại</span></a><ol><li class="t-h3"><a href="#claude-code-hỗ-trợ-dừng-rồi-tiếp-tục-tới-đâu"><span class="t">Claude Code hỗ trợ &quot;dừng rồi tiếp tục&quot; tới đâu</span></a></li></ol></li><li class="t-h2"><a href="#4-những-thứ-khiến-app-không-còn-như-cũ-sau-khi-cập-nhật"><span class="n">4</span><span class="t">Những thứ khiến app &quot;không còn như cũ&quot; sau khi cập nhật</span></a><ol><li class="t-h3"><a href="#chữ-ký-quyết-định-gần-như-mọi-thứ"><span class="t">Chữ ký quyết định gần như mọi thứ</span></a></li><li class="t-h3"><a href="#tên-app-quyết-định-thư-mục-dữ-liệu-và-khoá-bí-mật"><span class="t">Tên app quyết định thư mục dữ liệu và khoá bí mật</span></a></li><li class="t-h3"><a href="#hardened-runtime-và-quyền-của-tiến-trình-con"><span class="t">Hardened runtime và quyền của tiến trình con</span></a></li><li class="t-h3"><a href="#thay-đổi-của-electron-cần-làm-trước"><span class="t">Thay đổi của Electron cần làm trước</span></a></li><li class="t-h3"><a href="#dữ-liệu-và-phiên-bản"><span class="t">Dữ liệu và phiên bản</span></a></li><li class="t-h3"><a href="#những-thứ-không-phải-lo"><span class="t">Những thứ không phải lo</span></a></li></ol></li><li class="t-h2"><a href="#5-khi-nào-nên-khởi-động-lại-và-nói-gì-với-người-dùng"><span class="n">5</span><span class="t">Khi nào nên khởi động lại, và nói gì với người dùng</span></a></li><li class="t-h2"><a href="#6-danh-sách-việc-cần-làm-theo-mức-ưu-tiên"><span class="n">6</span><span class="t">Danh sách việc cần làm, theo mức ưu tiên</span></a></li><li class="t-h2"><a href="#vẫn-chưa-chắc-chắn"><span class="n"></span><span class="t">Vẫn chưa chắc chắn</span></a></li><li class="t-h2"><a href="#nguồn"><span class="n"></span><span class="t">Nguồn</span></a></li><li class="t-h2"><a href="#cách-nghiên-cứu-này-được-thực-hiện"><span class="n"></span><span class="t">Cách nghiên cứu này được thực hiện</span></a></li></ol>
+</nav>
+<div class="doc">
+<article class="prose" id="bai" tabindex="-1"><div class="intro" id="mo-dau"><p><strong>Câu hỏi</strong> (2026-12-14): Người dùng cài app desktop (Electron, macOS, chạy Claude Code của chính người dùng) đúng một lần. Sau đó mỗi bản cập nhật chỉ cần khởi động lại là app chạy tiếp như cũ, người dùng gần như không phải làm gì. Cần làm gì cho đúng?</p>
+<p><strong>Trả lời.</strong> Làm được, và bộ đôi electron-updater + Squirrel.Mac đang dùng là đúng hướng: cả sáu app tham chiếu (Orca, VS Code, Slack, Linear, Claude, Figma) đều chạy Electron + Squirrel.Mac. Bản cập nhật tự tải về, thay thẳng vào chỗ app đang nằm rồi mở lại, không phải kéo thả gì. Muốn &quot;chạy tiếp như cũ&quot; thật sự thì phải giữ đủ bốn điều:</p>
+<ul>
+<li><strong>Danh tính ký không bao giờ đổi.</strong> Ký Developer ID và notarize ngay từ bản đầu tiên người dùng cài; không bao giờ đổi bundle id, team id hay tên app. Squirrel, keychain và các quyền macOS (micro, thư mục, Apple Events) đều nhận app qua chữ ký. Đổi một thứ là mất cập nhật, mất khoá đã lưu, mất quyền.</li>
+<li><strong>App phải nằm ở chỗ cập nhật được.</strong> Chạy thẳng từ dmg hay từ Downloads thì Squirrel từ chối. App nên tự đề nghị chuyển vào Applications ngay lần mở đầu, và kiểm tra vị trí trước khi tải.</li>
+<li><strong>Không cắt ngang việc đang chạy, hoặc cắt thì tự làm tiếp.</strong> Mặc định là &quot;khởi động lại khi AI Agent làm xong&quot;. Nếu người dùng vẫn khởi động lại ngay, app tự cho lượt đang dở chạy tiếp sau khi mở lại: Claude Code có sẵn cơ chế cho việc này (<code>--resume</code> và <code>CLAUDE_CODE_RESUME_INTERRUPTED_TURN</code>).</li>
+<li><strong>Mở lại đúng chỗ, và biết khi cập nhật thất bại.</strong> Ghi một dấu mốc trước khi khởi động lại để mở lại đúng game, cuộc trò chuyện và tab đang dùng. Lần mở sau thì kiểm tra xem phiên bản đã thật sự đổi chưa, vì mọi lỗi của ShipIt đều xảy ra khi app đã tắt.</li>
+</ul>
+<p>Mọi thông tin dưới đây được kiểm tra ngày 2026-12-14, trừ khi dòng đó ghi khác.</p>
+</div><h2 id="1-cập-nhật-trên-macos-diễn-ra-thế-nào">1. Cập nhật trên macOS diễn ra thế nào</h2>
+<p>Với electron-updater (provider generic) và Squirrel.Mac đi kèm Electron, một lần cập nhật gồm các bước (<a href="https://github.com/electron/electron/blob/v45.4.1/docs/api/auto-updater.md" target="_blank" rel="noopener">Electron, auto-updater</a>; <a href="https://github.com/electron-userland/electron-builder/blob/electron-builder%4026.18.0/website/docs/features/auto-update.md" target="_blank" rel="noopener">electron-builder, auto update</a>):</p>
+<ol>
+<li>electron-updater đọc <code>latest-mac.yml</code> trên feed, so phiên bản, tải file zip vào <code>~/Library/Caches/&lt;tên-app&gt;-updater</code> và kiểm tra sha512.</li>
+<li>Nó đưa file zip cho Squirrel.Mac qua một máy chủ loopback (127.0.0.1). Squirrel giải nén rồi so chữ ký của bản mới với &quot;designated requirement&quot; (DR) của app đang chạy.</li>
+<li>Squirrel đặt bản mới vào hàng chờ (staged) và giao cho ShipIt, một tiến trình launchd riêng.</li>
+<li>Từ lúc này, <strong>lần tắt app kế tiếp, kiểu gì cũng được</strong> (Quit, sập, đăng xuất), ShipIt sẽ thay bundle tại chỗ. Nút &quot;Restart&quot; chỉ thêm việc mở lại ngay.</li>
+<li>ShipIt xoá cờ quarantine và giữ nguyên chủ sở hữu và quyền của file, nên bản mới mở lên không hiện hộp thoại Gatekeeper &quot;tải từ Internet&quot; (<a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLInstaller.m#L573-L620" target="_blank" rel="noopener">SQRLInstaller.m</a>).</li>
+</ol>
+<p>Ba hệ quả quan trọng cho thiết kế:</p>
+<ul>
+<li><strong>Người dùng không phải kéo thả gì khi cập nhật.</strong> Chỉ lần cài đầu tiên phải kéo app từ dmg vào Applications.</li>
+<li><strong>Đã staged thì không thu hồi được.</strong> Gỡ một bản lỗi khỏi feed sau khi máy người dùng đã staged thì bản đó vẫn được cài ở lần tắt tiếp theo. Cách gỡ duy nhất là phát hành một bản số cao hơn (<a href="https://github.com/electron-userland/electron-builder/blob/electron-builder%4026.18.0/website/docs/features/auto-update.md" target="_blank" rel="noopener">electron-builder</a>).</li>
+<li><strong>Lỗi khi cài không báo về app.</strong> ShipIt chạy sau khi app đã tắt, nên mọi lỗi của nó chỉ nằm trong <code>~/Library/Caches/&lt;bundle-id&gt;.ShipIt/ShipIt_stderr.log</code>. App chỉ biết được ở lần mở sau, bằng cách so phiên bản và đọc log đó.</li>
+</ul>
+<h3 id="những-trường-hợp-cập-nhật-hỏng">Những trường hợp cập nhật hỏng</h3>
+<div class="table-wrap" role="region" aria-label="Bảng: Những trường hợp cập nhật hỏng" tabindex="0"><table style="--cols:3">
+<thead>
+<tr>
+<th>Trường hợp</th>
+<th>Chuyện gì xảy ra</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App chạy thẳng từ dmg, hoặc từ Downloads (App Translocation)</td>
+<td>Squirrel từ chối: &quot;Cannot update while running on a read-only volume&quot;. Với electron-updater, lỗi chỉ hiện <strong>sau khi đã tải xong</strong> cả file zip</td>
+<td><a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLUpdater.m#L401-L437" target="_blank" rel="noopener">SQRLUpdater.m</a></td>
+</tr>
+<tr>
+<td>Người dùng không ghi được vào bundle hoặc thư mục cha (tài khoản thường, app do admin khác cài)</td>
+<td>ShipIt chạy với quyền root, macOS hỏi mật khẩu admin (&quot;An update is ready to install.&quot;). Sau một lần như vậy bundle thuộc root, nên <strong>mọi lần sau đều hỏi</strong></td>
+<td><a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLShipItLauncher.m#L79-L129" target="_blank" rel="noopener">SQRLShipItLauncher.m</a>, <a href="https://github.com/electron-userland/electron-builder/issues/5307" target="_blank" rel="noopener">electron-builder #5307</a></td>
+</tr>
+<tr>
+<td>Đường root nói trên</td>
+<td>ShipIt ở miền hệ thống không thấy app của người dùng, nên <strong>thay bundle ngay khi app vẫn đang chạy</strong>; app cũ chạy tiếp trên mã đã bị thay</td>
+<td><a href="https://github.com/Squirrel/Squirrel.Mac/pull/343" target="_blank" rel="noopener">Squirrel PR #343</a> (mở, 2026-12-09)</td>
+</tr>
+<tr>
+<td>Bản ký ad-hoc hoặc tự ký</td>
+<td>DR của bản ad-hoc là đúng một cdhash, nên mọi bản dựng mới đều &quot;không qua kiểm tra chữ ký&quot;</td>
+<td><a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements" target="_blank" rel="noopener">TN3127</a></td>
+</tr>
+<tr>
+<td>Người dùng mở lại app quá nhanh trong lúc ShipIt đang thay</td>
+<td>ShipIt huỷ với &quot;App Still Running Error&quot;, máy giữ bản cũ</td>
+<td><a href="https://github.com/electron/electron/pull/36130" target="_blank" rel="noopener">Electron PR #36130</a>, <a href="https://github.com/electron-userland/electron-builder/issues/8795" target="_blank" rel="noopener">electron-builder #8795</a></td>
+</tr>
+<tr>
+<td>macOS 27, người dùng tắt &quot;Background App Activity&quot; của app</td>
+<td>ShipIt bị launchd giết 5 giây sau khi app tắt; bản cập nhật lớn bị bỏ âm thầm sau 3 lần thử</td>
+<td><a href="https://github.com/Squirrel/Squirrel.Mac/issues/336" target="_blank" rel="noopener">Squirrel #336</a> (mở), <a href="https://support.apple.com/en-gb/125671" target="_blank" rel="noopener">Apple, 125671</a></td>
+</tr>
+<tr>
+<td>Bản mới đòi macOS cao hơn máy đang chạy</td>
+<td>Squirrel không đọc <code>LSMinimumSystemVersion</code>, vẫn cài, rồi app không mở được</td>
+<td><a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLUpdater.m" target="_blank" rel="noopener">SQRLUpdater.m</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>App trong <code>~/Desktop</code>, <code>~/Documents</code> hay <code>~/Downloads</code> (đã chuyển bằng Finder) thì vẫn cập nhật được, nhưng có báo cáo hỏng vì quyền thư mục của macOS. Vì vậy chỉ nên coi <code>/Applications</code> và <code>~/Applications</code> là chỗ cập nhật được (<a href="https://support.apple.com/guide/security/protecting-app-access-to-user-data-secddd1d86a6/web" target="_blank" rel="noopener">Apple, bảo vệ dữ liệu người dùng</a>).</p>
+<h3 id="đề-nghị-chuyển-vào-applications">Đề nghị chuyển vào Applications</h3>
+<p><code>app.moveToApplicationsFolder()</code> của Electron luôn chuyển vào <code>/Applications</code> (không bao giờ vào <code>~/Applications</code>). Nếu không ghi được thì nó hỏi mật khẩu admin, rồi tự mở lại từ chỗ mới. Gặp bản cũ đang chạy thì nó mở bản đó lên và tự thoát (<a href="https://github.com/electron/electron/blob/v45.4.1/shell/browser/ui/cocoa/electron_bundle_mover.mm#L110-L126" target="_blank" rel="noopener">electron_bundle_mover.mm</a>; <a href="https://github.com/electron/electron/blob/v45.4.1/docs/api/app.md#appmovetoapplicationsfolderoptions-macos" target="_blank" rel="noopener">app.md</a>). Apple nói không có cách được hỗ trợ để phát hiện translocation (<a href="https://developer.apple.com/forums/thread/724969" target="_blank" rel="noopener">diễn đàn Apple</a>), nên các app tự đoán qua đường dẫn: nằm dưới <code>/Volumes/</code> hay <code>/AppTranslocation/</code>, hoặc thư mục không ghi được.</p>
+<h2 id="2-sáu-app-tham-chiếu-cập-nhật-thế-nào">2. Sáu app tham chiếu cập nhật thế nào</h2>
+<p>Đọc từ các bundle đã cài trên máy (Info.plist, danh sách framework, <code>app-update.yml</code>, chữ ký, chuỗi trong <code>app.asar</code>), cộng mã nguồn công khai của Orca và VS Code. Không chạy app nào.</p>
+<div class="table-wrap" role="region" aria-label="Bảng: 2. Sáu app tham chiếu cập nhật thế nào" tabindex="0"><table style="--cols:6">
+<thead>
+<tr>
+<th>App</th>
+<th>Electron</th>
+<th>Cách hỏi người dùng</th>
+<th>Tự khởi động lại?</th>
+<th>Gì quay lại sau khởi động lại</th>
+<th>Đề nghị chuyển vào Applications</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Orca 1.4.308</td>
+<td>45.6.1, electron-updater</td>
+<td>Thẻ cập nhật và nút trên thanh trạng thái; 3 chế độ off / notify / auto</td>
+<td>Chỉ ở chế độ auto, và hoãn khi còn terminal hay chat đang chạy</td>
+<td>Worktree, tab, scrollback; <strong>agent vẫn đang chạy</strong></td>
+<td>Không</td>
+</tr>
+<tr>
+<td>VS Code 1.148</td>
+<td>43.8.10, autoUpdater gốc</td>
+<td>Huy hiệu trên bánh răng, mục &quot;Restart to Update&quot;</td>
+<td>Tuỳ chọn <code>restartWhenIdle</code> (tắt sẵn): chỉ khi màn hình khoá ≥ 60 s, cắm sạc, không còn gì đang chạy</td>
+<td>Mọi cửa sổ, file chưa lưu (hot exit); terminal mở lại shell mới</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Slack 4.53</td>
+<td>45.6.0, autoUpdater gốc</td>
+<td>Mục menu &quot;Restart to Apply Update&quot;, huy hiệu và thẻ</td>
+<td>Chỉ ở kênh dogfood</td>
+<td>Cửa sổ, tải lại web client</td>
+<td>Chỉ khi chạy từ dmg</td>
+</tr>
+<tr>
+<td>Linear 1.32.9</td>
+<td>44.12.0, electron-updater</td>
+<td>Mục menu &quot;Update ready, click to install&quot;</td>
+<td>Không; cài khi Quit</td>
+<td>Cửa sổ ở đúng kích thước cũ</td>
+<td>Mỗi lần mở (hơi phiền)</td>
+</tr>
+<tr>
+<td>Claude 7.37</td>
+<td>45.3.3, autoUpdater gốc</td>
+<td>Mục menu, banner &quot;Relaunch to update&quot;, tuỳ chọn &quot;restart when idle&quot;</td>
+<td>Có, rất chặt: sau 72 h, chờ người dùng rảnh ≥ 10 phút và không có việc gì đang chạy</td>
+<td>Cửa sổ, điều hướng; <strong>tự tiếp tục các lượt Claude Code bị cắt</strong></td>
+<td>Khi chạy từ <code>/Volumes/</code> hoặc <code>/AppTranslocation/</code></td>
+</tr>
+<tr>
+<td>Figma 126.13</td>
+<td>45.7.0, autoUpdater gốc</td>
+<td>Nút &quot;Update&quot; trên thanh tab, hộp xác nhận</td>
+<td>Không</td>
+<td>Cửa sổ và tab (tải lại)</td>
+<td>Không</td>
+</tr>
+</tbody></table>
+</div>
+<p>Nguồn: bundle trong <code>/Applications</code> (đọc ngày 2026-12-14); <a href="https://github.com/stablyai/orca/blob/v1.4.308/docs/site/content/docs/model/session-restore.mdx" target="_blank" rel="noopener">Orca, session-restore</a>; <a href="https://github.com/microsoft/vscode/blob/1.148.0/src/vs/platform/update/electron-main/unattendedRestartScheduler.ts" target="_blank" rel="noopener">VS Code, unattendedRestartScheduler.ts</a>; <a href="https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app" target="_blank" rel="noopener">Slack, Update the desktop app</a>.</p>
+<p>Những điều cả sáu app cùng làm:</p>
+<ul>
+<li><strong>Ký Developer ID, bật hardened runtime, notarize và staple.</strong> Không app nào dùng Sparkle; chỉ Claude bật <code>ElectronSquirrelPreventDowngrades</code>.</li>
+<li><strong>Tải ngầm, rồi chờ người dùng.</strong> Không app nào khởi động lại trước mặt người dùng. Bỏ qua lời nhắc thì bản mới được cài ở lần Quit sau.</li>
+<li><strong>Kiểm tra feed lần nữa ngay trước khi cài</strong> (VS Code, Linear, Claude). Nếu có bản mới hơn thì tải bản đó thay cho bản đã staged.</li>
+<li><strong>Tắt theo thứ tự, có giới hạn thời gian từng bước, có đường lùi.</strong> Claude ẩn cửa sổ trước, rồi dừng từng phiên với ngân sách vài giây. Slack chạy đua phần dọn dẹp với 30 s; nếu <code>quitAndInstall</code> lỗi thì mở lại bản cũ thay vì để người dùng không còn app.</li>
+<li><strong>Cách kiểm tra lịch cập nhật:</strong> VS Code, Slack và Linear 1 giờ một lần; Claude 4 giờ; Figma 3 giờ; Orca 24 giờ.</li>
+</ul>
+<h2 id="3-ba-cách-giữ-việc-đang-chạy-qua-lần-khởi-động-lại">3. Ba cách giữ việc đang chạy qua lần khởi động lại</h2>
+<p>Đây là phần quyết định cảm giác &quot;chạy tiếp như cũ&quot; của một app chạy agent.</p>
+<div class="table-wrap" role="region" aria-label="Bảng: 3. Ba cách giữ việc đang chạy qua lần khởi động lại" tabindex="0"><table style="--cols:4">
+<thead>
+<tr>
+<th>Cách</th>
+<th>App</th>
+<th>Cách làm</th>
+<th>Đổi lại</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Giữ nguyên tiến trình</td>
+<td>Orca</td>
+<td>Chạy terminal và agent trong một helper ký riêng (<code>Orca Agents.app</code>), chép ra thư mục dữ liệu theo cdhash, chạy như job launchd. ShipIt thay bundle không đụng tới; app mới gắn lại hoặc bàn giao</td>
+<td>Thay đổi lớn. Trên macOS 27 helper chạy nền dễ bị tắt nếu người dùng tắt Background App Activity, nên vẫn cần đường lùi</td>
+</tr>
+<tr>
+<td>Dừng rồi tiếp tục</td>
+<td>Claude</td>
+<td>Dừng từng tiến trình Claude Code có giới hạn thời gian, ghi lại lượt đang dở. Sau khi mở lại thì tự tiếp tục tối đa vài phiên</td>
+<td>Có một quãng ngắt nhìn thấy được; làm được với kiến trúc tiến trình con hiện tại</td>
+</tr>
+<tr>
+<td>Mở lại mới tinh</td>
+<td>VS Code</td>
+<td>Khôi phục nội dung terminal, chạy một shell mới; tiến trình cũ mất</td>
+<td>Vì vậy VS Code từ chối tự khởi động lại khi còn terminal đang chạy</td>
+</tr>
+</tbody></table>
+</div>
+<p>Nguồn: <a href="https://github.com/stablyai/orca/blob/v1.4.308/src/main/daemon/executable-host/macos/macos-daemon-launchd.ts" target="_blank" rel="noopener">Orca, macos-daemon-launchd.ts</a>; <a href="https://developer.apple.com/tutorials/data/documentation/appkit/managing-ongoing-background-processes-in-your-mac.json" target="_blank" rel="noopener">Apple, tiến trình chạy nền trên Mac</a>; <a href="https://code.visualstudio.com/docs/terminal/advanced" target="_blank" rel="noopener">VS Code, terminal nâng cao</a>.</p>
+<h3 id="claude-code-hỗ-trợ-dừng-rồi-tiếp-tục-tới-đâu">Claude Code hỗ trợ &quot;dừng rồi tiếp tục&quot; tới đâu</h3>
+<ul>
+<li><strong>Session được ghi xuống đĩa liên tục</strong> (<code>~/.claude/projects/&lt;project&gt;/&lt;session-id&gt;.jsonl</code>). <code>--resume &lt;session-id&gt;</code> khôi phục lịch sử, tool call, model và checkpoint. Nó <strong>không</strong> khôi phục chế độ quyền ở chế độ <code>-p</code> và các cờ như <code>--mcp-config</code> hay <code>--settings</code>, nên phải truyền lại đúng như cũ (<a href="https://code.claude.com/docs/en/sessions" target="_blank" rel="noopener">Claude Code, sessions</a>).</li>
+<li><strong>SIGTERM</strong> làm <code>claude -p</code> thoát với mã 143: lượt đang chạy để dang dở, không ghi kết quả, lệnh Bash đang chạy được ghi là bị giết. Prompt xin quyền đang chờ thì để nguyên, chưa trả lời. Nếu đóng stdin trước thì prompt bị huỷ (<a href="https://code.claude.com/docs/en/headless#stop-a-run-with-sigterm" target="_blank" rel="noopener">headless, Stop a run with SIGTERM</a>).</li>
+<li><strong><code>CLAUDE_CODE_RESUME_INTERRUPTED_TURN=1</code></strong> cho Claude Code tự tiếp tục lượt bị cắt khi resume, bằng câu <code>CLAUDE_CODE_RESUME_PROMPT</code> (mặc định &quot;Continue from where you left off.&quot;). <code>CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS</code> giới hạn độ cũ (từ v2.1.211). <code>CLAUDE_CODE_RESUME_SHOWS_CUT_OFF_CALLS=1</code> giữ các tool call bị cắt, đánh dấu là cut off (từ v2.1.309) (<a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener">env-vars</a>).</li>
+<li><strong>Chính Anthropic làm vậy:</strong> Claude Code trong VS Code tự tiếp tục bước bị cắt nếu lần reload xảy ra trong vòng 1 giờ (<code>continueAfterReload</code>, mặc định bật). Claude Desktop tiếp tục lượt bị cắt khi người dùng thoát app (<a href="https://code.claude.com/docs/en/vs-code-guide.md#continue-conversations-after-a-reload" target="_blank" rel="noopener">VS Code guide</a>; <a href="https://code.claude.com/docs/en/desktop.md" target="_blank" rel="noopener">Desktop</a>).</li>
+<li><strong>Duyệt quyền và câu hỏi đang chờ thì mất.</strong> Sau khi tiếp tục, Claude thường hỏi lại. Không bao giờ được tự trả lời thay hay tự duyệt khi resume.</li>
+</ul>
+<p>VS Code (bản main, 12/2026) chốt đúng quy tắc này: cảnh báo trước khi thoát khi một phiên agent đang làm, nhưng <strong>không cảnh báo khi phiên đó sẽ tự tiếp tục sau khi khởi động lại</strong> (<code>chat.agentHost.resumeSessionsAfterRestart = afterRestart</code>: tiếp tục sau khi VS Code tự khởi động lại để cập nhật, nhưng không tiếp tục sau khi người dùng Quit) (<a href="https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/platform/agentHost/common/agentHostSchema.ts" target="_blank" rel="noopener">agentHostSchema.ts</a>).</p>
+<h2 id="4-những-thứ-khiến-app-không-còn-như-cũ-sau-khi-cập-nhật">4. Những thứ khiến app &quot;không còn như cũ&quot; sau khi cập nhật</h2>
+<h3 id="chữ-ký-quyết-định-gần-như-mọi-thứ">Chữ ký quyết định gần như mọi thứ</h3>
+<p>macOS ghi DR của app vào ACL của mục keychain và vào từng quyền riêng tư (TCC), rồi so mỗi phiên bản mới với DR đó (<a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements" target="_blank" rel="noopener">TN3127</a>). DR mặc định của Developer ID là <code>identifier &quot;&lt;bundle id&gt;&quot; and anchor apple generic and … certificate leaf[subject.OU] = &lt;TEAMID&gt;</code>. Nó không gắn với chứng chỉ cụ thể nào, nên <strong>gia hạn chứng chỉ vẫn giữ được</strong>. Thứ làm hỏng DR: đổi bundle id, đổi team, ký ad-hoc hoặc tự ký. Electron cũng cảnh báo: không có chữ ký ổn định thì keychain có thể hỏi lại mật khẩu sau mỗi lần cập nhật (<a href="https://github.com/electron/electron/blob/main/docs/tutorial/code-signing.md" target="_blank" rel="noopener">Electron, code signing</a>).</p>
+<h3 id="tên-app-quyết-định-thư-mục-dữ-liệu-và-khoá-bí-mật">Tên app quyết định thư mục dữ liệu và khoá bí mật</h3>
+<p>Electron đặt tên mục keychain là <code>&lt;app.name&gt; Safe Storage</code> và thư mục dữ liệu mặc định là <code>Application Support/&lt;app.name&gt;</code>. Nếu không tìm thấy mục keychain, Chromium lặng lẽ tạo khoá mới, nên đổi tên app là <strong>mất hết bí mật đã lưu mà không có lỗi nào</strong> (<a href="https://github.com/electron/electron/blob/main/shell/browser/electron_browser_main_parts.cc" target="_blank" rel="noopener">electron_browser_main_parts.cc</a>; <a href="https://chromium.googlesource.com/chromium/src/+/main/components/os_crypt/common/keychain_password_mac.mm" target="_blank" rel="noopener">keychain_password_mac.mm</a>). Cần đóng băng <code>productName</code>, <code>name</code> và <code>appId</code>, và kiểm tra chúng trong CI.</p>
+<h3 id="hardened-runtime-và-quyền-của-tiến-trình-con">Hardened runtime và quyền của tiến trình con</h3>
+<p>macOS tính quyền của tiến trình con vào app đã khởi chạy nó (&quot;responsible process&quot;). Lệnh mà AI Agent chạy (osascript, ghi âm, đọc <code>~/Documents</code>) sẽ hỏi quyền <strong>dưới tên app</strong> (<a href="https://www.qt.io/blog/the-curious-case-of-the-responsible-process" target="_blank" rel="noopener">Qt, the responsible process</a>). Khi bật hardened runtime mà thiếu entitlement (<code>com.apple.security.automation.apple-events</code>, <code>device.audio-input</code>, <code>device.camera</code>) thì những việc này hỏng âm thầm. Mẫu entitlement mặc định của electron-builder chỉ có <code>allow-jit</code>, <code>allow-unsigned-executable-memory</code> và <code>disable-library-validation</code> (<a href="https://developer.apple.com/documentation/security/hardened-runtime" target="_blank" rel="noopener">Apple, hardened runtime</a>; <a href="https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.automation.apple-events" target="_blank" rel="noopener">Apple Events entitlement</a>). Kèm theo đó cần các chuỗi giải thích <code>NS…UsageDescription</code>.</p>
+<h3 id="thay-đổi-của-electron-cần-làm-trước">Thay đổi của Electron cần làm trước</h3>
+<ul>
+<li><strong>Electron 46 xoá API safeStorage đồng bộ</strong> (<code>isEncryptionAvailable</code>, <code>encryptString</code>, <code>decryptString</code>). Phải chuyển sang bản async; dữ liệu mã hoá bằng API cũ vẫn giải được bằng <code>decryptStringAsync</code> (<a href="https://github.com/electron/electron/blob/main/docs/breaking-changes.md" target="_blank" rel="noopener">breaking changes</a>). Electron 46 ra bản ổn định ngày 2027-01-05, Electron 45 hết hỗ trợ ngày 2027-04-27 (<a href="https://releases.electronjs.org/schedule" target="_blank" rel="noopener">lịch Electron</a>).</li>
+<li><strong>Bản sửa Squirrel #335</strong> (&quot;đừng để lại app hỏng khi việc cài bị cắt ngang&quot;) chỉ có từ Electron 46. Mọi bản 45.x vẫn dùng Squirrel <code>fffea30e</code> (<a href="https://raw.githubusercontent.com/electron/electron/v45.7.0/DEPS" target="_blank" rel="noopener">DEPS v45.7.0</a>).</li>
+<li><strong>Fuse <code>cookieEncryption</code> chỉ đi một chiều:</strong> bật rồi mà tắt lại thì kho cookie hỏng. Hoặc giữ tắt vĩnh viễn, hoặc bật ngay ở bản ký đầu tiên. <strong>Fuse <code>runAsNode</code></strong> mà tắt thì mọi tiến trình con chạy bằng <code>ELECTRON_RUN_AS_NODE</code> đều hỏng (<a href="https://github.com/electron/electron/blob/main/docs/tutorial/fuses.md" target="_blank" rel="noopener">fuses</a>).</li>
+</ul>
+<h3 id="dữ-liệu-và-phiên-bản">Dữ liệu và phiên bản</h3>
+<ul>
+<li><strong>Kênh dev và kênh chính dùng chung danh tính</strong> thì cũng dùng chung thư mục dữ liệu, mục keychain và quyền TCC. Dữ liệu bản dev ghi ra trở thành một lần &quot;hạ cấp&quot; khi mở bản chính, và quyền bị hỏi qua hỏi lại giữa hai bản (<a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy" target="_blank" rel="noopener">TN3179</a>).</li>
+<li><strong>Chromium chỉ hỗ trợ đọc dữ liệu cũ</strong>, không hỗ trợ hạ cấp (<a href="https://chromium.googlesource.com/chromium/src/+/main/docs/user_data_storage.md" target="_blank" rel="noopener">user_data_storage.md</a>). Chỉ phát hành tiến lên, không bao giờ quay về Electron major cũ hơn.</li>
+<li><strong>Lỗi đáng sợ nhất ngoài đời là migration làm &quot;mất&quot; lịch sử.</strong> Cursor (11/2025, 01/2026) và Google Antigravity (02/2026) đều có báo cáo mất toàn bộ lịch sử chat sau cập nhật, trong khi dữ liệu vẫn còn trên đĩa (<a href="https://forum.cursor.com/t/cursor-chat-lost-all-history-but-localf-complete-chat-composer-history-inaccessible-after-update-infinite-loading-sql-migration-failed/144289" target="_blank" rel="noopener">Cursor forum</a>; <a href="https://discuss.ai.google.dev/t/bug-chat-history-lost-after-antigravity-update-chatsessionstore-index-reset-to-empty/125625" target="_blank" rel="noopener">Antigravity forum</a>). Migration phải idempotent, giữ bản sao lưu, và không bao giờ thay một file không đọc được bằng file rỗng.</li>
+<li><strong>Tiến trình con chạy bằng <code>ELECTRON_RUN_AS_NODE</code> không chặn ShipIt</strong> (chúng không đăng ký với LaunchServices). Nhưng chúng tiếp tục chạy mã cũ sau khi bundle đã bị thay. Engine và launcher nên mang số phiên bản và tự thoát khi lệch.</li>
+</ul>
+<h3 id="những-thứ-không-phải-lo">Những thứ không phải lo</h3>
+<p>Ghim Dock, URL scheme và LaunchServices vẫn giữ nguyên, vì ShipIt thay bundle ở đúng đường dẫn và đúng bundle id. Server chỉ nghe trên 127.0.0.1 thì không dính quyền Local Network. Ghi hình bằng <code>WebFrameMain</code> hay <code>capturePage</code> không cần quyền Screen Recording.</p>
+<h2 id="5-khi-nào-nên-khởi-động-lại-và-nói-gì-với-người-dùng">5. Khi nào nên khởi động lại, và nói gì với người dùng</h2>
+<ul>
+<li><strong>Không khởi động lại thì luôn an toàn:</strong> bản đã tải sẽ được cài ở lần mở sau (<a href="https://www.electronjs.org/docs/latest/api/auto-updater" target="_blank" rel="noopener">Electron</a>). Sparkle 2 khuyên chỉ nhắc ở lúc thích hợp, như vừa mở app hoặc vừa quay lại từ app khác, &quot;instead of showing an alert when a user is actively using your app&quot; (thay vì nhắc khi người dùng đang dùng app) (<a href="https://sparkle-project.org/documentation/gentle-reminders/" target="_blank" rel="noopener">Sparkle, gentle reminders</a>).</li>
+<li><strong>Người dùng bấm Restart mà còn việc đang chạy:</strong> đưa ra lựa chọn &quot;Khởi động lại khi xong&quot; (mặc định), &quot;Khởi động lại ngay&quot; và &quot;Để sau&quot;. Mỗi phần việc tự báo thứ đang chặn nó; VS Code gọi những phần này là &quot;participant&quot;, và participant nào không trả lời trong 5 s thì bị tính là đang chặn (<a href="https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/workbench/services/lifecycle/common/unattendedRestart.ts" target="_blank" rel="noopener">unattendedRestart.ts</a>).</li>
+<li><strong>Tự khởi động lại khi không có ai</strong> chỉ nên là tuỳ chọn, với điều kiện chặt: không có cửa sổ hoặc màn hình đã khoá, cắm sạc, không còn việc gì. Chrome trên macOS cũng chỉ tự mở lại khi không còn cửa sổ nào (<a href="https://chromium.googlesource.com/chromium/src/+/main/components/policy/resources/templates/policy_definitions/Relaunch/UpdateOnZeroWindowEnabled.yaml" target="_blank" rel="noopener">UpdateOnZeroWindowEnabled</a>).</li>
+<li><strong>Khởi động lại để cập nhật thì luôn mở lại đúng chỗ cũ, bất kể cài đặt &quot;mở vào đâu&quot;.</strong> VS Code ghi một dấu mốc trước khi thoát để mở lại mọi cửa sổ; Chromium bật <code>kRestartLastSessionOnShutdown</code>. Apple HIG viết: &quot;Restore the previous state when your app restarts so people can continue where they left off.&quot; (khôi phục trạng thái trước để người dùng làm tiếp chỗ đang dở) (<a href="https://developer.apple.com/design/human-interface-guidelines/launching" target="_blank" rel="noopener">HIG, Launching</a>).</li>
+<li><strong>Lời nhắn nói rõ thứ gì sẽ mất.</strong> Chrome từng ghi &quot;Incognito windows won&#39;t reopen.&quot; (cửa sổ ẩn danh sẽ không mở lại). Thẻ cập nhật nên nói &quot;Game và cuộc trò chuyện sẽ mở lại đúng chỗ&quot;; hộp thoại khi đang bận chỉ liệt kê đúng những gì thật sự mất.</li>
+<li><strong>Tránh vòng lặp.</strong> Lần sau mà phiên bản vẫn là bản cũ thì báo &quot;chưa cài được&quot; kèm lý do, và không tự thử lại cho cùng bản đó. Mỗi lượt bị cắt chỉ tự tiếp tục tối đa một lần.</li>
+</ul>
+<h2 id="6-danh-sách-việc-cần-làm-theo-mức-ưu-tiên">6. Danh sách việc cần làm, theo mức ưu tiên</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: 6. Danh sách việc cần làm, theo mức ưu tiên" tabindex="0"><table style="--cols:3">
+<thead>
+<tr>
+<th>Mức</th>
+<th>Việc</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bắt buộc</td>
+<td>Ký Developer ID, hardened runtime, notarize ngay từ bản đầu tiên người dùng cài; đóng băng bundle id, team, tên app; CI kiểm tra DR không chứa <code>cdhash</code></td>
+<td>Squirrel, keychain và quyền macOS đều nhận app qua DR</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Entitlement và chuỗi giải thích cho Apple Events, micro, camera, thư mục, ổ ngoài</td>
+<td>Tránh hỏng âm thầm ngay sau bản ký đầu tiên</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Kiểm tra vị trí trước khi tải; đề nghị chuyển vào Applications ở lần mở đầu</td>
+<td>Chạy từ dmg hay Downloads thì không bao giờ cập nhật được</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Khởi động lại khi xong (mặc định); nếu cắt ngang thì tự tiếp tục lượt dở sau khi mở lại</td>
+<td>&quot;Chạy tiếp như cũ&quot; với app chạy agent</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Dấu mốc khởi động lại: mở lại đúng game, cuộc trò chuyện, tab, cửa sổ</td>
+<td>Dữ liệu còn mà mở sai chỗ vẫn cảm giác như hỏng</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Lần mở sau kiểm tra cập nhật có thật sự vào không; đọc log ShipIt; báo lý do cụ thể</td>
+<td>Mọi lỗi ShipIt đều âm thầm</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Watchdog khi thoát: phá cửa sổ ở khoảng 10 s để Squirrel còn mở lại app; <code>app.exit</code> chỉ là đường cuối</td>
+<td>Gọi <code>app.exit</code> sớm thì app cài xong nhưng biến mất, không mở lại</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Engine và launcher mang số phiên bản; không dùng lại engine khác phiên bản</td>
+<td>Tránh mã cũ nói chuyện với mã mới</td>
+</tr>
+<tr>
+<td>Bắt buộc</td>
+<td>Chuyển safeStorage sang async trước Electron 46</td>
+<td>Electron 46 xoá API đồng bộ</td>
+</tr>
+<tr>
+<td>Nên</td>
+<td>Kênh dev có danh tính riêng (<code>….dev</code>, tên riêng, icon riêng)</td>
+<td>Không dùng chung dữ liệu, keychain, quyền với bản chính</td>
+</tr>
+<tr>
+<td>Nên</td>
+<td>Báo trước khi macOS hỏi mật khẩu admin; cân nhắc <code>SquirrelMacEnableDirectContentsWrite</code> (cần thử trên tài khoản thường)</td>
+<td>Tài khoản thường bị hỏi mật khẩu mỗi lần</td>
+</tr>
+<tr>
+<td>Nên</td>
+<td>Ký và notarize cả file dmg; CI so <code>LSMinimumSystemVersion</code> giữa hai bản; không xoá <code>.blockmap</code> cũ trên feed</td>
+<td>Lần cài đầu sạch sẽ; không đẩy bản máy không mở được; giữ được tải vi sai</td>
+</tr>
+<tr>
+<td>Nên</td>
+<td>Kiểm tra feed lại ngay trước khi cài; nhắc nhẹ sau 7 ngày chưa thoát</td>
+<td>Người dùng để app mở nhiều ngày</td>
+</tr>
+<tr>
+<td>Nên</td>
+<td>Đánh số phiên bản dữ liệu, migration có bản sao lưu, phát hiện sập liên tục sau cập nhật</td>
+<td>Lỗi migration là cách &quot;mất dữ liệu&quot; phổ biến nhất</td>
+</tr>
+<tr>
+<td>Để sau</td>
+<td>Tự khởi động lại khi vắng (tắt sẵn), rollout theo phần trăm, engine tách khỏi app như Orca</td>
+<td>Chỉ cần khi có số liệu cho thấy người dùng hay bị cắt ngang</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="vẫn-chưa-chắc-chắn">Vẫn chưa chắc chắn</h2>
+<ul>
+<li><strong><code>SquirrelMacEnableDirectContentsWrite</code></strong> giúp tài khoản thường khỏi bị hỏi mật khẩu, nhưng chưa thử. Cần một lần thử trên tài khoản không phải admin với bản ký thật, xem ghim Dock và quyền TCC có giữ không.</li>
+<li><strong>Thời gian ShipIt cài bản thật</strong> (bundle vài trăm MB) quyết định cửa sổ &quot;mở lại quá nhanh&quot; và giới hạn 5 s trên macOS 27. Bản thử nghiệm tự ký mất khoảng 1 s.</li>
+<li><strong>ShipIt có hiện thông báo &quot;Background Items Added&quot;</strong> hay nằm trong Login Items của macOS 27 không: chưa tìm thấy bằng chứng.</li>
+<li><strong>Phiên bản Claude Code tối thiểu</strong> cho <code>CLAUDE_CODE_RESUME_INTERRUPTED_TURN</code> đáng tin chưa rõ (changelog có các bản sửa tới 2.1.333). Nên tự gửi câu tiếp tục để không phụ thuộc phiên bản.</li>
+<li><strong>Thông báo</strong> của bản ký ad-hoc có hiện qua UNUserNotificationCenter không: chưa kiểm chứng.</li>
+</ul>
+<h2 id="nguồn">Nguồn</h2>
+<p><strong>Electron và electron-updater</strong></p>
+<ul>
+<li>Electron: <a href="https://github.com/electron/electron/blob/v45.4.1/docs/api/auto-updater.md" target="_blank" rel="noopener">auto-updater</a>, <a href="https://github.com/electron/electron/blob/v45.4.1/docs/api/app.md#appmovetoapplicationsfolderoptions-macos" target="_blank" rel="noopener">app.moveToApplicationsFolder</a>, <a href="https://github.com/electron/electron/blob/v45.4.1/shell/browser/api/electron_api_auto_updater.cc#L112-L128" target="_blank" rel="noopener">electron_api_auto_updater.cc</a>, <a href="https://github.com/electron/electron/blob/v45.4.1/shell/browser/ui/cocoa/electron_bundle_mover.mm#L110-L126" target="_blank" rel="noopener">electron_bundle_mover.mm</a>, <a href="https://github.com/electron/electron/blob/main/docs/breaking-changes.md" target="_blank" rel="noopener">breaking changes</a>, <a href="https://github.com/electron/electron/blob/main/docs/api/safe-storage.md" target="_blank" rel="noopener">safe-storage</a>, <a href="https://github.com/electron/electron/blob/main/docs/tutorial/fuses.md" target="_blank" rel="noopener">fuses</a>, <a href="https://github.com/electron/electron/blob/main/docs/tutorial/code-signing.md" target="_blank" rel="noopener">code signing</a>, <a href="https://releases.electronjs.org/schedule" target="_blank" rel="noopener">lịch phát hành</a>, <a href="https://github.com/electron/electron/pull/36130" target="_blank" rel="noopener">PR #36130</a>, <a href="https://raw.githubusercontent.com/electron/electron/v45.7.0/DEPS" target="_blank" rel="noopener">DEPS v45.7.0</a></li>
+<li>electron-builder: <a href="https://github.com/electron-userland/electron-builder/blob/electron-builder%4026.18.0/website/docs/features/auto-update.md" target="_blank" rel="noopener">auto update</a>, <a href="https://github.com/electron-userland/electron-builder/issues/5307" target="_blank" rel="noopener">#5307</a>, <a href="https://github.com/electron-userland/electron-builder/issues/8795" target="_blank" rel="noopener">#8795</a>, <a href="https://github.com/electron-userland/electron-builder/issues/10097" target="_blank" rel="noopener">#10097</a></li>
+</ul>
+<p><strong>Squirrel.Mac</strong></p>
+<ul>
+<li>Mã nguồn tại <code>fffea30e</code>: <a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLUpdater.m#L401-L437" target="_blank" rel="noopener">SQRLUpdater.m</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLInstaller.m#L573-L620" target="_blank" rel="noopener">SQRLInstaller.m</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/SQRLShipItLauncher.m#L79-L129" target="_blank" rel="noopener">SQRLShipItLauncher.m</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/blob/fffea30e4a339a7f7d69a3391314b72548d209bd/Squirrel/ShipIt-main.m#L47" target="_blank" rel="noopener">ShipIt-main.m</a></li>
+<li>Issue và PR: <a href="https://github.com/Squirrel/Squirrel.Mac/issues/336" target="_blank" rel="noopener">#336</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/pull/343" target="_blank" rel="noopener">#343</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/pull/339" target="_blank" rel="noopener">#339</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/pull/335" target="_blank" rel="noopener">#335</a>, <a href="https://github.com/Squirrel/Squirrel.Mac/issues/322" target="_blank" rel="noopener">#322</a></li>
+</ul>
+<p><strong>Apple</strong></p>
+<ul>
+<li><a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements" target="_blank" rel="noopener">TN3127, code signing requirements</a>, <a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy" target="_blank" rel="noopener">TN3179, Local Network</a>, <a href="https://developer.apple.com/documentation/security/hardened-runtime" target="_blank" rel="noopener">hardened runtime</a>, <a href="https://developer.apple.com/tutorials/data/documentation/appkit/managing-ongoing-background-processes-in-your-mac.json" target="_blank" rel="noopener">tiến trình chạy nền</a>, <a href="https://support.apple.com/en-gb/125671" target="_blank" rel="noopener">hỗ trợ 125671 (macOS 27)</a>, <a href="https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web" target="_blank" rel="noopener">Gatekeeper và runtime protection</a>, <a href="https://developer.apple.com/videos/play/wwdc2022/10096/" target="_blank" rel="noopener">WWDC22 What&#39;s new in privacy</a>, <a href="https://developer.apple.com/design/human-interface-guidelines/launching" target="_blank" rel="noopener">HIG Launching</a>, <a href="https://developer.apple.com/news/?id=saqachfa" target="_blank" rel="noopener">macOS Sequoia: Gatekeeper</a></li>
+</ul>
+<p><strong>Claude Code</strong></p>
+<ul>
+<li><a href="https://code.claude.com/docs/en/headless#stop-a-run-with-sigterm" target="_blank" rel="noopener">headless: SIGTERM</a>, <a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener">env-vars</a>, <a href="https://code.claude.com/docs/en/sessions" target="_blank" rel="noopener">sessions</a>, <a href="https://code.claude.com/docs/en/vs-code-guide.md#continue-conversations-after-a-reload" target="_blank" rel="noopener">VS Code: tiếp tục sau khi reload</a>, <a href="https://code.claude.com/docs/en/desktop.md" target="_blank" rel="noopener">Desktop</a></li>
+</ul>
+<p><strong>App tham chiếu</strong></p>
+<ul>
+<li>Orca v1.4.308: <a href="https://github.com/stablyai/orca/blob/v1.4.308/docs/site/content/docs/model/session-restore.mdx" target="_blank" rel="noopener">session-restore</a>, <a href="https://github.com/stablyai/orca/blob/v1.4.308/src/main/updater/lifecycle/updater-install-support.ts" target="_blank" rel="noopener">updater-install-support.ts</a>, <a href="https://github.com/stablyai/orca/blob/v1.4.308/src/main/daemon/executable-host/macos/macos-daemon-launchd.ts" target="_blank" rel="noopener">macos-daemon-launchd.ts</a></li>
+<li>VS Code 1.148: <a href="https://github.com/microsoft/vscode/blob/1.148.0/src/vs/platform/update/electron-main/updateService.darwin.ts" target="_blank" rel="noopener">updateService.darwin.ts</a>, <a href="https://github.com/microsoft/vscode/blob/1.148.0/src/vs/platform/update/electron-main/unattendedRestartScheduler.ts" target="_blank" rel="noopener">unattendedRestartScheduler.ts</a>, <a href="https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/platform/agentHost/common/agentHostSchema.ts" target="_blank" rel="noopener">agentHostSchema.ts</a></li>
+<li><a href="https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app" target="_blank" rel="noopener">Slack, Update the desktop app</a>; <a href="https://sparkle-project.org/documentation/gentle-reminders/" target="_blank" rel="noopener">Sparkle, gentle reminders</a>; <a href="https://chromium.googlesource.com/chromium/src/+/main/components/policy/resources/templates/policy_definitions/Relaunch/RelaunchNotification.yaml" target="_blank" rel="noopener">Chrome, RelaunchNotification</a></li>
+<li>Báo cáo mất lịch sử sau cập nhật: <a href="https://forum.cursor.com/t/cursor-chat-lost-all-history-but-localf-complete-chat-composer-history-inaccessible-after-update-infinite-loading-sql-migration-failed/144289" target="_blank" rel="noopener">Cursor</a>, <a href="https://forum.cursor.com/t/lost-chat-after-update/148530" target="_blank" rel="noopener">Cursor (2)</a>, <a href="https://discuss.ai.google.dev/t/bug-chat-history-lost-after-antigravity-update-chatsessionstore-index-reset-to-empty/125625" target="_blank" rel="noopener">Antigravity</a></li>
+</ul>
+<h2 id="cách-nghiên-cứu-này-được-thực-hiện">Cách nghiên cứu này được thực hiện</h2>
+<ul>
+<li><strong>Mổ xẻ app:</strong> đọc file trong sáu bundle đã cài (Info.plist, framework, <code>app-update.yml</code>, <code>codesign -dv</code>, chuỗi trong <code>app.asar</code>) mà không chạy app nào; đọc mã nguồn Orca v1.4.308 và VS Code 1.148.</li>
+<li><strong>Cơ chế:</strong> đọc mã nguồn Squirrel.Mac tại commit Electron 45 đang ghim, mã electron-updater 6.8.11 trong <code>node_modules</code>, tài liệu Electron, Apple, Claude Code. Tự kiểm lại các khẳng định quyết định (biến môi trường của Claude Code, Electron 46 xoá safeStorage đồng bộ, Squirrel #335, #336, #339, #343) trực tiếp từ nguồn gốc.</li>
+<li><strong>Giới hạn:</strong> chưa chạy Claude Code thật qua một lần cập nhật thật; chưa thử tài khoản không phải admin; chưa có bản ký Developer ID.</li>
+</ul>
+</article>
+
+
+</div>
+</main>
+<footer class="cols foot"><div class="foot-in"><span>Ghi chú gốc: <code>research/2026-12-14-electron-mac-zero-touch-updates.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Tất cả bài nghiên cứu</a></div></footer>
+<div class="tail" aria-hidden="true"></div>
+<dialog class="sheet" id="sheet" aria-label="Mục lục bài"><div class="sheet-head"><p class="toc-title">Mục lục</p><button class="sheet-x" type="button" aria-label="Đóng mục lục"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><nav class="sheet-nav" aria-label="Mục lục bài"></nav></dialog>
+<button class="totop" type="button"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span>Đầu trang</span></button>
+<script>(function themeClient() {
+const b = document.querySelector('.theme')
+const root = document.documentElement
+const mq = matchMedia('(prefers-color-scheme: dark)')
+const KEY = 'bauloc:theme'
+if (!b) return
+const system = () => (mq.matches ? 'dark' : 'light')
+const shown = () => root.getAttribute('data-theme') || system()
+function label() {
+const l = shown() === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'
+b.setAttribute('aria-label', l)
+b.title = l
+}
+function apply(mode) {
+if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode)
+else root.removeAttribute('data-theme')
+label()
+}
+b.addEventListener('click', () => {
+const next = shown() === 'dark' ? 'light' : 'dark'
+const mode = next === system() ? 'auto' : next
+apply(mode)
+try {
+localStorage.setItem(KEY, mode)
+} catch {}
+})
+addEventListener('storage', (e) => {
+if (e.key === KEY) apply(e.newValue)
+})
+mq.addEventListener('change', label)
+label()
+})();(function noteClient() {
+const root = document.documentElement
+const nav = document.getElementById('toc')
+if (!nav) return
+const wide = matchMedia('(min-width: 1024px)')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const hero = document.querySelector('.hero')
+const bar = document.getElementById('bar')
+const barBtn = bar.querySelector('button')
+const barCur = document.getElementById('bar-cur')
+const sheet = document.getElementById('sheet')
+const sheetNav = sheet.querySelector('.sheet-nav')
+const tail = document.querySelector('.tail')
+const copy = nav.querySelector('.tl').cloneNode(true)
+sheetNav.appendChild(copy)
+const railLinks = [...nav.querySelectorAll('.tl a')]
+const sheetLinks = [...copy.querySelectorAll('a')]
+const items = railLinks.map((a, i) => {
+const top = a.closest('.tl > li')
+const n = top.querySelector('.n').textContent.trim()
+const t = top.querySelector('.t').textContent.trim()
+return { a, s: sheetLinks[i], el: document.getElementById(a.getAttribute('href').slice(1)), top, label: n ? `${n}. ${t}` : t }
+}).filter((it) => it.el)
+const pad = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
+function pick() {
+if (pinned >= 0) return pinned
+if (innerHeight + scrollY >= root.scrollHeight - 2) return items.length - 1
+const line = pad() - 2
+let i = 0
+while (i < items.length && items[i].el.getBoundingClientRect().top < line) i++
+if (i === items.length) return i - 1
+return items[i].el.getBoundingClientRect().top < innerHeight / 2 ? i : i - 1
+}
+function reveal(a) {
+if (!wide.matches || nav.scrollHeight <= nav.clientHeight) return
+const box = nav.getBoundingClientRect()
+const r = a.getBoundingClientRect()
+if (r.top < box.top + 56) nav.scrollTop += r.top - box.top - 56
+else if (r.bottom > box.bottom - 56) nav.scrollTop += r.bottom - box.bottom + 56
+}
+let pinned = -1
+const pin = (el) => {
+pinned = items.findIndex((it) => it.el === el)
+}
+const unpin = () => {
+if (pinned >= 0) {
+pinned = -1
+queue()
+}
+}
+for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, unpin, { passive: true })
+let cur = -2
+function setActive(i) {
+if (i === cur) return
+cur = i
+for (const a of document.querySelectorAll('.tl a[aria-current]')) a.removeAttribute('aria-current')
+for (const li of nav.querySelectorAll('.t-h2.open')) li.classList.remove('open')
+const it = items[i]
+barCur.textContent = it ? it.label : ''
+if (!it) return
+it.a.setAttribute('aria-current', 'true')
+it.s.setAttribute('aria-current', 'true')
+if (it.top.classList.contains('t-h2')) it.top.classList.add('open')
+reveal(it.a)
+}
+let barOn = false
+let lastY = scrollY
+let pillOn = false
+const pill = document.querySelector('.totop')
+function update() {
+ticking = false
+setActive(pick())
+const on = !wide.matches && (nav.offsetParent ? nav : hero).getBoundingClientRect().bottom < 0
+if (on !== barOn) {
+barOn = on
+bar.classList.toggle('on', on)
+}
+const y = scrollY
+if (Math.abs(y - lastY) > 6) {
+const want = y < lastY && y > innerHeight * 1.5
+if (want !== pillOn) {
+pillOn = want
+pill.classList.toggle('on', want)
+}
+lastY = y
+}
+if (y < innerHeight && pillOn) {
+pillOn = false
+pill.classList.remove('on')
+}
+}
+let ticking = false
+const queue = () => {
+if (!ticking) {
+ticking = true
+requestAnimationFrame(update)
+}
+}
+addEventListener('scroll', queue, { passive: true })
+function roomFor(el) {
+const h = tail.offsetHeight
+const docEnd = root.scrollHeight - h
+const top = el.getBoundingClientRect().top + scrollY
+const need = Math.ceil(innerHeight - (docEnd - top) - pad())
+if (need > h) tail.style.height = `${need}px`
+}
+const focusOn = (el) => {
+if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+el.focus({ preventScroll: true })
+}
+document.addEventListener('click', (e) => {
+const a = e.target.closest('a[href^="#"]')
+const el = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1))
+if (el && el !== document.body) {
+roomFor(el)
+pin(el)
+if (e.detail === 0 && nav.contains(a)) requestAnimationFrame(() => focusOn(el))
+}
+})
+const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+if (target) {
+roomFor(target)
+pin(target)
+target.scrollIntoView()
+}
+addEventListener('resize', () => {
+cur = -2
+queue()
+})
+const toTop = (e) => {
+e.preventDefault()
+pinned = -1
+scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' })
+}
+nav.querySelector('.toc-top').addEventListener('click', toTop)
+pill.addEventListener('click', toTop)
+barBtn.addEventListener('click', () => {
+sheet.showModal()
+root.classList.add('sheet-open')
+barBtn.setAttribute('aria-expanded', 'true')
+const it = items[cur]
+if (it) {
+sheetNav.scrollTop = Math.max(0, it.s.offsetTop - sheetNav.clientHeight / 3)
+it.s.focus({ preventScroll: true })
+}
+})
+let jumpTo = null
+sheet.addEventListener('close', () => {
+root.classList.remove('sheet-open')
+barBtn.setAttribute('aria-expanded', 'false')
+if (jumpTo) {
+const el = jumpTo
+jumpTo = null
+requestAnimationFrame(() => focusOn(el))
+} else barBtn.focus({ preventScroll: true })
+})
+const closeSheet = () => {
+root.classList.remove('sheet-open')
+if (sheet.open) sheet.close()
+}
+sheet.addEventListener('click', (e) => {
+const a = e.target.closest('a')
+if (a) {
+jumpTo = document.getElementById(a.getAttribute('href').slice(1))
+closeSheet()
+} else if (e.target === sheet) closeSheet()
+})
+sheet.querySelector('.sheet-x').addEventListener('click', closeSheet)
+wide.addEventListener('change', () => {
+if (wide.matches) closeSheet()
+})
+for (const p of document.querySelectorAll('.prose pre')) {
+if (p.scrollWidth > p.clientWidth + 1) {
+p.tabIndex = 0
+p.setAttribute('role', 'region')
+p.setAttribute('aria-label', 'Đoạn code, cuộn ngang được')
+}
+}
+let opened = []
+addEventListener('beforeprint', () => {
+opened = [...document.querySelectorAll('details:not([open])')]
+for (const d of opened) d.open = true
+})
+addEventListener('afterprint', () => {
+for (const d of opened) d.open = false
+})
+update()
+})();</script>
+</body>
+</html>
