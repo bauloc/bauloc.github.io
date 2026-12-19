@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phần mềm mã nguồn mở nào thay được Snagit, Downie, Folx, VideoProc, CleanMyMac và các app trả phí khác trên Mac?</title>
+<meta name="description" content="Dùng Snapzy thay Snagit, Open Video Downloader cùng yt-dlp thay Downie và PullTube, IINA thay Elmedia, Motrix thay Folx, Mole cùng Stats thay CleanMyMac, HandBrake cùng LosslessCut thay VideoProc, 7-Zip thay app giải nén và ONLYOFFICE thay Office. Tất cả đều có giấy phép mã nguồn mở, có bản phát hành trong năm 2026 và cài được bằng Homebrew mà không phải tắt Gatekeeper. Keka và MacYTDL không phải mã nguồn mở, còn qBittorrent và Flameshot đã bị Homebrew vô hiệu hoá vì không qua kiểm tra Gatekeeper.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Research">
+<script>(function(){try{var m=localStorage.getItem('bauloc:theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.theme{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.theme:hover{border-color:var(--line-2);background:var(--hover)}.theme .ico{width:19px;height:19px;vertical-align:0}
+.theme .i-sun{display:none}:root[data-theme=dark] .theme .i-sun{display:block}:root[data-theme=dark] .theme .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .i-sun{display:block}:root:not([data-theme=light]) .theme .i-moon{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-size:.875rem;line-height:1.25;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}
+.totop{position:fixed;z-index:25;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--page);color:var(--ink);font:inherit;font-size:.9375rem;font-weight:500;box-shadow:var(--pop);cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s linear .15s}
+.totop.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .15s,transform .15s}
+.totop .ico{width:18px;height:18px;vertical-align:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+html{scroll-padding-top:68px}
+@media (min-width:1024px){html{scroll-padding-top:32px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--page)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "sum" "toc" "body";max-width:728px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (min-width:600px){.cols{padding:0 24px}}
+.hero{grid-area:hero;padding-top:8px}.summary{grid-area:sum}.toc{grid-area:toc}.doc{grid-area:body;min-width:0;font-size:1.0625rem}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{position:fixed;left:16px;top:16px;z-index:60;background:var(--page);color:var(--ink);padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);box-shadow:var(--pop);text-decoration:none;font-weight:600}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-left:-10px}
+.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 6px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.9375rem}
+.crumb:hover{color:var(--ink);background:var(--hover)}
+.hero h1{margin:14px 0 0;color:var(--ink);font-size:clamp(1.625rem,1rem + 2vw,2.25rem);line-height:1.28;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+.meta>div{display:flex;align-items:center;gap:6px}.meta dt{display:flex;align-items:center;gap:6px}.meta dd{margin:0;color:var(--text)}
+.meta .ico{width:16px;height:16px;vertical-align:0}
+.summary{margin:28px 0 36px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.sum{padding:16px 20px 18px}.sum+.sum{border-top:1px solid var(--line)}
+.sum h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.9375rem;line-height:1.4;font-weight:600;color:var(--ink)}
+.sum h2 .ico{width:18px;height:18px;vertical-align:0}.sum.idea h2 .ico{color:var(--idea)}.sum.answer h2 .ico{color:var(--ok)}
+.sum p{margin:0;font-size:1.0625rem;line-height:1.68;text-wrap:pretty}.sum.answer p{color:var(--ink)}
+.toc-title{margin:0;font-size:.9375rem;font-weight:600;color:var(--ink);line-height:1.4}
+.tl,.tl ol{list-style:none;margin:0;padding:0}
+.tl a{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:0 .375rem;align-items:baseline;color:var(--muted);text-decoration:none}
+.tl .t-h3 a{grid-template-columns:minmax(0,1fr)}
+.tl .n{font-variant-numeric:tabular-nums}.tl .n .ico{width:15px;height:15px;vertical-align:-2px}
+.tl .t{text-wrap:pretty}.tl .i-idea{color:var(--idea)}.tl .i-ok{color:var(--ok)}
+/* The current entry changes colour and gets a marker, never weight: bold text is wider, the
+   label could wrap onto another line, and the page under the inline list would jump. */
+.tl a:hover{color:var(--ink)}.tl a[aria-current]{color:var(--ink)}
+@media (min-width:1024px){
+.cols{max-width:none;grid-template-columns:224px minmax(0,680px);column-gap:48px;justify-content:center;grid-template-areas:"toc hero" "toc sum" "toc body";grid-template-rows:auto auto 1fr}
+.hero{padding-top:28px}.doc{font-size:1.125rem}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:36px 6px 32px 0;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px 14px;min-height:28px}
+.toc-top{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;color:var(--muted);text-decoration:none;padding:2px 6px;border-radius:6px}
+.toc-top:hover{color:var(--ink);background:var(--hover)}.toc-top .ico{width:15px;height:15px;vertical-align:0}
+.toc .tl{border-left:1px solid var(--line);font-size:.875rem;line-height:1.45}
+.toc .tl a{padding:5px 6px 5px 12px;margin-left:-1px;border-left:2px solid transparent}
+.toc .tl a[aria-current]{border-left-color:var(--accent)}
+.toc .tl a:focus-visible,.toc-top:focus-visible{outline-offset:-2px;border-radius:6px}
+.toc .tl .t-h3 a{padding-left:calc(12px + 1.875rem)}
+.toc .tl li.gap{margin-top:10px}
+.toc.fold .t-h2:not(.open)>ol{display:none}
+.bar,.sheet,.totop{display:none!important}
+}
+@media (min-width:1280px){.cols{grid-template-columns:248px minmax(0,688px);column-gap:64px}}
+@media (max-width:1023.98px){
+.toc{margin:0 0 40px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.toc.mini{display:none}
+.toc-head{padding:14px 16px 10px}.toc-top{display:none}
+.toc .tl>.t-pre,.toc .tl ol{display:none}.toc .tl>li{border-top:1px solid var(--line)}
+.toc .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.toc .tl .n{color:var(--muted)}.toc .tl a:active{background:var(--hover)}
+.toc .tl a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}
+.toc .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;height:48px;background:var(--page);border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+.bar.on{transform:none;visibility:visible;transition:transform .2s ease}
+.bar-btn{display:flex;align-items:center;gap:6px;width:100%;max-width:728px;height:47px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.bar-btn:focus-visible{outline-offset:-3px}
+.bar-lbl{flex:none;font-size:.9375rem;font-weight:600}.bar-sep{width:16px;height:16px;color:var(--muted);vertical-align:0}
+.bar-cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;color:var(--text)}
+.bar-down{color:var(--muted);vertical-align:0}
+}
+@media (min-width:600px) and (max-width:1023.98px){.bar-btn{padding:0 24px}}
+.sheet{position:fixed;inset:0 0 auto;margin:0 auto;width:100%;max-width:728px;max-height:min(85vh,calc(100vh - 24px));max-height:min(85dvh,calc(100dvh - 24px));padding:0;border:0;border-radius:0 0 18px 18px;background:var(--page);color:var(--text);box-shadow:var(--pop);overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:rgb(9 9 11/.45)}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 6px 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.sheet-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;padding:0}
+.sheet-x:hover{color:var(--ink);background:var(--hover)}.sheet-x .ico{width:20px;height:20px;vertical-align:0}
+.sheet-nav{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:0 0 max(8px,env(safe-area-inset-bottom))}
+.sheet .tl>li+li{border-top:1px solid var(--line)}
+.sheet .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.sheet .tl .t-h3 a{grid-template-columns:minmax(0,1fr);min-height:40px;padding:8px 16px 8px calc(16px + 2.125rem);font-size:.9375rem;color:var(--muted)}
+.sheet .tl ol{padding-bottom:6px}.sheet .tl a[aria-current]{color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.sheet .tl a:active{background:var(--hover)}
+.sheet .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+html.sheet-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.sheet[open]{animation:sheet-in .18s ease-out}.sheet[open]::backdrop{animation:fade-in .18s ease-out}}
+@keyframes sheet-in{from{transform:translateY(-12px);opacity:0}}@keyframes fade-in{from{opacity:0}}
+.prose{color:var(--text);line-height:1.7;overflow-wrap:break-word}
+@media (min-width:1024px){.prose{line-height:1.72}}
+.prose>:first-child,.intro>:first-child{margin-top:0}
+.prose p{margin:0 0 1em;text-wrap:pretty}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.375em}
+.prose li{margin:.3em 0;text-wrap:pretty}.prose li::marker{color:var(--muted)}.prose ol>li::marker{font-variant-numeric:tabular-nums}
+.prose li>p{margin:.3em 0}.prose li>ul,.prose li>ol{margin:.3em 0 .5em}
+.prose strong{color:var(--ink);font-weight:600}
+.prose h2,.post>h2{margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink);font-size:1.4em;line-height:1.32;font-weight:700;letter-spacing:-.008em;text-wrap:balance}
+.prose h3{margin:32px 0 10px;color:var(--ink);font-size:1.18em;line-height:1.38;font-weight:600;text-wrap:balance}
+.prose h4{margin:24px 0 8px;color:var(--ink);font-size:1em;line-height:1.45;font-weight:600}
+.prose h2+h3{margin-top:18px}
+.prose a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}.prose a:hover{text-decoration-color:currentColor}
+.prose blockquote{margin:1.25em 0;padding:.1em 0 .1em 1.1em;border-left:3px solid var(--line-2);color:var(--text)}
+.prose blockquote>:last-child{margin-bottom:0}
+.prose code{font-size:.86em;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:.08em .32em;overflow-wrap:anywhere}
+.prose pre{margin:1.25em 0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+.prose pre code{font-size:inherit;background:none;border:0;padding:0;white-space:pre;overflow-wrap:normal}
+.table-wrap{margin:1.5em 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+background:linear-gradient(to right,var(--page) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--page) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.14),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.14),transparent) right/12px 100% no-repeat scroll}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.prose th,.prose td{padding:9px 12px;text-align:left;vertical-align:top}
+.prose th{background:var(--soft);color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);vertical-align:bottom}
+.prose td{border-top:1px solid var(--line)}.prose tr:first-child td{border-top:0}
+.prose th code,.prose td code{font-size:.9em}
+.prose img,.prose video{max-width:100%;height:auto;display:block;margin:1.25em auto;border-radius:10px;border:1px solid var(--line)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.private{font-size:max(.8em,.875rem);color:var(--muted);white-space:nowrap}
+.callout{margin:1.5em 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.callout>:last-child{margin-bottom:0}.callout .callout-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;color:var(--ink);font-size:.9375em}
+.callout-h .ico{width:18px;height:18px;vertical-align:0}.c-note .ico{color:var(--accent)}.c-tip .ico{color:var(--ok)}.c-important .ico{color:var(--imp)}.c-warning .ico{color:var(--warn)}.c-caution .ico{color:var(--danger)}
+.post{margin-top:0}
+.updates,.files{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px}
+.updates li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2px 16px;padding:12px 16px}
+.updates li+li,.files li+li{border-top:1px solid var(--line)}
+.updates time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.7}
+.updates p{margin:0;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.attach{display:grid;gap:16px}
+.attach figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--page)}
+.attach img,.attach video{width:100%;height:auto;border-radius:8px;display:block;background:var(--soft)}
+.attach figcaption{font-size:.875rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:8px}
+.attach details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+.files li{padding:12px 16px;font-size:1rem;line-height:1.5}.files .cap{display:block;color:var(--muted);font-size:.9375rem;margin-top:2px}
+.foot{margin-top:56px}
+.foot-in{grid-area:body;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.6}
+.foot-in code{font-size:.9375em;overflow-wrap:anywhere}
+@media (max-width:599.98px){
+.summary{margin:24px 0 32px}.sum{padding:14px 16px 16px}
+.prose h2,.post>h2{margin-top:36px;padding-top:24px;font-size:1.36em}
+.prose h3{margin-top:28px}
+.prose pre{font-size:13.5px;padding:12px 14px}
+.prose table{font-size:14.5px;min-width:calc(var(--cols,2) * 8em)}.prose th,.prose td{padding:8px 10px}
+.updates li{grid-template-columns:minmax(0,1fr)}
+.foot-in{flex-direction:column;padding-bottom:88px}
+}
+
+@page{margin:18mm}
+@media print{
+:root:is([data-theme],:not([data-theme])){color-scheme:light;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+body{background:#fff!important;font-size:11pt}
+.toc,.bar,.sheet,.totop,.theme,.crumb,.skip,.tail,.tools{display:none!important}
+.cols{display:block;max-width:none;padding:0}.doc{font-size:11pt}.hero{padding-top:0}
+.prose h2,.prose h3,.prose h4,.post>h2{break-after:avoid}.prose p,.prose li{orphans:3;widows:3}
+pre,figure,blockquote,.callout,.summary,.sum,tr,img,video{break-inside:avoid}
+.prose pre,.prose pre code{white-space:pre-wrap;overflow:visible}.table-wrap{overflow:visible;background:none}
+.prose td,.prose th{overflow-wrap:anywhere}.prose code{background:none}
+a{color:inherit}.card,.list,.summary{box-shadow:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#bai">Bỏ qua mục lục</a>
+<div class="bar" id="bar"><button class="bar-btn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg><span class="bar-lbl">Mục lục</span><svg class="ico bar-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="bar-cur" id="bar-cur"></span><svg class="ico bar-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<main class="cols">
+<header class="hero">
+<div class="hero-top"><a class="crumb" href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Tất cả bài nghiên cứu</a><button class="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button></div>
+<h1>Phần mềm mã nguồn mở nào thay được Snagit, Downie, Folx, VideoProc, CleanMyMac và các app trả phí khác trên Mac?</h1>
+<ul class="chips" aria-label="Chủ đề"><li class="chip">macOS</li><li class="chip">mã nguồn mở</li><li class="chip">Homebrew</li><li class="chip">phần mềm</li></ul>
+<dl class="meta">
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Bắt đầu</dt><dd>Thứ Bảy, 19/12/2026 lúc 10:01</dd></div>
+
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Đọc</dt><dd>khoảng 9 phút</dd></div>
+</dl>
+</header>
+<section class="summary">
+<div class="sum idea" id="y-tuong"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Ý tưởng ban đầu</h2><p>Tôi muốn bỏ các app trả phí trên Mac (Snagit, Downie, PullTube, Elmedia, Folx, MacCleanse, CleanMyMac, VideoProc, A-Zippr, WinZip, Microsoft Office) và chuyển sang phần mềm mã nguồn mở. Mỗi app nên thay bằng gì?</p></div>
+<div class="sum answer" id="ket-luan"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>Kết luận nhanh</h2><p>Dùng Snapzy thay Snagit, Open Video Downloader cùng yt-dlp thay Downie và PullTube, IINA thay Elmedia, Motrix thay Folx, Mole cùng Stats thay CleanMyMac, HandBrake cùng LosslessCut thay VideoProc, 7-Zip thay app giải nén và ONLYOFFICE thay Office. Tất cả đều có giấy phép mã nguồn mở, có bản phát hành trong năm 2026 và cài được bằng Homebrew mà không phải tắt Gatekeeper. Keka và MacYTDL không phải mã nguồn mở, còn qBittorrent và Flameshot đã bị Homebrew vô hiệu hoá vì không qua kiểm tra Gatekeeper.</p></div>
+</section>
+<nav class="toc" id="toc" aria-label="Mục lục bài">
+<div class="toc-head"><p class="toc-title">Mục lục</p><a class="toc-top" href="#top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Đầu trang</a></div>
+<ol class="tl"><li class="t-pre"><a href="#y-tuong"><span class="n"><svg class="ico i-idea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="t">Ý tưởng ban đầu</span></a></li><li class="t-pre"><a href="#ket-luan"><span class="n"><svg class="ico i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></span><span class="t">Kết luận nhanh</span></a></li><li class="t-intro gap"><a href="#mo-dau"><span class="n"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></svg></span><span class="t">Mở đầu</span></a></li><li class="t-h2"><a href="#1-bảng-thay-thế-nhanh"><span class="n">1</span><span class="t">Bảng thay thế nhanh</span></a></li><li class="t-h2"><a href="#2-cách-chọn-mã-nguồn-mở-còn-bảo-trì-đã-notarize"><span class="n">2</span><span class="t">Cách chọn: mã nguồn mở, còn bảo trì, đã notarize</span></a></li><li class="t-h2"><a href="#3-chụp-và-quay-màn-hình"><span class="n">3</span><span class="t">Chụp và quay màn hình</span></a></li><li class="t-h2"><a href="#4-video-tải-xem-chuyển-đổi"><span class="n">4</span><span class="t">Video: tải, xem, chuyển đổi</span></a><ol><li class="t-h3"><a href="#tải-video-thay-downie-và-pulltube"><span class="t">Tải video thay Downie và PullTube</span></a></li><li class="t-h3"><a href="#xem-video-thay-elmedia"><span class="t">Xem video thay Elmedia</span></a></li><li class="t-h3"><a href="#chuyển-đổi-và-cắt-video-thay-videoproc"><span class="t">Chuyển đổi và cắt video thay VideoProc</span></a></li></ol></li><li class="t-h2"><a href="#5-tải-file-và-torrent"><span class="n">5</span><span class="t">Tải file và torrent</span></a></li><li class="t-h2"><a href="#6-dọn-dẹp-và-theo-dõi-máy"><span class="n">6</span><span class="t">Dọn dẹp và theo dõi máy</span></a></li><li class="t-h2"><a href="#7-giải-nén"><span class="n">7</span><span class="t">Giải nén</span></a></li><li class="t-h2"><a href="#8-bộ-văn-phòng"><span class="n">8</span><span class="t">Bộ văn phòng</span></a></li><li class="t-h2"><a href="#9-cài-tất-cả-bằng-homebrew"><span class="n">9</span><span class="t">Cài tất cả bằng Homebrew</span></a></li><li class="t-h2"><a href="#10-các-lựa-chọn-đã-loại"><span class="n">10</span><span class="t">Các lựa chọn đã loại</span></a></li><li class="t-h2"><a href="#vẫn-chưa-chắc-chắn"><span class="n"></span><span class="t">Vẫn chưa chắc chắn</span></a></li><li class="t-h2"><a href="#nguồn"><span class="n"></span><span class="t">Nguồn</span></a></li><li class="t-h2"><a href="#cách-nghiên-cứu-này-được-thực-hiện"><span class="n"></span><span class="t">Cách nghiên cứu này được thực hiện</span></a></li></ol>
+</nav>
+<div class="doc">
+<article class="prose" id="bai" tabindex="-1"><div class="intro" id="mo-dau"><p><strong>Câu hỏi</strong> (2026-12-19): Tìm phần mềm mã nguồn mở trên macOS để thay các app trả phí: Snagit (chụp màn hình), Downie 4 và PullTube (tải video), Elmedia Video Player (xem video), Folx (trình tải file, torrent), MacCleanse và CleanMyMac (dọn dẹp máy), VideoProc Converter AI (chuyển đổi video), A-Zippr và WinZip (giải nén), Microsoft Office.</p>
+<p><strong>Trả lời.</strong> Mỗi app trả phí đều có ít nhất một bản thay thế mã nguồn mở, còn được bảo trì (có bản phát hành trong năm 2026) và cài được bằng Homebrew mà không phải tắt Gatekeeper:</p>
+<ul>
+<li><strong>Chụp, quay màn hình:</strong> Snapzy (BSD-3-Clause), có chụp cuộn trang, OCR, chú thích, quay video và GIF.</li>
+<li><strong>Tải video:</strong> yt-dlp (dòng lệnh) và Open Video Downloader (giao diện cho yt-dlp, AGPL-3.0).</li>
+<li><strong>Xem video:</strong> IINA (GPL-3.0).</li>
+<li><strong>Tải file và torrent:</strong> Motrix (MIT), hỗ trợ HTTP, FTP, BitTorrent, magnet.</li>
+<li><strong>Dọn dẹp máy:</strong> Mole (GPL-3.0) để dọn và gỡ app tận gốc, Stats (MIT) để theo dõi máy trên thanh menu.</li>
+<li><strong>Chuyển đổi, cắt video:</strong> HandBrake (GPL-2.0), LosslessCut (GPL-2.0), Shutter Encoder (GPL-3.0).</li>
+<li><strong>Giải nén:</strong> 7-Zip (<code>7zz</code>, LGPL) cộng Archive Utility có sẵn; cần giao diện thì PeaZip (LGPL-3.0).</li>
+<li><strong>Văn phòng:</strong> ONLYOFFICE Desktop Editors (AGPL-3.0) khi cần mở đúng file .docx/.xlsx/.pptx; LibreOffice (MPL-2.0) là lựa chọn thứ hai.</li>
+</ul>
+<p>Hai cái tên hay được gợi ý là Keka và MacYTDL thì không phải mã nguồn mở. Còn qBittorrent và Flameshot đã bị Homebrew vô hiệu hoá vì không qua được kiểm tra Gatekeeper.</p>
+<p>Mọi thông tin dưới đây được kiểm tra ngày 2026-12-19 (số sao, giấy phép, bản phát hành mới nhất lấy từ GitHub API; phiên bản gói lấy từ Homebrew), trừ khi dòng đó ghi khác.</p>
+</div><h2 id="1-bảng-thay-thế-nhanh">1. Bảng thay thế nhanh</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: 1. Bảng thay thế nhanh" tabindex="0"><table style="--cols:4">
+<thead>
+<tr>
+<th>App trả phí</th>
+<th>Thay bằng</th>
+<th>Giấy phép</th>
+<th>Gói Homebrew</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Snagit</td>
+<td><strong>Snapzy</strong></td>
+<td>BSD-3-Clause</td>
+<td><code>--cask snapzy</code></td>
+</tr>
+<tr>
+<td>Downie 4, PullTube</td>
+<td><strong>Open Video Downloader</strong> + <strong>yt-dlp</strong></td>
+<td>AGPL-3.0, Unlicense</td>
+<td><code>--cask open-video-downloader</code>, <code>yt-dlp</code></td>
+</tr>
+<tr>
+<td>Elmedia Video Player</td>
+<td><strong>IINA</strong> (hoặc VLC)</td>
+<td>GPL-3.0</td>
+<td><code>--cask iina</code></td>
+</tr>
+<tr>
+<td>Folx</td>
+<td><strong>Motrix</strong> (hoặc Transmission cho torrent)</td>
+<td>MIT</td>
+<td><code>--cask motrix</code></td>
+</tr>
+<tr>
+<td>MacCleanse, CleanMyMac</td>
+<td><strong>Mole</strong> + <strong>Stats</strong></td>
+<td>GPL-3.0, MIT</td>
+<td><code>mole</code>, <code>--cask stats</code></td>
+</tr>
+<tr>
+<td>VideoProc Converter AI</td>
+<td><strong>HandBrake</strong> + <strong>LosslessCut</strong> (hoặc Shutter Encoder)</td>
+<td>GPL-2.0</td>
+<td><code>--cask handbrake-app</code>, <code>--cask losslesscut</code></td>
+</tr>
+<tr>
+<td>A-Zippr, WinZip</td>
+<td><strong>7-Zip</strong> (<code>7zz</code>) + Archive Utility; giao diện: PeaZip</td>
+<td>LGPL</td>
+<td><code>sevenzip</code></td>
+</tr>
+<tr>
+<td>Microsoft Office</td>
+<td><strong>ONLYOFFICE Desktop Editors</strong> (hoặc LibreOffice)</td>
+<td>AGPL-3.0</td>
+<td><code>--cask onlyoffice</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="2-cách-chọn-mã-nguồn-mở-còn-bảo-trì-đã-notarize">2. Cách chọn: mã nguồn mở, còn bảo trì, đã notarize</h2>
+<p>Mỗi ứng viên phải qua ba điều kiện:</p>
+<ul>
+<li><strong>Mã nguồn mở thật:</strong> repo có mã nguồn và một giấy phép được OSI công nhận (MIT, BSD, GPL, LGPL, AGPL, MPL, Unlicense). App miễn phí nhưng đóng mã, hay giấy phép cấm dùng thương mại, đều bị loại.</li>
+<li><strong>Còn bảo trì:</strong> có bản phát hành trong khoảng 6 tháng gần đây. App bỏ dở thì không còn ai vá lỗi bảo mật.</li>
+<li><strong>Đã được Apple notarize:</strong> app chạy được mà không phải tắt Gatekeeper. Cách kiểm tra nhanh nhất là xem gói Homebrew. Từ ngày 2026-09-01, Homebrew vô hiệu hoá mọi gói cask &quot;does not pass the macOS Gatekeeper check&quot; (không qua kiểm tra Gatekeeper của macOS), theo thông báo của chính <code>brew info</code> (<a href="https://formulae.brew.sh/cask/qbittorrent" target="_blank" rel="noopener">Homebrew, cask qbittorrent</a>). Vì vậy một app còn cask hoạt động là app đã được ký và notarize.</li>
+</ul>
+<div class="callout c-tip" role="note"><p class="callout-h"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Mẹo</p><p>Cài bằng Homebrew thay vì tải file DMG từ các trang tổng hợp. Homebrew lấy file từ chính trang phát hành của tác giả, kiểm tra mã băm, và <code>brew upgrade</code> cập nhật mọi app cùng lúc.</p>
+</div>
+<h2 id="3-chụp-và-quay-màn-hình">3. Chụp và quay màn hình</h2>
+<p><strong>Snapzy</strong> là bản thay Snagit sát nhất: app gốc của macOS, nằm trên thanh menu, mã nguồn mở theo BSD-3-Clause, 3,770 sao, bản cask 2.3.4, cần macOS 13 trở lên. README ghi app &quot;signed and notarized by Apple&quot; (đã ký và notarize bởi Apple) (<a href="https://github.com/duongductrong/Snapzy" target="_blank" rel="noopener">GitHub, duongductrong/Snapzy</a>). Tính năng theo README:</p>
+<ul>
+<li>chụp toàn màn hình, một vùng, một cửa sổ, kể cả popover của thanh menu;</li>
+<li><strong>chụp cuộn trang</strong>, ghép thành một ảnh và xem trước trực tiếp;</li>
+<li>trích chữ bằng OCR (Apple Vision), lấy màu bằng kính lúp;</li>
+<li>quay màn hình thành video hoặc GIF, kèm âm thanh hệ thống, micro, camera, làm nổi cú nhấp chuột và phím bấm;</li>
+<li>chú thích, chỉnh sửa, xem lại lịch sử các lần chụp.</li>
+</ul>
+<p>Nếu chỉ cần chụp nhanh, macOS có sẵn ⌘⇧5 (chụp và quay màn hình). Để quay video dài hoặc livestream, OBS Studio (GPL-2.0, bản 33.0.3) vẫn là chuẩn (<a href="https://github.com/obsproject/obs-studio" target="_blank" rel="noopener">GitHub, obsproject/obs-studio</a>).</p>
+<h2 id="4-video-tải-xem-chuyển-đổi">4. Video: tải, xem, chuyển đổi</h2>
+<h3 id="tải-video-thay-downie-và-pulltube">Tải video thay Downie và PullTube</h3>
+<ul>
+<li><strong>yt-dlp</strong> là bộ máy mà hầu hết app tải video dùng bên dưới: giấy phép Unlicense (tương đương public domain), 216,555 sao, bản 2026.12.12 (<a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">GitHub, yt-dlp/yt-dlp</a>). Ví dụ: <code>yt-dlp -f &quot;bv*+ba/b&quot; &lt;link&gt;</code> tải bản chất lượng cao nhất.</li>
+<li><strong>Open Video Downloader</strong> là giao diện cho yt-dlp, viết bằng Rust và Tauri, giấy phép AGPL-3.0, 9,891 sao, bản 3.2.1 (2026-07-05). Nó tải được video, âm thanh, phụ đề, cả playlist, chọn độ phân giải và định dạng, và tự cập nhật cả app lẫn yt-dlp (<a href="https://github.com/jely2002/youtube-dl-gui" target="_blank" rel="noopener">GitHub, jely2002/youtube-dl-gui</a>).</li>
+</ul>
+<h3 id="xem-video-thay-elmedia">Xem video thay Elmedia</h3>
+<ul>
+<li><strong>IINA</strong>: &quot;The modern video player for macOS&quot; (trình xem video hiện đại cho macOS), dựng trên mpv, GPL-3.0, 47,588 sao, bản 1.5.2 (2026-11-29) (<a href="https://github.com/iina/iina" target="_blank" rel="noopener">GitHub, iina/iina</a>).</li>
+<li><strong>VLC</strong> (GPL-2.0, cask 3.0.24) là phương án dự phòng khi gặp định dạng lạ (<a href="https://github.com/videolan/vlc" target="_blank" rel="noopener">GitHub, videolan/vlc</a>).</li>
+</ul>
+<h3 id="chuyển-đổi-và-cắt-video-thay-videoproc">Chuyển đổi và cắt video thay VideoProc</h3>
+<ul>
+<li><strong>HandBrake</strong>: nén và chuyển đổi video theo preset, GPL-2.0, bản 1.11.2 (2026-06-07), cask <code>handbrake-app</code> (<a href="https://github.com/HandBrake/HandBrake" target="_blank" rel="noopener">GitHub, HandBrake/HandBrake</a>).</li>
+<li><strong>LosslessCut</strong>: cắt, ghép video và âm thanh mà không nén lại nên gần như tức thì, GPL-2.0, 47,260 sao, bản 3.70.2 (2026-10-28) (<a href="https://github.com/mifi/lossless-cut" target="_blank" rel="noopener">GitHub, mifi/lossless-cut</a>).</li>
+<li><strong>Shutter Encoder</strong>: công cụ nén video chuyên nghiệp dựng trên FFmpeg, nhiều tuỳ chọn hơn HandBrake, GPL-3.0, bản 20.6 (2026-12-15) (<a href="https://github.com/paulpacifico/shutter-encoder" target="_blank" rel="noopener">GitHub, paulpacifico/shutter-encoder</a>).</li>
+</ul>
+<p>VideoProc quảng cáo thêm tính năng AI (tăng độ phân giải, làm mượt khung hình). Bộ ba trên không có các tính năng này. Nếu cần, xem ghi chú <a href="https://bauloc.github.io/artifact/cgkbfjfk.html" target="_top">Bộ mã nguồn mở nào trên GitHub tạo video bằng AI chạy trên máy</a>.</p>
+<h2 id="5-tải-file-và-torrent">5. Tải file và torrent</h2>
+<p><strong>Motrix</strong> thay Folx: trình quản lý tải &quot;for HTTP, FTP, BitTorrent, magnet links, and more&quot; (cho HTTP, FTP, BitTorrent, link magnet và hơn nữa), chọn từng file trong torrent, có extension cho Chrome, Edge và Firefox để chuyển lượt tải từ trình duyệt sang Motrix. Giấy phép MIT, 59,801 sao, bản 2.6.1 (2026-12-15) (<a href="https://github.com/agalwood/Motrix" target="_blank" rel="noopener">GitHub, agalwood/Motrix</a>).</p>
+<p>Nếu chỉ tải torrent, <strong>Transmission</strong> (GPL-2.0/3.0, bản 4.1.5 ngày 2026-12-08) gọn và nhẹ hơn (<a href="https://github.com/transmission/transmission" target="_blank" rel="noopener">GitHub, transmission/transmission</a>).</p>
+<h2 id="6-dọn-dẹp-và-theo-dõi-máy">6. Dọn dẹp và theo dõi máy</h2>
+<p><strong>Mole</strong> gộp việc của CleanMyMac, AppCleaner, DaisyDisk và iStat Menus vào một lệnh <code>mo</code>. Theo README, nó dọn cache, log và dữ liệu sót của app đã gỡ, gỡ app kèm LaunchAgent và file cấu hình, phân tích dung lượng ổ đĩa bằng giao diện trong terminal, và bảo trì hệ thống. Ngoài bản dòng lệnh còn có app Mac. Giấy phép GPL-3.0, 78,432 sao, bản 1.77.0 (2026-12-12) (<a href="https://github.com/tw93/Mole" target="_blank" rel="noopener">GitHub, tw93/Mole</a>).</p>
+<div class="callout c-warning" role="note"><p class="callout-h"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Cảnh báo</p><p><code>mo uninstall</code>, <code>mo analyze</code> và <code>mo slim</code> chuyển file vào Thùng rác, còn <code>mo clean</code>, <code>mo purge</code> và <code>mo installer</code> <strong>xoá vĩnh viễn</strong>. Luôn chạy thử với <code>--dry-run</code> trước (<a href="https://github.com/tw93/Mole" target="_blank" rel="noopener">README của Mole</a>).</p>
+</div>
+<p><strong>Stats</strong> thay phần theo dõi máy trên thanh menu của CleanMyMac: hiện CPU, GPU, RAM, ổ đĩa, mạng, pin, cảm biến. Giấy phép MIT, 44,113 sao, bản 3.1.4 (2026-12-13) (<a href="https://github.com/exelban/stats" target="_blank" rel="noopener">GitHub, exelban/stats</a>).</p>
+<h2 id="7-giải-nén">7. Giải nén</h2>
+<ul>
+<li><strong>7-Zip</strong>: gói Homebrew <code>sevenzip</code> (bản 26.06, LGPL-2.1 trở lên) cài lệnh <code>7zz</code>, giải nén được 7z, rar, zip, tar, iso… (<a href="https://formulae.brew.sh/formula/sevenzip" target="_blank" rel="noopener">Homebrew, sevenzip</a>). Ví dụ: <code>7zz x file.rar</code>.</li>
+<li><strong>Archive Utility</strong> có sẵn trong macOS mở được zip và tar bằng cú nhấp đúp, đủ cho phần lớn trường hợp.</li>
+<li><strong>PeaZip</strong> là app giải nén có giao diện, mã nguồn mở thật (LGPL-3.0, 8,302 sao, bản 11.5.0 ngày 2026-12-05) và có DMG cho Mac chip Apple (<a href="https://github.com/peazip/PeaZip" target="_blank" rel="noopener">GitHub, peazip/PeaZip</a>). Homebrew không có cask cho PeaZip, nên chưa rõ bản Mac đã được notarize chưa (xem mục &quot;Vẫn chưa chắc chắn&quot;).</li>
+</ul>
+<h2 id="8-bộ-văn-phòng">8. Bộ văn phòng</h2>
+<ul>
+<li><strong>ONLYOFFICE Desktop Editors</strong>: soạn văn bản, bảng tính, trình chiếu, PDF, chạy không cần mạng. README ghi &quot;fully compatible with Office Open XML formats: .docx, .xlsx, .pptx&quot; (tương thích hoàn toàn với định dạng .docx, .xlsx, .pptx của Microsoft Office). Giấy phép AGPL-3.0, bản 10.0.0 (2026-10-13) (<a href="https://github.com/ONLYOFFICE/DesktopEditors" target="_blank" rel="noopener">GitHub, ONLYOFFICE/DesktopEditors</a>).</li>
+<li><strong>LibreOffice</strong>: bộ văn phòng mã nguồn mở lâu đời nhất, giấy phép MPL-2.0 (<a href="https://www.libreoffice.org/about-us/licenses/" target="_blank" rel="noopener">LibreOffice, Licenses</a>), cask 26.8.3. Định dạng gốc của nó là ODF, nên nên chọn ONLYOFFICE khi phải gửi qua lại file Word, Excel với người khác.</li>
+</ul>
+<p>Nếu công ty đã cấp tài khoản Microsoft 365, đăng nhập bằng tài khoản đó vẫn là cách ít đổi thói quen nhất.</p>
+<h2 id="9-cài-tất-cả-bằng-homebrew">9. Cài tất cả bằng Homebrew</h2>
+<pre><code class="language-sh"># Bộ chính
+brew install --cask snapzy open-video-downloader iina motrix stats handbrake-app losslesscut onlyoffice
+brew install yt-dlp mole sevenzip
+
+# Tuỳ chọn
+brew install --cask vlc transmission shutter-encoder libreoffice obs
+</code></pre>
+<p>Sau đó <code>brew upgrade</code> cập nhật tất cả. Mỗi app mở lần đầu sẽ xin quyền riêng (Snapzy xin Screen Recording, Motrix xin quyền mạng); chỉ cấp đúng quyền app cần.</p>
+<h2 id="10-các-lựa-chọn-đã-loại">10. Các lựa chọn đã loại</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: 10. Các lựa chọn đã loại" tabindex="0"><table style="--cols:2">
+<thead>
+<tr>
+<th>Ứng viên</th>
+<th>Lý do loại</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Keka (giải nén)</td>
+<td>Miễn phí nhưng <strong>không phải mã nguồn mở</strong>: repo <a href="https://github.com/aonez/Keka" target="_blank" rel="noopener">aonez/Keka</a> chỉ có bản dịch, wiki và file phát hành, không có mã nguồn hay tệp giấy phép</td>
+</tr>
+<tr>
+<td>MacYTDL (tải video)</td>
+<td>Giấy phép riêng, chỉ cho &quot;personal, non-commercial purposes&quot; (dùng cá nhân, phi thương mại) (<a href="https://github.com/section83/MacYTDL/blob/master/License.md" target="_blank" rel="noopener">License.md</a>)</td>
+</tr>
+<tr>
+<td>Pearcleaner (gỡ app)</td>
+<td>Giấy phép kèm &quot;Commons Clause&quot; nên chỉ là mã nguồn công khai, không phải mã nguồn mở; bản phát hành cuối 5.4.3 từ 2025-11-26 (<a href="https://github.com/alienator88/Pearcleaner" target="_blank" rel="noopener">GitHub</a>)</td>
+</tr>
+<tr>
+<td>qBittorrent, Flameshot</td>
+<td>Cask Homebrew bị vô hiệu hoá từ 2026-09-01 vì không qua kiểm tra Gatekeeper (<a href="https://formulae.brew.sh/cask/qbittorrent" target="_blank" rel="noopener">qbittorrent</a>, <a href="https://formulae.brew.sh/cask/flameshot" target="_blank" rel="noopener">flameshot</a>)</td>
+</tr>
+<tr>
+<td>Kap (quay màn hình)</td>
+<td>MIT nhưng bản phát hành cuối v3.6.0 từ 2022-10-27 (<a href="https://github.com/wulkano/Kap" target="_blank" rel="noopener">GitHub</a>)</td>
+</tr>
+<tr>
+<td>Ksnip (chụp màn hình)</td>
+<td>GPL-3.0 nhưng bản phát hành cuối v1.10.1 từ 2023-03-15 (<a href="https://github.com/ksnip/ksnip" target="_blank" rel="noopener">GitHub</a>)</td>
+</tr>
+<tr>
+<td>ScreenCap, Reticle</td>
+<td>Quá nhỏ (8 và 5 sao), ScreenCap chưa có bản phát hành, Reticle chưa rõ giấy phép (<a href="https://alternativeto.net/software/snagit/?license=opensource" target="_blank" rel="noopener">AlternativeTo</a>)</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="vẫn-chưa-chắc-chắn">Vẫn chưa chắc chắn</h2>
+<ul>
+<li><strong>Gopeed</strong> (GPL-3.0, 30,140 sao, bản 2.0.0 ngày 2026-11-25) là một trình tải file mã nguồn mở đáng chú ý khác, có DMG cho Mac nhưng không có cask Homebrew, nên chưa kiểm chứng được đã notarize chưa (<a href="https://github.com/GopeedLab/gopeed" target="_blank" rel="noopener">GitHub, GopeedLab/gopeed</a>).</li>
+<li><strong>PeaZip</strong> cũng vậy: chưa tải DMG về để kiểm tra chữ ký. Nếu macOS báo app chưa được xác minh, dùng <code>7zz</code> thay vì tắt Gatekeeper.</li>
+<li>Mức tương thích .docx/.xlsx của ONLYOFFICE lấy từ README của nhà phát triển, chưa thử với file thật có định dạng phức tạp (macro, biểu đồ Excel).</li>
+<li>Số sao và phiên bản thay đổi hằng ngày; con số trong bài là của ngày 2026-12-19.</li>
+</ul>
+<h2 id="nguồn">Nguồn</h2>
+<ul>
+<li>Chụp màn hình: <a href="https://github.com/duongductrong/Snapzy" target="_blank" rel="noopener">Snapzy</a>, <a href="https://github.com/obsproject/obs-studio" target="_blank" rel="noopener">OBS Studio</a>, <a href="https://alternativeto.net/software/snagit/?license=opensource" target="_blank" rel="noopener">AlternativeTo, Snagit open source</a>, <a href="https://github.com/wulkano/Kap" target="_blank" rel="noopener">Kap</a>, <a href="https://github.com/ksnip/ksnip" target="_blank" rel="noopener">Ksnip</a></li>
+<li>Video: <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp</a>, <a href="https://github.com/jely2002/youtube-dl-gui" target="_blank" rel="noopener">Open Video Downloader</a>, <a href="https://github.com/section83/MacYTDL/blob/master/License.md" target="_blank" rel="noopener">MacYTDL License</a>, <a href="https://github.com/iina/iina" target="_blank" rel="noopener">IINA</a>, <a href="https://github.com/videolan/vlc" target="_blank" rel="noopener">VLC</a>, <a href="https://github.com/HandBrake/HandBrake" target="_blank" rel="noopener">HandBrake</a>, <a href="https://github.com/mifi/lossless-cut" target="_blank" rel="noopener">LosslessCut</a>, <a href="https://github.com/paulpacifico/shutter-encoder" target="_blank" rel="noopener">Shutter Encoder</a></li>
+<li>Tải file: <a href="https://github.com/agalwood/Motrix" target="_blank" rel="noopener">Motrix</a>, <a href="https://github.com/transmission/transmission" target="_blank" rel="noopener">Transmission</a>, <a href="https://github.com/GopeedLab/gopeed" target="_blank" rel="noopener">Gopeed</a>, <a href="https://formulae.brew.sh/cask/qbittorrent" target="_blank" rel="noopener">Homebrew, cask qbittorrent</a></li>
+<li>Dọn dẹp: <a href="https://github.com/tw93/Mole" target="_blank" rel="noopener">Mole</a>, <a href="https://github.com/exelban/stats" target="_blank" rel="noopener">Stats</a>, <a href="https://github.com/alienator88/Pearcleaner" target="_blank" rel="noopener">Pearcleaner</a></li>
+<li>Giải nén: <a href="https://formulae.brew.sh/formula/sevenzip" target="_blank" rel="noopener">Homebrew, sevenzip</a>, <a href="https://github.com/peazip/PeaZip" target="_blank" rel="noopener">PeaZip</a>, <a href="https://github.com/aonez/Keka" target="_blank" rel="noopener">Keka</a></li>
+<li>Văn phòng: <a href="https://github.com/ONLYOFFICE/DesktopEditors" target="_blank" rel="noopener">ONLYOFFICE Desktop Editors</a>, <a href="https://www.libreoffice.org/about-us/licenses/" target="_blank" rel="noopener">LibreOffice, Licenses</a></li>
+<li>Homebrew vô hiệu hoá cask không qua Gatekeeper: <a href="https://formulae.brew.sh/cask/flameshot" target="_blank" rel="noopener">Homebrew, cask flameshot</a></li>
+</ul>
+<h2 id="cách-nghiên-cứu-này-được-thực-hiện">Cách nghiên cứu này được thực hiện</h2>
+<ul>
+<li>Lấy danh sách ứng viên cho từng loại app từ AlternativeTo và kinh nghiệm sẵn có, rồi kiểm từng repo bằng GitHub API (<code>gh api repos/&lt;owner&gt;/&lt;repo&gt;</code> và <code>/releases/latest</code>): giấy phép, số sao, có bị lưu trữ (archived) không, ngày đẩy code và bản phát hành cuối.</li>
+<li>Với repo mà GitHub không nhận ra giấy phép (NOASSERTION), đọc thẳng tệp LICENSE hoặc COPYING trong repo.</li>
+<li>Kiểm tra gói Homebrew bằng <code>brew info --json=v2</code> (phiên bản, gói bị vô hiệu hoá hay không) và đọc lý do vô hiệu hoá trong <code>brew info --cask</code>.</li>
+<li>Tính năng lấy từ README của từng repo. Chưa cài thử app nào trong bài.</li>
+</ul>
+</article>
+
+
+</div>
+</main>
+<footer class="cols foot"><div class="foot-in"><span>Ghi chú gốc: <code>research/2026-12-19-open-source-mac-apps-replacing-paid-apps.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Tất cả bài nghiên cứu</a></div></footer>
+<div class="tail" aria-hidden="true"></div>
+<dialog class="sheet" id="sheet" aria-label="Mục lục bài"><div class="sheet-head"><p class="toc-title">Mục lục</p><button class="sheet-x" type="button" aria-label="Đóng mục lục"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><nav class="sheet-nav" aria-label="Mục lục bài"></nav></dialog>
+<button class="totop" type="button"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span>Đầu trang</span></button>
+<script>(function themeClient() {
+const b = document.querySelector('.theme')
+const root = document.documentElement
+const mq = matchMedia('(prefers-color-scheme: dark)')
+const KEY = 'bauloc:theme'
+if (!b) return
+const system = () => (mq.matches ? 'dark' : 'light')
+const shown = () => root.getAttribute('data-theme') || system()
+function label() {
+const l = shown() === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'
+b.setAttribute('aria-label', l)
+b.title = l
+}
+function apply(mode) {
+if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode)
+else root.removeAttribute('data-theme')
+label()
+}
+b.addEventListener('click', () => {
+const next = shown() === 'dark' ? 'light' : 'dark'
+const mode = next === system() ? 'auto' : next
+apply(mode)
+try {
+localStorage.setItem(KEY, mode)
+} catch {}
+})
+addEventListener('storage', (e) => {
+if (e.key === KEY) apply(e.newValue)
+})
+mq.addEventListener('change', label)
+label()
+})();(function noteClient() {
+const root = document.documentElement
+const nav = document.getElementById('toc')
+if (!nav) return
+const wide = matchMedia('(min-width: 1024px)')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const hero = document.querySelector('.hero')
+const bar = document.getElementById('bar')
+const barBtn = bar.querySelector('button')
+const barCur = document.getElementById('bar-cur')
+const sheet = document.getElementById('sheet')
+const sheetNav = sheet.querySelector('.sheet-nav')
+const tail = document.querySelector('.tail')
+const copy = nav.querySelector('.tl').cloneNode(true)
+sheetNav.appendChild(copy)
+const railLinks = [...nav.querySelectorAll('.tl a')]
+const sheetLinks = [...copy.querySelectorAll('a')]
+const items = railLinks.map((a, i) => {
+const top = a.closest('.tl > li')
+const n = top.querySelector('.n').textContent.trim()
+const t = top.querySelector('.t').textContent.trim()
+return { a, s: sheetLinks[i], el: document.getElementById(a.getAttribute('href').slice(1)), top, label: n ? `${n}. ${t}` : t }
+}).filter((it) => it.el)
+const pad = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
+function pick() {
+if (pinned >= 0) return pinned
+if (innerHeight + scrollY >= root.scrollHeight - 2) return items.length - 1
+const line = pad() - 2
+let i = 0
+while (i < items.length && items[i].el.getBoundingClientRect().top < line) i++
+if (i === items.length) return i - 1
+return items[i].el.getBoundingClientRect().top < innerHeight / 2 ? i : i - 1
+}
+function reveal(a) {
+if (!wide.matches || nav.scrollHeight <= nav.clientHeight) return
+const box = nav.getBoundingClientRect()
+const r = a.getBoundingClientRect()
+if (r.top < box.top + 56) nav.scrollTop += r.top - box.top - 56
+else if (r.bottom > box.bottom - 56) nav.scrollTop += r.bottom - box.bottom + 56
+}
+let pinned = -1
+const pin = (el) => {
+pinned = items.findIndex((it) => it.el === el)
+}
+const unpin = () => {
+if (pinned >= 0) {
+pinned = -1
+queue()
+}
+}
+for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, unpin, { passive: true })
+let cur = -2
+function setActive(i) {
+if (i === cur) return
+cur = i
+for (const a of document.querySelectorAll('.tl a[aria-current]')) a.removeAttribute('aria-current')
+for (const li of nav.querySelectorAll('.t-h2.open')) li.classList.remove('open')
+const it = items[i]
+barCur.textContent = it ? it.label : ''
+if (!it) return
+it.a.setAttribute('aria-current', 'true')
+it.s.setAttribute('aria-current', 'true')
+if (it.top.classList.contains('t-h2')) it.top.classList.add('open')
+reveal(it.a)
+}
+let barOn = false
+let lastY = scrollY
+let pillOn = false
+const pill = document.querySelector('.totop')
+function update() {
+ticking = false
+setActive(pick())
+const on = !wide.matches && (nav.offsetParent ? nav : hero).getBoundingClientRect().bottom < 0
+if (on !== barOn) {
+barOn = on
+bar.classList.toggle('on', on)
+}
+const y = scrollY
+if (Math.abs(y - lastY) > 6) {
+const want = y < lastY && y > innerHeight * 1.5
+if (want !== pillOn) {
+pillOn = want
+pill.classList.toggle('on', want)
+}
+lastY = y
+}
+if (y < innerHeight && pillOn) {
+pillOn = false
+pill.classList.remove('on')
+}
+}
+let ticking = false
+const queue = () => {
+if (!ticking) {
+ticking = true
+requestAnimationFrame(update)
+}
+}
+addEventListener('scroll', queue, { passive: true })
+function roomFor(el) {
+const h = tail.offsetHeight
+const docEnd = root.scrollHeight - h
+const top = el.getBoundingClientRect().top + scrollY
+const need = Math.ceil(innerHeight - (docEnd - top) - pad())
+if (need > h) tail.style.height = `${need}px`
+}
+const focusOn = (el) => {
+if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+el.focus({ preventScroll: true })
+}
+document.addEventListener('click', (e) => {
+const a = e.target.closest('a[href^="#"]')
+const el = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1))
+if (el && el !== document.body) {
+roomFor(el)
+pin(el)
+if (e.detail === 0 && nav.contains(a)) requestAnimationFrame(() => focusOn(el))
+}
+})
+const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+if (target) {
+roomFor(target)
+pin(target)
+target.scrollIntoView()
+}
+addEventListener('resize', () => {
+cur = -2
+queue()
+})
+const toTop = (e) => {
+e.preventDefault()
+pinned = -1
+scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' })
+}
+nav.querySelector('.toc-top').addEventListener('click', toTop)
+pill.addEventListener('click', toTop)
+barBtn.addEventListener('click', () => {
+sheet.showModal()
+root.classList.add('sheet-open')
+barBtn.setAttribute('aria-expanded', 'true')
+const it = items[cur]
+if (it) {
+sheetNav.scrollTop = Math.max(0, it.s.offsetTop - sheetNav.clientHeight / 3)
+it.s.focus({ preventScroll: true })
+}
+})
+let jumpTo = null
+sheet.addEventListener('close', () => {
+root.classList.remove('sheet-open')
+barBtn.setAttribute('aria-expanded', 'false')
+if (jumpTo) {
+const el = jumpTo
+jumpTo = null
+requestAnimationFrame(() => focusOn(el))
+} else barBtn.focus({ preventScroll: true })
+})
+const closeSheet = () => {
+root.classList.remove('sheet-open')
+if (sheet.open) sheet.close()
+}
+sheet.addEventListener('click', (e) => {
+const a = e.target.closest('a')
+if (a) {
+jumpTo = document.getElementById(a.getAttribute('href').slice(1))
+closeSheet()
+} else if (e.target === sheet) closeSheet()
+})
+sheet.querySelector('.sheet-x').addEventListener('click', closeSheet)
+wide.addEventListener('change', () => {
+if (wide.matches) closeSheet()
+})
+for (const p of document.querySelectorAll('.prose pre')) {
+if (p.scrollWidth > p.clientWidth + 1) {
+p.tabIndex = 0
+p.setAttribute('role', 'region')
+p.setAttribute('aria-label', 'Đoạn code, cuộn ngang được')
+}
+}
+let opened = []
+addEventListener('beforeprint', () => {
+opened = [...document.querySelectorAll('details:not([open])')]
+for (const d of opened) d.open = true
+})
+addEventListener('afterprint', () => {
+for (const d of opened) d.open = false
+})
+update()
+})();</script>
+</body>
+</html>
