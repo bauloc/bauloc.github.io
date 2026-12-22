@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bắt đầu với AI local từ đâu trên PC Windows Ryzen 9 7940HS / Radeon 780M / 32 GB?</title>
+<meta name="description" content="Cài LM Studio, tải Gemma 4 26B-A4B QAT (15.6 GB) và dùng cho 10 việc thật trong một tuần trước khi học thêm gì khác. Trước đó cập nhật driver AMD và đặt UMA trong BIOS thành 8 GB. Khoan dùng Ollama, vì mặc định nó bỏ qua GPU 780M và chạy bằng CPU; cũng khoan mua phần cứng, tạo video hay tự huấn luyện model.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cpath%20d%3D%22M20%2018h16a8%208%200%200%201%208%208v20H28a8%208%200%200%201-8-8z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M27%2028h11M27%2035h8%22%20stroke%3D%22%234f46e5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Research">
+<script>(function(){try{var m=localStorage.getItem('bauloc:theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121214;--page:#121214;--paper:#18181b;--ink:#e8e8eb;--text:#d4d4d8;--muted:#a1a1aa;--line:#2a2a30;--line-2:#3a3a42;--soft:#18181c;--hover:#202025;--accent:#a5b4fc;--accent-soft:#1e1b4b;--idea:#fcd34d;--ok:#6ee7b7;--warn:#fcd34d;--danger:#fca5a5;--imp:#d8b4fe;--code:#1a1a1e;--shadow:none;--pop:0 16px 40px -12px rgb(0 0 0/.75)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.ico{width:18px;height:18px;flex:none;vertical-align:-3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.theme{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.theme:hover{border-color:var(--line-2);background:var(--hover)}.theme .ico{width:19px;height:19px;vertical-align:0}
+.theme .i-sun{display:none}:root[data-theme=dark] .theme .i-sun{display:block}:root[data-theme=dark] .theme .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .i-sun{display:block}:root:not([data-theme=light]) .theme .i-moon{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-size:.875rem;line-height:1.25;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--text)}
+.totop{position:fixed;z-index:25;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--page);color:var(--ink);font:inherit;font-size:.9375rem;font-weight:500;box-shadow:var(--pop);cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s linear .15s}
+.totop.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .15s,transform .15s}
+.totop .ico{width:18px;height:18px;vertical-align:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+html{scroll-padding-top:68px}
+@media (min-width:1024px){html{scroll-padding-top:32px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--page)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "sum" "toc" "body";max-width:728px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (min-width:600px){.cols{padding:0 24px}}
+.hero{grid-area:hero;padding-top:8px}.summary{grid-area:sum}.toc{grid-area:toc}.doc{grid-area:body;min-width:0;font-size:1.0625rem}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{position:fixed;left:16px;top:16px;z-index:60;background:var(--page);color:var(--ink);padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);box-shadow:var(--pop);text-decoration:none;font-weight:600}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-left:-10px}
+.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 6px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.9375rem}
+.crumb:hover{color:var(--ink);background:var(--hover)}
+.hero h1{margin:14px 0 0;color:var(--ink);font-size:clamp(1.625rem,1rem + 2vw,2.25rem);line-height:1.28;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+.meta>div{display:flex;align-items:center;gap:6px}.meta dt{display:flex;align-items:center;gap:6px}.meta dd{margin:0;color:var(--text)}
+.meta .ico{width:16px;height:16px;vertical-align:0}
+.summary{margin:28px 0 36px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.sum{padding:16px 20px 18px}.sum+.sum{border-top:1px solid var(--line)}
+.sum h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.9375rem;line-height:1.4;font-weight:600;color:var(--ink)}
+.sum h2 .ico{width:18px;height:18px;vertical-align:0}.sum.idea h2 .ico{color:var(--idea)}.sum.answer h2 .ico{color:var(--ok)}
+.sum p{margin:0;font-size:1.0625rem;line-height:1.68;text-wrap:pretty}.sum.answer p{color:var(--ink)}
+.toc-title{margin:0;font-size:.9375rem;font-weight:600;color:var(--ink);line-height:1.4}
+.tl,.tl ol{list-style:none;margin:0;padding:0}
+.tl a{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:0 .375rem;align-items:baseline;color:var(--muted);text-decoration:none}
+.tl .t-h3 a{grid-template-columns:minmax(0,1fr)}
+.tl .n{font-variant-numeric:tabular-nums}.tl .n .ico{width:15px;height:15px;vertical-align:-2px}
+.tl .t{text-wrap:pretty}.tl .i-idea{color:var(--idea)}.tl .i-ok{color:var(--ok)}
+/* The current entry changes colour and gets a marker, never weight: bold text is wider, the
+   label could wrap onto another line, and the page under the inline list would jump. */
+.tl a:hover{color:var(--ink)}.tl a[aria-current]{color:var(--ink)}
+@media (min-width:1024px){
+.cols{max-width:none;grid-template-columns:224px minmax(0,680px);column-gap:48px;justify-content:center;grid-template-areas:"toc hero" "toc sum" "toc body";grid-template-rows:auto auto 1fr}
+.hero{padding-top:28px}.doc{font-size:1.125rem}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:36px 6px 32px 0;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px 14px;min-height:28px}
+.toc-top{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;color:var(--muted);text-decoration:none;padding:2px 6px;border-radius:6px}
+.toc-top:hover{color:var(--ink);background:var(--hover)}.toc-top .ico{width:15px;height:15px;vertical-align:0}
+.toc .tl{border-left:1px solid var(--line);font-size:.875rem;line-height:1.45}
+.toc .tl a{padding:5px 6px 5px 12px;margin-left:-1px;border-left:2px solid transparent}
+.toc .tl a[aria-current]{border-left-color:var(--accent)}
+.toc .tl a:focus-visible,.toc-top:focus-visible{outline-offset:-2px;border-radius:6px}
+.toc .tl .t-h3 a{padding-left:calc(12px + 1.875rem)}
+.toc .tl li.gap{margin-top:10px}
+.toc.fold .t-h2:not(.open)>ol{display:none}
+.bar,.sheet,.totop{display:none!important}
+}
+@media (min-width:1280px){.cols{grid-template-columns:248px minmax(0,688px);column-gap:64px}}
+@media (max-width:1023.98px){
+.toc{margin:0 0 40px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.toc.mini{display:none}
+.toc-head{padding:14px 16px 10px}.toc-top{display:none}
+.toc .tl>.t-pre,.toc .tl ol{display:none}.toc .tl>li{border-top:1px solid var(--line)}
+.toc .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.toc .tl .n{color:var(--muted)}.toc .tl a:active{background:var(--hover)}
+.toc .tl a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}
+.toc .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;height:48px;background:var(--page);border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+.bar.on{transform:none;visibility:visible;transition:transform .2s ease}
+.bar-btn{display:flex;align-items:center;gap:6px;width:100%;max-width:728px;height:47px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.bar-btn:focus-visible{outline-offset:-3px}
+.bar-lbl{flex:none;font-size:.9375rem;font-weight:600}.bar-sep{width:16px;height:16px;color:var(--muted);vertical-align:0}
+.bar-cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;color:var(--text)}
+.bar-down{color:var(--muted);vertical-align:0}
+}
+@media (min-width:600px) and (max-width:1023.98px){.bar-btn{padding:0 24px}}
+.sheet{position:fixed;inset:0 0 auto;margin:0 auto;width:100%;max-width:728px;max-height:min(85vh,calc(100vh - 24px));max-height:min(85dvh,calc(100dvh - 24px));padding:0;border:0;border-radius:0 0 18px 18px;background:var(--page);color:var(--text);box-shadow:var(--pop);overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:rgb(9 9 11/.45)}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 6px 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.sheet-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;padding:0}
+.sheet-x:hover{color:var(--ink);background:var(--hover)}.sheet-x .ico{width:20px;height:20px;vertical-align:0}
+.sheet-nav{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:0 0 max(8px,env(safe-area-inset-bottom))}
+.sheet .tl>li+li{border-top:1px solid var(--line)}
+.sheet .tl a{min-height:46px;padding:11px 16px;color:var(--text);font-size:1rem;line-height:1.45;grid-template-columns:1.75rem minmax(0,1fr)}
+.sheet .tl .t-h3 a{grid-template-columns:minmax(0,1fr);min-height:40px;padding:8px 16px 8px calc(16px + 2.125rem);font-size:.9375rem;color:var(--muted)}
+.sheet .tl ol{padding-bottom:6px}.sheet .tl a[aria-current]{color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.sheet .tl a:active{background:var(--hover)}
+.sheet .tl a:focus-visible{outline-offset:-2px;border-radius:6px}
+html.sheet-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.sheet[open]{animation:sheet-in .18s ease-out}.sheet[open]::backdrop{animation:fade-in .18s ease-out}}
+@keyframes sheet-in{from{transform:translateY(-12px);opacity:0}}@keyframes fade-in{from{opacity:0}}
+.prose{color:var(--text);line-height:1.7;overflow-wrap:break-word}
+@media (min-width:1024px){.prose{line-height:1.72}}
+.prose>:first-child,.intro>:first-child{margin-top:0}
+.prose p{margin:0 0 1em;text-wrap:pretty}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.375em}
+.prose li{margin:.3em 0;text-wrap:pretty}.prose li::marker{color:var(--muted)}.prose ol>li::marker{font-variant-numeric:tabular-nums}
+.prose li>p{margin:.3em 0}.prose li>ul,.prose li>ol{margin:.3em 0 .5em}
+.prose strong{color:var(--ink);font-weight:600}
+.prose h2,.post>h2{margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink);font-size:1.4em;line-height:1.32;font-weight:700;letter-spacing:-.008em;text-wrap:balance}
+.prose h3{margin:32px 0 10px;color:var(--ink);font-size:1.18em;line-height:1.38;font-weight:600;text-wrap:balance}
+.prose h4{margin:24px 0 8px;color:var(--ink);font-size:1em;line-height:1.45;font-weight:600}
+.prose h2+h3{margin-top:18px}
+.prose a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}.prose a:hover{text-decoration-color:currentColor}
+.prose blockquote{margin:1.25em 0;padding:.1em 0 .1em 1.1em;border-left:3px solid var(--line-2);color:var(--text)}
+.prose blockquote>:last-child{margin-bottom:0}
+.prose code{font-size:.86em;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:.08em .32em;overflow-wrap:anywhere}
+.prose pre{margin:1.25em 0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+.prose pre code{font-size:inherit;background:none;border:0;padding:0;white-space:pre;overflow-wrap:normal}
+.table-wrap{margin:1.5em 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+background:linear-gradient(to right,var(--page) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--page) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.14),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.14),transparent) right/12px 100% no-repeat scroll}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.prose th,.prose td{padding:9px 12px;text-align:left;vertical-align:top}
+.prose th{background:var(--soft);color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);vertical-align:bottom}
+.prose td{border-top:1px solid var(--line)}.prose tr:first-child td{border-top:0}
+.prose th code,.prose td code{font-size:.9em}
+.prose img,.prose video{max-width:100%;height:auto;display:block;margin:1.25em auto;border-radius:10px;border:1px solid var(--line)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.private{font-size:max(.8em,.875rem);color:var(--muted);white-space:nowrap}
+.callout{margin:1.5em 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.callout>:last-child{margin-bottom:0}.callout .callout-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;color:var(--ink);font-size:.9375em}
+.callout-h .ico{width:18px;height:18px;vertical-align:0}.c-note .ico{color:var(--accent)}.c-tip .ico{color:var(--ok)}.c-important .ico{color:var(--imp)}.c-warning .ico{color:var(--warn)}.c-caution .ico{color:var(--danger)}
+.post{margin-top:0}
+.updates,.files{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px}
+.updates li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2px 16px;padding:12px 16px}
+.updates li+li,.files li+li{border-top:1px solid var(--line)}
+.updates time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.7}
+.updates p{margin:0;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.attach{display:grid;gap:16px}
+.attach figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--page)}
+.attach img,.attach video{width:100%;height:auto;border-radius:8px;display:block;background:var(--soft)}
+.attach figcaption{font-size:.875rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.attach iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:8px}
+.attach details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+.files li{padding:12px 16px;font-size:1rem;line-height:1.5}.files .cap{display:block;color:var(--muted);font-size:.9375rem;margin-top:2px}
+.foot{margin-top:56px}
+.foot-in{grid-area:body;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.6}
+.foot-in code{font-size:.9375em;overflow-wrap:anywhere}
+@media (max-width:599.98px){
+.summary{margin:24px 0 32px}.sum{padding:14px 16px 16px}
+.prose h2,.post>h2{margin-top:36px;padding-top:24px;font-size:1.36em}
+.prose h3{margin-top:28px}
+.prose pre{font-size:13.5px;padding:12px 14px}
+.prose table{font-size:14.5px;min-width:calc(var(--cols,2) * 8em)}.prose th,.prose td{padding:8px 10px}
+.updates li{grid-template-columns:minmax(0,1fr)}
+.foot-in{flex-direction:column;padding-bottom:88px}
+}
+
+@page{margin:18mm}
+@media print{
+:root:is([data-theme],:not([data-theme])){color-scheme:light;--bg:#f7f7f8;--page:#fff;--paper:#fff;--ink:#18181b;--text:#3f3f46;--muted:#63636b;--line:#e4e4e7;--line-2:#d4d4d8;--soft:#f7f7f8;--hover:#f1f1f3;--accent:#4f46e5;--accent-soft:#eef2ff;--idea:#b45309;--ok:#047857;--warn:#b45309;--danger:#b91c1c;--imp:#7e22ce;--code:#f6f6f7;--shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12);--pop:0 16px 40px -12px rgb(0 0 0/.3)}
+body{background:#fff!important;font-size:11pt}
+.toc,.bar,.sheet,.totop,.theme,.crumb,.skip,.tail,.tools{display:none!important}
+.cols{display:block;max-width:none;padding:0}.doc{font-size:11pt}.hero{padding-top:0}
+.prose h2,.prose h3,.prose h4,.post>h2{break-after:avoid}.prose p,.prose li{orphans:3;widows:3}
+pre,figure,blockquote,.callout,.summary,.sum,tr,img,video{break-inside:avoid}
+.prose pre,.prose pre code{white-space:pre-wrap;overflow:visible}.table-wrap{overflow:visible;background:none}
+.prose td,.prose th{overflow-wrap:anywhere}.prose code{background:none}
+a{color:inherit}.card,.list,.summary{box-shadow:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#bai">Bỏ qua mục lục</a>
+<div class="bar" id="bar"><button class="bar-btn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg><span class="bar-lbl">Mục lục</span><svg class="ico bar-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="bar-cur" id="bar-cur"></span><svg class="ico bar-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<main class="cols">
+<header class="hero">
+<div class="hero-top"><a class="crumb" href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Tất cả bài nghiên cứu</a><button class="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button></div>
+<h1>Bắt đầu với AI local từ đâu trên PC Windows Ryzen 9 7940HS / Radeon 780M / 32 GB?</h1>
+<ul class="chips" aria-label="Chủ đề"><li class="chip">AI cục bộ</li><li class="chip">LM Studio</li><li class="chip">AMD Radeon 780M</li><li class="chip">người mới bắt đầu</li></ul>
+<dl class="meta">
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Bắt đầu</dt><dd>Thứ Ba, 22/12/2026 lúc 14:43</dd></div>
+
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Đọc</dt><dd>khoảng 11 phút</dd></div>
+</dl>
+</header>
+<section class="summary">
+<div class="sum idea" id="y-tuong"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Ý tưởng ban đầu</h2><p>Tôi đang nghiên cứu AI local, tức là chạy model AI ngay trên máy mình. Nên bắt đầu từ đâu? Máy dùng là PC Windows của tôi, không phải MacBook.</p></div>
+<div class="sum answer" id="ket-luan"><h2><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>Kết luận nhanh</h2><p>Cài LM Studio, tải Gemma 4 26B-A4B QAT (15.6 GB) và dùng cho 10 việc thật trong một tuần trước khi học thêm gì khác. Trước đó cập nhật driver AMD và đặt UMA trong BIOS thành 8 GB. Khoan dùng Ollama, vì mặc định nó bỏ qua GPU 780M và chạy bằng CPU; cũng khoan mua phần cứng, tạo video hay tự huấn luyện model.</p></div>
+</section>
+<nav class="toc fold" id="toc" aria-label="Mục lục bài">
+<div class="toc-head"><p class="toc-title">Mục lục</p><a class="toc-top" href="#top"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Đầu trang</a></div>
+<ol class="tl"><li class="t-pre"><a href="#y-tuong"><span class="n"><svg class="ico i-idea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="t">Ý tưởng ban đầu</span></a></li><li class="t-pre"><a href="#ket-luan"><span class="n"><svg class="ico i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></span><span class="t">Kết luận nhanh</span></a></li><li class="t-intro gap"><a href="#mo-dau"><span class="n"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></svg></span><span class="t">Mở đầu</span></a></li><li class="t-h2"><a href="#bảy-khái-niệm-cần-biết-trước"><span class="n">1</span><span class="t">Bảy khái niệm cần biết trước</span></a></li><li class="t-h2"><a href="#buổi-đầu-tiên-từ-máy-trống-tới-model-chạy-được"><span class="n">2</span><span class="t">Buổi đầu tiên: từ máy trống tới model chạy được</span></a><ol><li class="t-h3"><a href="#bước-1-chuẩn-bị-máy"><span class="t">Bước 1. Chuẩn bị máy</span></a></li><li class="t-h3"><a href="#bước-2-cài-lm-studio"><span class="t">Bước 2. Cài LM Studio</span></a></li><li class="t-h3"><a href="#bước-3-tải-hai-model-nhỏ-trước-lớn-sau"><span class="t">Bước 3. Tải hai model, nhỏ trước lớn sau</span></a></li><li class="t-h3"><a href="#bước-4-đo-rồi-ghi-lại"><span class="t">Bước 4. Đo rồi ghi lại</span></a></li></ol></li><li class="t-h2"><a href="#lộ-trình-bốn-tuần"><span class="n">3</span><span class="t">Lộ trình bốn tuần</span></a><ol><li class="t-h3"><a href="#tuần-1-dùng-cho-việc-thật"><span class="t">Tuần 1. Dùng cho việc thật</span></a></li><li class="t-h3"><a href="#tuần-2-gọi-model-từ-code"><span class="t">Tuần 2. Gọi model từ code</span></a></li><li class="t-h3"><a href="#tuần-3-chọn-một-hướng"><span class="t">Tuần 3. Chọn một hướng</span></a></li><li class="t-h3"><a href="#tuần-4-hiểu-bên-trong"><span class="t">Tuần 4. Hiểu bên trong</span></a></li></ol></li><li class="t-h2"><a href="#khi-nào-dùng-ai-local-khi-nào-dùng-claude"><span class="n">4</span><span class="t">Khi nào dùng AI local, khi nào dùng Claude</span></a></li><li class="t-h2"><a href="#những-thứ-chưa-nên-đụng-tới"><span class="n">5</span><span class="t">Những thứ chưa nên đụng tới</span></a><ol><li class="t-h3"><a href="#ollama-với-cài-đặt-mặc-định"><span class="t">Ollama với cài đặt mặc định</span></a></li><li class="t-h3"><a href="#qwen4-35b-a3b"><span class="t">Qwen4-35B-A3B</span></a></li><li class="t-h3"><a href="#mua-phần-cứng-tự-huấn-luyện-tạo-video"><span class="t">Mua phần cứng, tự huấn luyện, tạo video</span></a></li></ol></li><li class="t-h2"><a href="#giữ-an-toàn"><span class="n">6</span><span class="t">Giữ an toàn</span></a></li><li class="t-h2"><a href="#vẫn-chưa-chắc-chắn"><span class="n">7</span><span class="t">Vẫn chưa chắc chắn</span></a></li><li class="t-h2"><a href="#nguồn"><span class="n">8</span><span class="t">Nguồn</span></a></li><li class="t-h2"><a href="#cách-nghiên-cứu-này-được-thực-hiện"><span class="n">9</span><span class="t">Cách nghiên cứu này được thực hiện</span></a></li></ol>
+</nav>
+<div class="doc">
+<article class="prose" id="bai" tabindex="-1"><div class="intro" id="mo-dau"><p><strong>Câu hỏi</strong> (2026-12-22): Tôi đang nghiên cứu AI local (chạy model AI ngay trên máy mình). Nên bắt đầu từ đâu? Máy dùng là PC Windows, không phải MacBook.</p>
+<p><strong>Trả lời.</strong> Bắt đầu bằng <strong>một app và một model</strong>, dùng cho việc thật trong một tuần, rồi mới chọn hướng đi sâu.</p>
+<ul>
+<li><strong>App: LM Studio.</strong> Có giao diện, có tiếng Việt, dùng được GPU 780M qua Vulkan và có sẵn API để gọi từ code.</li>
+<li><strong>Model: Gemma 4 26B-A4B QAT</strong> (tải 15.6 GB). Trên 780M nó chạy khoảng 23-25 tok/s, nhanh hơn cả bản 12B nhỏ hơn (khoảng 10 tok/s), và giỏi tiếng Việt.</li>
+<li><strong>Trước khi cài:</strong> cập nhật driver AMD và đặt UMA trong BIOS thành 8 GB. Hai bước này tránh được lỗi không nạp được model.</li>
+<li><strong>Đừng bắt đầu bằng Ollama trên máy này.</strong> Mặc định nó bỏ qua 780M và chạy bằng CPU, nên rất chậm.</li>
+<li><strong>Đừng mua thêm phần cứng</strong>, và khoan đụng tới tạo video, tự huấn luyện model hay Qwen4.</li>
+</ul>
+<p>Mọi thông tin dưới đây được kiểm tra ngày 2026-12-22, trừ khi dòng đó ghi khác. Chưa có gì được đo trực tiếp trên chiếc PC này. Danh mục đầy đủ các model theo từng việc nằm ở <a href="https://bauloc.github.io/artifact/z8uylf1d.html" target="_top">ghi chú ngày 2026-12-03</a>; bài này chỉ nói thứ tự nên đi.</p>
+</div><h2 id="bảy-khái-niệm-cần-biết-trước">Bảy khái niệm cần biết trước</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: Bảy khái niệm cần biết trước" tabindex="0"><table style="--cols:3">
+<thead>
+<tr>
+<th>Từ</th>
+<th>Nghĩa ngắn gọn</th>
+<th>Trên PC này</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model (weights)</td>
+<td>File chứa &quot;bộ não&quot; đã huấn luyện, tải về một lần rồi dùng không cần mạng</td>
+<td>Mỗi file 5-20 GB</td>
+</tr>
+<tr>
+<td>GGUF</td>
+<td>Định dạng file model mà LM Studio và llama.cpp đọc</td>
+<td>Luôn chọn GGUF</td>
+</tr>
+<tr>
+<td>Lượng tử hoá (Q4, QAT…)</td>
+<td>Nén model cho nhẹ đi, đổi lấy một ít chất lượng. QAT là model được huấn luyện để chịu nén tốt</td>
+<td>Chọn mức 4-bit, ưu tiên QAT</td>
+</tr>
+<tr>
+<td>MoE (ví dụ 26B-A4B)</td>
+<td>Model 26 tỷ tham số nhưng mỗi lần chỉ dùng khoảng 4 tỷ</td>
+<td>Nên chọn: thông minh hơn mà vẫn nhanh</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Lượng chữ model &quot;nhớ&quot; được trong một cuộc chat, tính bằng token</td>
+<td>Bắt đầu với 8K-16K</td>
+</tr>
+<tr>
+<td>tok/s</td>
+<td>Số token sinh ra mỗi giây</td>
+<td>Từ 15 trở lên là dễ chịu, dưới 8 là sốt ruột (ngưỡng gợi ý)</td>
+</tr>
+<tr>
+<td>UMA</td>
+<td>Phần RAM cắt cố định cho GPU trong BIOS</td>
+<td>Đặt 8 GB</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Vì sao 26B lại nhanh hơn 12B?</strong> Tốc độ phụ thuộc vào lượng dữ liệu phải đọc từ RAM cho mỗi token. Bản 12B đọc toàn bộ 12 tỷ tham số, còn 26B-A4B chỉ đọc khoảng 4 tỷ. Số đo trên các máy 780M khác:</p>
+<ul>
+<li>Gemma 4 12B: khoảng 10 tok/s trên Windows 11, bằng LM Studio (<a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2426" target="_blank" rel="noopener">LM Studio #2426</a>).</li>
+<li>Gemma 4 26B-A4B: khoảng 23-25 tok/s bằng llama.cpp Vulkan (<a href="https://github.com/ggml-org/llama.cpp/discussions/24222" target="_blank" rel="noopener">llama.cpp #24222</a>).</li>
+</ul>
+<h2 id="buổi-đầu-tiên-từ-máy-trống-tới-model-chạy-được">Buổi đầu tiên: từ máy trống tới model chạy được</h2>
+<h3 id="bước-1-chuẩn-bị-máy">Bước 1. Chuẩn bị máy</h3>
+<ol>
+<li><strong>Driver AMD.</strong> Cài bản Adrenalin mới nhất, hiện là <a href="https://www.amd.com/en/resources/support-articles/release-notes/rn-rad-win-26-12-1.html" target="_blank" rel="noopener">26.12.1</a>. Trong một báo lỗi &quot;780M không nạp được model nào&quot; của LM Studio, hai người cho biết cập nhật driver là hết lỗi (<a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1081" target="_blank" rel="noopener">LM Studio #1081</a>). Nếu là laptop và bản này gây lỗi, dùng driver của hãng máy.</li>
+<li><strong>BIOS.</strong> Đặt &quot;UMA Frame Buffer Size&quot; thành <strong>8 GB</strong>. GPU khi đó dùng được khoảng 20 GB, còn Windows giữ 24 GB. Để mặc định 2 GB thì GPU chỉ có khoảng 17 GB, trong khi Gemma 26B cùng context 8K cần khoảng 16 GB, tức là quá sát.</li>
+<li><strong>Nguồn điện.</strong> Chọn &quot;Best performance&quot; trong Windows. Trên một laptop 780M, nâng giới hạn điện từ 15 W lên 30 W đưa Gemma 26B từ 22 lên gần 30 tok/s (<a href="https://github.com/ggml-org/llama.cpp/discussions/24222" target="_blank" rel="noopener">llama.cpp #24222</a>).</li>
+<li><strong>Ổ đĩa.</strong> Chừa khoảng 50 GB trống trên SSD.</li>
+</ol>
+<h3 id="bước-2-cài-lm-studio">Bước 2. Cài LM Studio</h3>
+<p>Tải ở <a class="url" href="https://lmstudio.ai/" target="_blank" rel="noopener" title="https://lmstudio.ai/">lmstudio.ai</a>, hoặc mở PowerShell và chạy:</p>
+<pre><code class="language-powershell">winget install ElementLabs.LMStudio
+</code></pre>
+<ul>
+<li>Bản hiện tại là 0.4.32 (<a href="https://lmstudio.ai/changelog/lmstudio" target="_blank" rel="noopener">changelog</a>).</li>
+<li>Đổi giao diện sang tiếng Việt trong Settings › Preferences › Language. Nếu không thấy Settings, chuyển app sang chế độ Power User (<a href="https://lmstudio.ai/docs/app/user-interface/languages" target="_blank" rel="noopener">tài liệu</a>).</li>
+<li>Trong phần Runtime, chọn <strong>Vulkan llama.cpp</strong>.</li>
+<li>Trang chủ có thể mời tải <strong>Bionic</strong>. Đó là app agent riêng của cùng hãng (<a href="https://lmstudio.ai/docs/bionic" target="_blank" rel="noopener">tài liệu</a>), chưa cần ở bước này.</li>
+<li>Điều khoản cho dùng cá nhân và nội bộ doanh nghiệp (<a href="https://lmstudio.ai/app-terms" target="_blank" rel="noopener">điều khoản</a>).</li>
+</ul>
+<h3 id="bước-3-tải-hai-model-nhỏ-trước-lớn-sau">Bước 3. Tải hai model, nhỏ trước lớn sau</h3>
+<div class="table-wrap" role="region" aria-label="Bảng: Bước 3. Tải hai model, nhỏ trước lớn sau" tabindex="0"><table style="--cols:4">
+<thead>
+<tr>
+<th>Thứ tự</th>
+<th>Tên trong LM Studio</th>
+<th>Dung lượng</th>
+<th>Để làm gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>google/gemma-4-e4b-qat</code></td>
+<td>5.9 GB</td>
+<td>Kiểm tra app, driver và GPU đã chạy đúng</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>google/gemma-4-26b-a4b-qat</code></td>
+<td>15.6 GB</td>
+<td><strong>Model dùng hằng ngày</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>Dung lượng lấy từ <a href="https://lmstudio.ai/models/gemma-4" target="_blank" rel="noopener">trang Gemma 4 của LM Studio</a>. Cả hai dùng giấy phép Apache-2.0, đọc được ảnh. Về tiếng Việt, bản 26B đạt 74.99 điểm trên SEA-HELM (kiểm tra 2026-12-03).</p>
+<p>Khi nạp bản 26B, đặt: GPU Offload tối đa, Context 8192, Flash Attention bật, và <strong>tắt</strong> mục &quot;Limit Model Offload to Dedicated GPU Memory&quot;, vì 780M cần dùng cả phần RAM chung. Đóng game và các app nặng trước khi nạp.</p>
+<h3 id="bước-4-đo-rồi-ghi-lại">Bước 4. Đo rồi ghi lại</h3>
+<p>LM Studio hiện tok/s dưới mỗi câu trả lời. Hỏi cùng một câu ba lần và ghi lại số.</p>
+<ul>
+<li><strong>Từ 15 tok/s trở lên:</strong> ổn, sang phần tiếp theo.</li>
+<li><strong>Dưới 8 tok/s:</strong> gần như chắc đang chạy bằng CPU. Mở Task Manager › Performance › GPU trong lúc model trả lời; GPU phải bận.</li>
+<li><strong>Không nạp được:</strong> kiểm lại driver, UMA, rồi giảm context xuống 4096. Lỗi nạp Gemma 26B trên một máy 780M vẫn còn mở từ bản 0.4.20 (<a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2190" target="_blank" rel="noopener">LM Studio #2190</a>). Nếu gặp đúng lỗi này, thử Lemonade như ở ghi chú 2026-12-03.</li>
+<li><strong>Đang nhanh bỗng chậm khoảng 10%:</strong> khởi động lại Windows (<a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2426" target="_blank" rel="noopener">LM Studio #2426</a>).</li>
+</ul>
+<h2 id="lộ-trình-bốn-tuần">Lộ trình bốn tuần</h2>
+<h3 id="tuần-1-dùng-cho-việc-thật">Tuần 1. Dùng cho việc thật</h3>
+<p>Chọn 10 việc bạn vẫn hay nhờ AI làm: dịch, tóm tắt, viết mô tả, sửa một hàm, đọc ảnh chụp màn hình… Cho Gemma và Claude làm cùng đề, rồi chấm &quot;dùng được&quot; hay &quot;không&quot;. Bảng này đáng tin hơn mọi bảng xếp hạng, vì nó đo đúng việc của bạn.</p>
+<h3 id="tuần-2-gọi-model-từ-code">Tuần 2. Gọi model từ code</h3>
+<p>Bật server trong tab Developer của LM Studio. API tương thích OpenAI, nên code cũ chỉ cần đổi địa chỉ:</p>
+<pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(base_url=&quot;http://localhost:1234/v1&quot;, api_key=&quot;lm-studio&quot;)
+reply = client.chat.completions.create(
+    model=&quot;google/gemma-4-26b-a4b-qat&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Tóm tắt đoạn sau trong 3 ý: ...&quot;}],
+)
+print(reply.choices[0].message.content)
+</code></pre>
+<p>Bài tập hợp lý: một script đọc cả thư mục file rồi tóm tắt hoặc phân loại từng file. Đây là kiểu việc AI local làm tốt: nhiều, lặp lại, không tốn tiền theo token và dữ liệu không rời khỏi máy.</p>
+<h3 id="tuần-3-chọn-một-hướng">Tuần 3. Chọn một hướng</h3>
+<p>Chỉ chọn <strong>một</strong>, theo việc bạn cần nhất:</p>
+<div class="table-wrap" role="region" aria-label="Bảng: Tuần 3. Chọn một hướng" tabindex="0"><table style="--cols:3">
+<thead>
+<tr>
+<th>Bạn muốn</th>
+<th>Bắt đầu với</th>
+<th>Mức hợp với PC này</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hỏi đáp trên tài liệu của mình</td>
+<td>Kéo file vào chat của LM Studio, sau đó AnythingLLM</td>
+<td>Tốt</td>
+</tr>
+<tr>
+<td>Phụ đề, giọng đọc tiếng Việt</td>
+<td>Whisper large-v3-turbo, VieNeu-TTS</td>
+<td>Tốt</td>
+</tr>
+<tr>
+<td>Tự động hoá công việc</td>
+<td>n8n gọi API của LM Studio</td>
+<td>Tốt</td>
+</tr>
+<tr>
+<td>Tạo ảnh</td>
+<td>Amuse, hoặc SDXL-Lightning</td>
+<td>Được, khoảng 20-45 giây mỗi ảnh (ước tính)</td>
+</tr>
+<tr>
+<td>Agent viết code</td>
+<td>Qwen3.6-35B-A3B bản IQ4_XS (17.7 GB)</td>
+<td>Được, nhưng chờ lâu khi dự án lớn</td>
+</tr>
+<tr>
+<td>Tạo video</td>
+<td>Để sau</td>
+<td>Kém: rất chậm</td>
+</tr>
+</tbody></table>
+</div>
+<p>Chi tiết từng hướng: <a href="https://bauloc.github.io/artifact/z8uylf1d.html" target="_top">danh mục model 2026-12-03</a> và <a href="https://bauloc.github.io/artifact/n3se6e0w.html" target="_top">bài về Amuse</a>.</p>
+<h3 id="tuần-4-hiểu-bên-trong">Tuần 4. Hiểu bên trong</h3>
+<ul>
+<li><strong>llama.cpp:</strong> engine nằm bên dưới LM Studio. Dùng trực tiếp thì chỉnh được nhiều hơn và có tính năng mới sớm hơn.</li>
+<li><strong><a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener">LLM Course của Hugging Face</a>:</strong> miễn phí, cần biết Python, mỗi chương khoảng 6-8 giờ. Có <a href="https://huggingface.co/course/vi/chapter1/1" target="_blank" rel="noopener">bản dịch tiếng Việt</a>, nhưng chưa kiểm tra bản dịch đủ tới chương nào.</li>
+<li><strong><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Agents Course và các khoá khác</a>:</strong> cũng miễn phí, học sau khi xong tuần 2.</li>
+</ul>
+<h2 id="khi-nào-dùng-ai-local-khi-nào-dùng-claude">Khi nào dùng AI local, khi nào dùng Claude</h2>
+<div class="table-wrap" role="region" aria-label="Bảng: Khi nào dùng AI local, khi nào dùng Claude" tabindex="0"><table style="--cols:2">
+<thead>
+<tr>
+<th>Nên dùng AI local</th>
+<th>Nên dùng Claude</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dữ liệu riêng tư không muốn gửi đi</td>
+<td>Việc khó, nhiều bước, cần đúng ngay</td>
+</tr>
+<tr>
+<td>Việc lặp lại số lượng lớn</td>
+<td>Viết code trong dự án lớn</td>
+</tr>
+<tr>
+<td>Không có mạng</td>
+<td>Đọc tài liệu rất dài</td>
+</tr>
+<tr>
+<td>Học cách AI hoạt động</td>
+<td>Cần kết quả nhanh</td>
+</tr>
+</tbody></table>
+</div>
+<p>Đừng kỳ vọng thay được Claude. Một lập trình viên thử nghiêm túc trên máy 24 GB kết luận model 9B của mình &quot;is nowhere near being able to independently solve complex problems&quot; (còn rất xa mới tự giải được bài toán phức tạp), dù vẫn có ích khi được dẫn từng bước (<a href="https://jola.dev/posts/running-local-models-on-m4" target="_blank" rel="noopener">jola.dev, 2026-05-10</a>). Gemma 26B lớn hơn model đó, nhưng khoảng cách với model đám mây vẫn còn.</p>
+<h2 id="những-thứ-chưa-nên-đụng-tới">Những thứ chưa nên đụng tới</h2>
+<h3 id="ollama-với-cài-đặt-mặc-định">Ollama với cài đặt mặc định</h3>
+<p>Ollama được nhắc tới nhiều nhất trong các bài hướng dẫn, nhưng mã nguồn của nó loại GPU tích hợp ra, trừ vài chip được cho phép sẵn, và 780M không nằm trong số đó (<a href="https://github.com/ollama/ollama/blob/v0.40.25/discover/runner.go" target="_blank" rel="noopener">runner.go</a>). Kết quả là model chạy bằng CPU. Trên một máy 780M, Ollama chạy Gemma 26B chỉ được khoảng 4.5 tok/s, còn llama.cpp được 23-25 tok/s; báo cáo đo hồi tháng 6/2026 và không nói rõ nguyên nhân (<a href="https://github.com/ggml-org/llama.cpp/discussions/24222" target="_blank" rel="noopener">llama.cpp #24222</a>).</p>
+<p>Nếu một công cụ bắt buộc dùng Ollama, đặt biến môi trường rồi mở lại Ollama:</p>
+<pre><code class="language-powershell">setx OLLAMA_IGPU_ENABLE 1
+</code></pre>
+<h3 id="qwen4-35b-a3b">Qwen4-35B-A3B</h3>
+<p>Đây là model đang được chú ý nhất tháng này (ra ngày 2026-12-03) và mạnh hơn cho việc viết code, nhưng chưa hợp làm model đầu tiên:</p>
+<ul>
+<li><strong>Nặng.</strong> Bản IQ4_XS gồm 20.5 GB phải nằm trong bộ nhớ GPU cộng 11.5 GB đọc từ SSD (<a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">Hugging Face</a>). Với UMA 8 GB thì không vừa; bản IQ3_XXS (17.2 GB) vừa nhưng nén mạnh hơn.</li>
+<li><strong>Còn mới.</strong> LM Studio vừa chỉnh cách nạp model này ở bản 0.4.30 và 0.4.31.</li>
+</ul>
+<p>Khi đã quen, đây là thứ đáng thử tiếp: một máy 780M đo được 24.4 tok/s với bản IQ4_XS (<a href="https://github.com/ggml-org/llama.cpp/discussions/33994" target="_blank" rel="noopener">llama.cpp #33994</a>).</p>
+<h3 id="mua-phần-cứng-tự-huấn-luyện-tạo-video">Mua phần cứng, tự huấn luyện, tạo video</h3>
+<ul>
+<li><strong>Phần cứng:</strong> dùng máy hiện có ít nhất một tháng. Bảng 10 việc ở tuần 1 sẽ cho biết bạn thiếu tốc độ, thiếu bộ nhớ, hay thật ra không thiếu gì.</li>
+<li><strong>Tự huấn luyện (fine-tune):</strong> phần lớn nhu cầu giải quyết được bằng prompt tốt hoặc cho model đọc tài liệu. Khi thật sự cần, thuê GPU đám mây.</li>
+<li><strong>Video:</strong> 780M quá chậm cho việc này.</li>
+</ul>
+<h2 id="giữ-an-toàn">Giữ an toàn</h2>
+<ul>
+<li><strong>Không mở server ra internet.</strong> Để LM Studio chỉ nghe ở <code>localhost</code>, và để tắt &quot;Serve on Local Network&quot; nếu không cần. Đầu năm 2026, các nhà nghiên cứu tìm thấy khoảng 175,000 máy Ollama bị phơi ra internet (<a href="https://thehackernews.com/2026/01/researchers-find-175000-publicly.html" target="_blank" rel="noopener">The Hacker News</a>). Nếu cần dùng từ máy khác trong nhà, bật thêm &quot;Require Authentication&quot; (<a href="https://lmstudio.ai/docs/developer/core/server/settings" target="_blank" rel="noopener">tài liệu</a>).</li>
+<li><strong>Tải model từ nguồn rõ ràng:</strong> Google, Qwen, <code>unsloth</code>, <code>lmstudio-community</code>. Tránh các bản &quot;uncensored&quot;, &quot;abliterated&quot; của tài khoản lạ.</li>
+<li><strong>Chat với model local không gửi dữ liệu đi.</strong> LM Studio chỉ cần mạng để tìm, tải model và cập nhật (<a href="https://lmstudio.ai/docs/app/offline" target="_blank" rel="noopener">tài liệu</a>). Model gắn nhãn Cloud thì có gửi.</li>
+</ul>
+<div class="callout c-warning" role="note"><p class="callout-h"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Cảnh báo</p><p>Đừng tắt Smart App Control chỉ để chạy một công cụ AI. Tính năng này của Windows vẫn chặn bản llama.cpp chính thức (tái hiện ngày 2026-12-16, <a href="https://github.com/ggml-org/llama.cpp/issues/30258" target="_blank" rel="noopener">#30258</a>), và Windows không cho tạo ngoại lệ cho từng app (<a href="https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003" target="_blank" rel="noopener">Microsoft</a>). Đây là thêm một lý do để bắt đầu bằng LM Studio.</p>
+</div>
+<h2 id="vẫn-chưa-chắc-chắn">Vẫn chưa chắc chắn</h2>
+<ul>
+<li><strong>Tốc độ thật trên PC này.</strong> Con số 23-25 tok/s của Gemma 26B đến từ máy 780M khác. Chưa thấy ai công bố số đo model này trên Windows với 780M.</li>
+<li><strong>LM Studio và Smart App Control.</strong> Không tìm thấy báo cáo nào về việc bị chặn trong trang báo lỗi của LM Studio, nhưng cũng chưa có xác nhận là chạy được khi tính năng này đang bật.</li>
+<li><strong>BIOS của máy.</strong> Có máy không cho chỉnh UMA, hoặc đặt tên mục khác.</li>
+<li><strong>Tên mục trong LM Studio</strong> có thể đổi theo phiên bản và ngôn ngữ giao diện.</li>
+</ul>
+<h2 id="nguồn">Nguồn</h2>
+<ul>
+<li>LM Studio: <a href="https://lmstudio.ai/changelog/lmstudio" target="_blank" rel="noopener">changelog</a>, <a href="https://lmstudio.ai/models/gemma-4" target="_blank" rel="noopener">Gemma 4</a>, <a href="https://lmstudio.ai/docs/app/offline" target="_blank" rel="noopener">chạy offline</a>, <a href="https://lmstudio.ai/docs/developer/core/server/settings" target="_blank" rel="noopener">cài đặt server</a>, <a href="https://lmstudio.ai/docs/app/user-interface/languages" target="_blank" rel="noopener">ngôn ngữ</a>, <a href="https://lmstudio.ai/docs/bionic" target="_blank" rel="noopener">Bionic</a>, <a href="https://lmstudio.ai/app-terms" target="_blank" rel="noopener">điều khoản</a>, lỗi <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1081" target="_blank" rel="noopener">#1081</a>, <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2190" target="_blank" rel="noopener">#2190</a>, <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2426" target="_blank" rel="noopener">#2426</a></li>
+<li>llama.cpp: <a href="https://github.com/ggml-org/llama.cpp/discussions/24222" target="_blank" rel="noopener">#24222 Gemma 4 26B trên 780M</a>, <a href="https://github.com/ggml-org/llama.cpp/discussions/33994" target="_blank" rel="noopener">#33994 Qwen4 trên 780M</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/30258" target="_blank" rel="noopener">#30258 Smart App Control</a></li>
+<li>Ollama: <a href="https://github.com/ollama/ollama/blob/v0.40.25/discover/runner.go" target="_blank" rel="noopener">mã nguồn chọn GPU, v0.40.25</a>, <a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">tài liệu GPU</a></li>
+<li>Model: <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF" target="_blank" rel="noopener">Gemma 4 26B-A4B QAT GGUF</a>, <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">Qwen4-35B-A3B GGUF</a>, <a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">hướng dẫn Qwen4 của Unsloth</a></li>
+<li>AMD: <a href="https://www.amd.com/en/resources/support-articles/release-notes/rn-rad-win-26-12-1.html" target="_blank" rel="noopener">Adrenalin 26.12.1</a></li>
+<li>Microsoft: <a href="https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003" target="_blank" rel="noopener">Smart App Control FAQ</a></li>
+<li>Học: <a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener">LLM Course</a>, <a href="https://huggingface.co/learn" target="_blank" rel="noopener">các khoá của Hugging Face</a></li>
+<li>Trải nghiệm: <a href="https://jola.dev/posts/running-local-models-on-m4" target="_blank" rel="noopener">Running local models on an M4 with 24GB memory</a></li>
+<li>An toàn: <a href="https://thehackernews.com/2026/01/researchers-find-175000-publicly.html" target="_blank" rel="noopener">175,000 máy Ollama bị phơi ra internet</a></li>
+</ul>
+<h2 id="cách-nghiên-cứu-này-được-thực-hiện">Cách nghiên cứu này được thực hiện</h2>
+<ul>
+<li>Dựa trên ba ghi chú trước về cùng chiếc PC (2026-12-02, 2026-12-03, 2026-12-14), rồi kiểm lại những gì đã đổi tới ngày 2026-12-22.</li>
+<li>Phiên bản, dung lượng file và lỗi được đọc trực tiếp từ GitHub, Hugging Face và tài liệu của hãng. Các blog &quot;model tốt nhất cho máy X&quot; bị bỏ qua, vì phần lớn số liệu ở đó là ước tính.</li>
+<li>Cách Ollama chọn GPU được đọc từ mã nguồn, không suy từ bài viết.</li>
+<li>Không cài hay chạy gì trên PC; các lệnh và đoạn code trên chưa được chạy thử trên máy đó.</li>
+</ul>
+</article>
+
+
+</div>
+</main>
+<footer class="cols foot"><div class="foot-in"><span>Ghi chú gốc: <code>research/2026-12-22-starting-local-ai-on-a-ryzen-7940hs-pc.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Tất cả bài nghiên cứu</a></div></footer>
+<div class="tail" aria-hidden="true"></div>
+<dialog class="sheet" id="sheet" aria-label="Mục lục bài"><div class="sheet-head"><p class="toc-title">Mục lục</p><button class="sheet-x" type="button" aria-label="Đóng mục lục"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><nav class="sheet-nav" aria-label="Mục lục bài"></nav></dialog>
+<button class="totop" type="button"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span>Đầu trang</span></button>
+<script>(function themeClient() {
+const b = document.querySelector('.theme')
+const root = document.documentElement
+const mq = matchMedia('(prefers-color-scheme: dark)')
+const KEY = 'bauloc:theme'
+if (!b) return
+const system = () => (mq.matches ? 'dark' : 'light')
+const shown = () => root.getAttribute('data-theme') || system()
+function label() {
+const l = shown() === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'
+b.setAttribute('aria-label', l)
+b.title = l
+}
+function apply(mode) {
+if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode)
+else root.removeAttribute('data-theme')
+label()
+}
+b.addEventListener('click', () => {
+const next = shown() === 'dark' ? 'light' : 'dark'
+const mode = next === system() ? 'auto' : next
+apply(mode)
+try {
+localStorage.setItem(KEY, mode)
+} catch {}
+})
+addEventListener('storage', (e) => {
+if (e.key === KEY) apply(e.newValue)
+})
+mq.addEventListener('change', label)
+label()
+})();(function noteClient() {
+const root = document.documentElement
+const nav = document.getElementById('toc')
+if (!nav) return
+const wide = matchMedia('(min-width: 1024px)')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const hero = document.querySelector('.hero')
+const bar = document.getElementById('bar')
+const barBtn = bar.querySelector('button')
+const barCur = document.getElementById('bar-cur')
+const sheet = document.getElementById('sheet')
+const sheetNav = sheet.querySelector('.sheet-nav')
+const tail = document.querySelector('.tail')
+const copy = nav.querySelector('.tl').cloneNode(true)
+sheetNav.appendChild(copy)
+const railLinks = [...nav.querySelectorAll('.tl a')]
+const sheetLinks = [...copy.querySelectorAll('a')]
+const items = railLinks.map((a, i) => {
+const top = a.closest('.tl > li')
+const n = top.querySelector('.n').textContent.trim()
+const t = top.querySelector('.t').textContent.trim()
+return { a, s: sheetLinks[i], el: document.getElementById(a.getAttribute('href').slice(1)), top, label: n ? `${n}. ${t}` : t }
+}).filter((it) => it.el)
+const pad = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
+function pick() {
+if (pinned >= 0) return pinned
+if (innerHeight + scrollY >= root.scrollHeight - 2) return items.length - 1
+const line = pad() - 2
+let i = 0
+while (i < items.length && items[i].el.getBoundingClientRect().top < line) i++
+if (i === items.length) return i - 1
+return items[i].el.getBoundingClientRect().top < innerHeight / 2 ? i : i - 1
+}
+function reveal(a) {
+if (!wide.matches || nav.scrollHeight <= nav.clientHeight) return
+const box = nav.getBoundingClientRect()
+const r = a.getBoundingClientRect()
+if (r.top < box.top + 56) nav.scrollTop += r.top - box.top - 56
+else if (r.bottom > box.bottom - 56) nav.scrollTop += r.bottom - box.bottom + 56
+}
+let pinned = -1
+const pin = (el) => {
+pinned = items.findIndex((it) => it.el === el)
+}
+const unpin = () => {
+if (pinned >= 0) {
+pinned = -1
+queue()
+}
+}
+for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, unpin, { passive: true })
+let cur = -2
+function setActive(i) {
+if (i === cur) return
+cur = i
+for (const a of document.querySelectorAll('.tl a[aria-current]')) a.removeAttribute('aria-current')
+for (const li of nav.querySelectorAll('.t-h2.open')) li.classList.remove('open')
+const it = items[i]
+barCur.textContent = it ? it.label : ''
+if (!it) return
+it.a.setAttribute('aria-current', 'true')
+it.s.setAttribute('aria-current', 'true')
+if (it.top.classList.contains('t-h2')) it.top.classList.add('open')
+reveal(it.a)
+}
+let barOn = false
+let lastY = scrollY
+let pillOn = false
+const pill = document.querySelector('.totop')
+function update() {
+ticking = false
+setActive(pick())
+const on = !wide.matches && (nav.offsetParent ? nav : hero).getBoundingClientRect().bottom < 0
+if (on !== barOn) {
+barOn = on
+bar.classList.toggle('on', on)
+}
+const y = scrollY
+if (Math.abs(y - lastY) > 6) {
+const want = y < lastY && y > innerHeight * 1.5
+if (want !== pillOn) {
+pillOn = want
+pill.classList.toggle('on', want)
+}
+lastY = y
+}
+if (y < innerHeight && pillOn) {
+pillOn = false
+pill.classList.remove('on')
+}
+}
+let ticking = false
+const queue = () => {
+if (!ticking) {
+ticking = true
+requestAnimationFrame(update)
+}
+}
+addEventListener('scroll', queue, { passive: true })
+function roomFor(el) {
+const h = tail.offsetHeight
+const docEnd = root.scrollHeight - h
+const top = el.getBoundingClientRect().top + scrollY
+const need = Math.ceil(innerHeight - (docEnd - top) - pad())
+if (need > h) tail.style.height = `${need}px`
+}
+const focusOn = (el) => {
+if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+el.focus({ preventScroll: true })
+}
+document.addEventListener('click', (e) => {
+const a = e.target.closest('a[href^="#"]')
+const el = a && a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1))
+if (el && el !== document.body) {
+roomFor(el)
+pin(el)
+if (e.detail === 0 && nav.contains(a)) requestAnimationFrame(() => focusOn(el))
+}
+})
+const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+if (target) {
+roomFor(target)
+pin(target)
+target.scrollIntoView()
+}
+addEventListener('resize', () => {
+cur = -2
+queue()
+})
+const toTop = (e) => {
+e.preventDefault()
+pinned = -1
+scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' })
+}
+nav.querySelector('.toc-top').addEventListener('click', toTop)
+pill.addEventListener('click', toTop)
+barBtn.addEventListener('click', () => {
+sheet.showModal()
+root.classList.add('sheet-open')
+barBtn.setAttribute('aria-expanded', 'true')
+const it = items[cur]
+if (it) {
+sheetNav.scrollTop = Math.max(0, it.s.offsetTop - sheetNav.clientHeight / 3)
+it.s.focus({ preventScroll: true })
+}
+})
+let jumpTo = null
+sheet.addEventListener('close', () => {
+root.classList.remove('sheet-open')
+barBtn.setAttribute('aria-expanded', 'false')
+if (jumpTo) {
+const el = jumpTo
+jumpTo = null
+requestAnimationFrame(() => focusOn(el))
+} else barBtn.focus({ preventScroll: true })
+})
+const closeSheet = () => {
+root.classList.remove('sheet-open')
+if (sheet.open) sheet.close()
+}
+sheet.addEventListener('click', (e) => {
+const a = e.target.closest('a')
+if (a) {
+jumpTo = document.getElementById(a.getAttribute('href').slice(1))
+closeSheet()
+} else if (e.target === sheet) closeSheet()
+})
+sheet.querySelector('.sheet-x').addEventListener('click', closeSheet)
+wide.addEventListener('change', () => {
+if (wide.matches) closeSheet()
+})
+for (const p of document.querySelectorAll('.prose pre')) {
+if (p.scrollWidth > p.clientWidth + 1) {
+p.tabIndex = 0
+p.setAttribute('role', 'region')
+p.setAttribute('aria-label', 'Đoạn code, cuộn ngang được')
+}
+}
+let opened = []
+addEventListener('beforeprint', () => {
+opened = [...document.querySelectorAll('details:not([open])')]
+for (const d of opened) d.open = true
+})
+addEventListener('afterprint', () => {
+for (const d of opened) d.open = false
+})
+update()
+})();</script>
+</body>
+</html>

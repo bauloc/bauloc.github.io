@@ -198,8 +198,8 @@ a{color:inherit}.card,.list,.summary{box-shadow:none}
 <ul class="chips" aria-label="Chủ đề"><li class="chip">AI cục bộ</li><li class="chip">AMD Radeon 780M</li><li class="chip">Giấy phép model</li><li class="chip">Sáng tạo nội dung</li></ul>
 <dl class="meta">
 <div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Bắt đầu</dt><dd>Thứ Năm, 03/12/2026 lúc 09:20</dd></div>
-<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Cập nhật</dt><dd>Thứ Hai, 14/12/2026 lúc 19:45</dd></div>
-<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Đọc</dt><dd>khoảng 30 phút</dd></div>
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Cập nhật</dt><dd>Thứ Ba, 22/12/2026 lúc 14:43</dd></div>
+<div><dt><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Đọc</dt><dd>khoảng 31 phút</dd></div>
 </dl>
 </header>
 <section class="summary">
@@ -374,6 +374,13 @@ a{color:inherit}.card,.list,.summary{box-shadow:none}
 </tr>
 </tbody></table>
 </div>
+<p><strong>Cập nhật 2026-12-22:</strong></p>
+<ul>
+<li>Người mới nên đọc <a href="https://bauloc.github.io/artifact/0eoz43jq.html" target="_top">Bắt đầu với AI local từ đâu trên PC này</a> trước: một app, một model và lộ trình bốn tuần.</li>
+<li><strong>Ollama</strong> mặc định loại 780M ra và chạy bằng CPU (<a href="https://github.com/ollama/ollama/blob/v0.40.25/discover/runner.go" target="_blank" rel="noopener">runner.go, v0.40.25</a>). Muốn dùng GPU thì đặt <code>OLLAMA_IGPU_ENABLE=1</code>. Kết luận &quot;bỏ qua&quot; vẫn giữ, trừ khi một công cụ bắt buộc dùng Ollama.</li>
+<li><strong>Qwen4-35B-A3B</strong> (ra ngày 2026-12-03) là ứng viên thay Qwen3.6 cho việc viết code. Bản IQ4_XS cần 20.5 GB bộ nhớ GPU cộng 11.5 GB đọc từ SSD, nên không vừa với UMA 8 GB; một máy 780M đo được 24.4 tok/s (<a href="https://github.com/ggml-org/llama.cpp/discussions/33994" target="_blank" rel="noopener">llama.cpp #33994</a>).</li>
+<li><strong>Smart App Control</strong> vẫn chặn bản llama.cpp chính thức: issue #30258 bị đóng tự động vì không có hoạt động, nhưng lỗi được tái hiện ngày 2026-12-16.</li>
+</ul>
 <p><strong>Ghi chú liên quan:</strong></p>
 <ul>
 <li><a href="https://bauloc.github.io/artifact/7932wfcv.html" target="_top">Kiếm tiền online bằng PC này</a>: giới hạn phần cứng và chuyện tiền bạc;</li>
@@ -1287,7 +1294,7 @@ a{color:inherit}.card,.list,.summary{box-shadow:none}
 </ul>
 </article>
 
-<section class="post" id="lich-su"><h2>Lịch sử cập nhật</h2><ol class="updates"><li><time datetime="2026-12-14">14/12/2026</time><p>Thêm ghi chú ở mục 5: Amuse 4.3 chạy video trên 780M qua Vulkan, nhưng chỉ Wan 2.1 1.3B vừa thoải mái bộ nhớ; chi tiết trong ghi chú mới về Amuse trên PC này.</p></li></ol></section>
+<section class="post" id="lich-su"><h2>Lịch sử cập nhật</h2><ol class="updates"><li><time datetime="2026-12-14">14/12/2026</time><p>Thêm ghi chú ở mục 5: Amuse 4.3 chạy video trên 780M qua Vulkan, nhưng chỉ Wan 2.1 1.3B vừa thoải mái bộ nhớ; chi tiết trong ghi chú mới về Amuse trên PC này.</p></li><li><time datetime="2026-12-22">22/12/2026</time><p>Thêm link tới bài hướng dẫn bắt đầu; nêu rõ vì sao Ollama chậm trên 780M (mặc định bỏ qua GPU tích hợp), thêm Qwen4-35B-A3B và tình trạng mới của lỗi Smart App Control.</p></li></ol></section>
 </div>
 </main>
 <footer class="cols foot"><div class="foot-in"><span>Ghi chú gốc: <code>research/2026-12-03-local-ai-models-for-a-ryzen-7940hs-pc.md</code></span><a href="https://bauloc.github.io/artifact/5lbcr8a0.html" target="_top">Tất cả bài nghiên cứu</a></div></footer>
