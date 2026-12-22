@@ -1,17 +1,28 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T03:03:06.503Z",
+  "updated_at": "2026-12-22T07:18:35.862Z",
   "entries": [
+    {
+      "id": "lbkbhcxv",
+      "title": "App chụp màn hình mã nguồn mở nào cho vẽ nhanh mũi tên, khung viền ngay lúc chụp?",
+      "category": "Kỹ thuật & thiết bị",
+      "visibility": "private",
+      "file_name": "2026-12-22-open-source-screenshot-annotation-tools.html",
+      "size": 53484,
+      "sandbox": false,
+      "created_at": "2026-12-22T07:18:35.862Z",
+      "updated_at": "2026-12-22T07:18:35.862Z"
+    },
     {
       "id": "4jght7u1",
       "title": "Phần mềm mã nguồn mở nào thay được Snagit, Downie, Folx, VideoProc, CleanMyMac và các app trả phí khác trên Mac?",
       "category": "Kỹ thuật & thiết bị",
       "visibility": "private",
       "file_name": "2026-12-19-open-source-mac-apps-replacing-paid-apps.html",
-      "size": 61907,
+      "size": 63258,
       "sandbox": false,
       "created_at": "2026-12-19T03:03:06.503Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "xtzvj8u7",
@@ -22,7 +33,7 @@
       "size": 67610,
       "sandbox": false,
       "created_at": "2026-12-16T15:35:30.748Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "4dbtxzam",
@@ -33,7 +44,7 @@
       "size": 72027,
       "sandbox": false,
       "created_at": "2026-12-15T03:46:57.914Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "cgkbfjfk",
@@ -44,7 +55,7 @@
       "size": 95242,
       "sandbox": false,
       "created_at": "2026-12-14T13:37:47.037Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "n3se6e0w",
@@ -55,7 +66,7 @@
       "size": 70525,
       "sandbox": false,
       "created_at": "2026-12-14T12:46:31.781Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "e4pmwjqn",
@@ -66,7 +77,7 @@
       "size": 85866,
       "sandbox": false,
       "created_at": "2026-12-14T04:05:07.121Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "j07ywdbj",
@@ -77,7 +88,7 @@
       "size": 805819,
       "sandbox": false,
       "created_at": "2026-12-12T14:59:54.979Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "5lbcr8a0",
@@ -85,10 +96,10 @@
       "category": "Tổng hợp",
       "visibility": "private",
       "file_name": "muc-luc-nghien-cuu.html",
-      "size": 100009,
+      "size": 101849,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "a774m8kq",
@@ -99,7 +110,7 @@
       "size": 83768,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "3hlfhj0y",
@@ -110,7 +121,7 @@
       "size": 77165,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "h94e4w16",
@@ -121,7 +132,7 @@
       "size": 59482,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "qjuxdu3b",
@@ -132,7 +143,7 @@
       "size": 100947,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "92e8v1wu",
@@ -143,7 +154,7 @@
       "size": 50808,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "x3livp64",
@@ -154,7 +165,7 @@
       "size": 55381,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "ozq7gip8",
@@ -165,7 +176,7 @@
       "size": 47777,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "z8uylf1d",
@@ -176,7 +187,7 @@
       "size": 102612,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "7932wfcv",
@@ -187,7 +198,7 @@
       "size": 133824,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "mutnf6z6",
@@ -198,7 +209,7 @@
       "size": 60410,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "9npomq4m",
@@ -209,7 +220,7 @@
       "size": 102260,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "2j0jrhc6",
@@ -220,7 +231,7 @@
       "size": 51964,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "vg944lk8",
@@ -231,7 +242,7 @@
       "size": 53633,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "lxihh3g3",
@@ -242,7 +253,7 @@
       "size": 112706,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "bmh8mwx6",
@@ -253,7 +264,7 @@
       "size": 55578,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "scss3hyd",
@@ -264,7 +275,7 @@
       "size": 4106099,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "8rjb05th",
@@ -275,7 +286,7 @@
       "size": 79519,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "vzfqlkgd",
@@ -286,7 +297,7 @@
       "size": 58822,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "l2rl6dyx",
@@ -297,7 +308,7 @@
       "size": 109319,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "pszgzg1k",
@@ -308,7 +319,7 @@
       "size": 81236,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "4ktd8gfe",
@@ -319,7 +330,7 @@
       "size": 6092053,
       "sandbox": false,
       "created_at": "2026-12-12T03:21:18.523Z",
-      "updated_at": "2026-12-19T03:03:06.503Z"
+      "updated_at": "2026-12-22T07:18:35.862Z"
     },
     {
       "id": "l5c5ru5a",
