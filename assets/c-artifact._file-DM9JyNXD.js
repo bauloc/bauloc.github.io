@@ -1,0 +1,1 @@
+import{t as e}from"./c-jsx-runtime-DSUQuDuZ.js";import{t}from"./c-pending-page-UmRl2IzA.js";var n=e(),r=()=>(0,n.jsx)(t,{kind:`artifact`});export{r as component};
