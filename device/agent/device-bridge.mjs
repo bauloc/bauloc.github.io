@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Device Lab helper 1.6.1 (bauloc-device-bridge)
+ * Device Lab helper 1.6.2 (bauloc-device-bridge)
  *
  * Device Lab (https://bauloc.github.io/device/) shows identifiers, screenshots and logs for
  * the phones plugged into this Mac. Android works straight from Chrome over WebUSB. macOS
@@ -105,13 +105,13 @@
  *   10133  §13b adb tunnel                      src/adb-tunnel.ts
  *   10304  §13c GitHub release upload           src/github-upload.ts
  *   10536  §13d IPTV stream probes              src/iptv-probe.ts
- *   11333  §13 HTTP API                         src/http.ts
- *   12315  §14 Local mode                       src/local-mode.ts
- *   12582  §15 LAN sources                      src/lan-net.ts
- *   13323  §16 Every device on this network     src/lan.ts
- *   14067  §17 Bridge lifecycle                 src/bridge.ts
- *   14541  §17 Banner                           src/banner.ts
- *   14623  §17 Startup, signals and exports     src/main.ts
+ *   11363  §13 HTTP API                         src/http.ts
+ *   12346  §14 Local mode                       src/local-mode.ts
+ *   12613  §15 LAN sources                      src/lan-net.ts
+ *   13354  §16 Every device on this network     src/lan.ts
+ *   14104  §17 Bridge lifecycle                 src/bridge.ts
+ *   14579  §17 Banner                           src/banner.ts
+ *   14661  §17 Startup, signals and exports     src/main.ts
  */
 import path from "node:path";
 import { setMaxListeners } from "node:events";
@@ -157,7 +157,7 @@ if (tooOld) {
 /** What answers on 127.0.0.1: the page checks `health.name` before it trusts anything else. */
 const NAME = "bauloc-device-bridge";
 /** Semver of this file. The page shows it and compares it with the published file. */
-const VERSION = "1.6.1";
+const VERSION = "1.6.2";
 /**
  * The wire protocol's integer major. Within a major only additions are allowed (fields,
  * codes, endpoints, `features`); the page accepts DVC_MIN_AGENT ≤ PROTOCOL ≤ DVC_MAX_AGENT.
@@ -10549,8 +10549,9 @@ function uploadReleaseAsset(source, upload, o) {
  * - source: GET the URL, following redirects. An HLS master playlist leads to its first
  *   variant, a media playlist to its newest segment; DASH, MPEG-TS, FLV, MP4 and audio are
  *   told apart by their first bytes;
- * - public addresses only: one on this Mac or its network is refused before a socket opens,
- *   whether the URL names it, a name resolves to it, or a redirect leads there (T26);
+ * - public addresses only: one on this Mac or its network, a public IPv6 one included, is
+ *   refused before a socket opens, whether the URL names it, a name resolves to it, or a
+ *   redirect leads there (T26);
  * - fixed headers: a player's User-Agent or the playlist's, Accept, the playlist's Referer,
  *   Connection: close. Never an Origin, a cookie, credentials or Accept-Encoding;
  * - bounded: a 4 KiB sample (an HLS playlist up to 2 MiB), five redirects, an answer within
@@ -10695,31 +10696,32 @@ function publicIpv4([a = 0, b = 0, c = 0]) {
 	return true;
 }
 /**
+ * The IPv4 address an IPv6 one carries, which a gateway or a tunnel would take it to, or null:
+ * IPv4-mapped `::ffff:a.b.c.d`, NAT64's 64:ff9b::/96 and 6to4's 2002::/16.
+ */
+function carriedIpv4(groups) {
+	const [g0 = 0, g1 = 0, g2 = 0, g3 = 0, g4 = 0, g5 = 0, g6 = 0, g7 = 0] = groups;
+	const bytes = (a, b) => [
+		a >> 8,
+		a & 255,
+		b >> 8,
+		b & 255
+	];
+	if (g5 === 65535 && groups.slice(0, 5).every((g) => g === 0) || g0 === 100 && g1 === 65435 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0) return bytes(g6, g7);
+	return g0 === 8194 ? bytes(g1, g2) : null;
+}
+/**
  * Not public: ::/96 (`::`, `::1` and the old IPv4-compatible `::a.b.c.d`), fc00::/7 (unique
  * local), fe80::/9 (link-local, and the old site-local fec0::/10), ff00::/8 (multicast),
  * 2001:db8::/32 (documentation) and NAT64's local-use 64:ff9b:1::/48. An address that carries
- * an IPv4 one is judged by it: IPv4-mapped `::ffff:a.b.c.d`, NAT64's 64:ff9b::/96 and 6to4's
- * 2002::/16, which a gateway or tunnel would take to that IPv4 address.
+ * an IPv4 one (carriedIpv4) is judged by it.
  */
 function publicIpv6(groups) {
-	const [g0 = 0, g1 = 0, g2 = 0, g3 = 0, g4 = 0, g5 = 0, g6 = 0, g7 = 0] = groups;
-	const tail = [
-		g6 >> 8,
-		g6 & 255,
-		g7 >> 8,
-		g7 & 255
-	];
-	const zeroTo = (n) => groups.slice(0, n).every((g) => g === 0);
-	if (zeroTo(6)) return false;
-	if (zeroTo(5) && g5 === 65535) return publicIpv4(tail);
-	if (g0 === 100 && g1 === 65435 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0) return publicIpv4(tail);
+	const [g0 = 0, g1 = 0, g2 = 0] = groups;
+	if (groups.slice(0, 6).every((g) => g === 0)) return false;
+	const carried = carriedIpv4(groups);
+	if (carried) return publicIpv4(carried);
 	if (g0 === 100 && g1 === 65435 && g2 === 1) return false;
-	if (g0 === 8194) return publicIpv4([
-		g1 >> 8,
-		g1 & 255,
-		g2 >> 8,
-		g2 & 255
-	]);
 	if ((g0 & 65024) === 64512) return false;
 	if ((g0 & 65408) === 65152) return false;
 	if ((g0 & 65280) === 65280) return false;
@@ -10735,6 +10737,34 @@ function isPublicAddress(ip) {
 	if (v4) return publicIpv4(v4);
 	const v6 = ipv6Groups(ip);
 	return v6 !== null && publicIpv6(v6);
+}
+/** An address as its 4 or 16 bytes, an IPv4 one inside an IPv6 one as its 4; null for none. */
+function addressBytes(ip) {
+	const v4 = ipv4Bytes(ip);
+	if (v4) return v4;
+	const groups = ipv6Groups(ip);
+	if (!groups) return null;
+	return carriedIpv4(groups) ?? groups.flatMap((g) => [g >> 8, g & 255]);
+}
+/**
+ * Whether `ip` is one of this computer's own addresses, or on the same link as one (T26): the
+ * part of "this Mac and its network" that isPublicAddress can't tell by the number. A home
+ * network's IPv6 addresses are public ones, this Mac's included, and so is the IPv4 address of a
+ * computer that sits on the internet itself; the router's firewall stands between them and the
+ * world, not between them and this Mac. A netmask that covers every address (some tunnels have
+ * one) says nothing about neighbours: then only the address itself counts.
+ */
+function onOwnLink(ip, interfaces) {
+	const target = addressBytes(ip);
+	if (!target) return false;
+	return interfaces.some((i) => {
+		const own = addressBytes(i.address);
+		if (!own || own.length !== target.length) return false;
+		if (own.every((byte, k) => byte === target[k])) return true;
+		const mask = addressBytes(i.netmask);
+		if (!mask || mask.length !== target.length || mask.every((byte) => byte === 0)) return false;
+		return mask.every((bits, k) => ((own[k] ?? 0) & bits) === ((target[k] ?? 0) & bits));
+	});
 }
 /** 127.0.0.0/8 and ::1: what createBridge's probeLoopback lets through as well, for tests. */
 function isLoopbackAddress(ip) {
@@ -11276,7 +11306,7 @@ async function probeStream(stream, o) {
 	};
 	const total = linkSignals([o.signal], o.totalMs);
 	const at = { stage: "source" };
-	const allowed = (ip) => isPublicAddress(ip) || o.loopback && isLoopbackAddress(ip);
+	const allowed = (ip) => isPublicAddress(ip) && !onOwnLink(ip, o.interfaces) || o.loopback && isLoopbackAddress(ip);
 	const c = {
 		stream,
 		signal: total.signal,
@@ -12073,6 +12103,7 @@ function createApi(deps) {
 					idleMs: options.timeouts.iptvIdle,
 					totalMs: options.timeouts.iptvTotal,
 					loopback: options.probeLoopback,
+					interfaces: deps.interfaces(),
 					lookup: options.probeLookup
 				}).catch((error) => {
 					if (isAbortError(error)) return null;
@@ -13745,11 +13776,16 @@ async function ownBrowse(open, windowMs, signal) {
 		max: LIMITS.lanDevices
 	});
 }
-/** Up to 16 UPnP descriptions, 4 at a time, each only where descriptionTarget() allows it. */
+/**
+ * Up to 16 UPnP descriptions, 4 at a time, each only where descriptionTarget() allows it, and
+ * never at one of this computer's `own` addresses: an answer that names one, its sender's
+ * address forged or not, must not make the helper ask a port of this computer.
+ */
 async function describe(ssdp, o) {
 	const out = new Map();
 	const jobs = [];
 	for (const [address, device] of ssdp.devices) {
+		if (o.own.has(address)) continue;
 		const target = device.location ? descriptionTarget(device.location, address) : null;
 		if (target && jobs.length < DESCRIPTIONS.max) jobs.push([address, target]);
 	}
@@ -13850,6 +13886,7 @@ async function scanLan(ctx) {
 		}).catch(() => ({ devices: new Map() }));
 		const descriptions = ssdp.then((found) => describe(found, {
 			lanDescription: o.lanDescription,
+			own: plan.own,
 			timeoutMs: timeouts.lanDescription,
 			signal
 		}));
@@ -14426,6 +14463,7 @@ function createBridge(input = {}) {
 		bug,
 		signal: shutdown.signal,
 		lan,
+		interfaces: () => interfacesOf(options),
 		/**
 		 * Node's requestTimeout runs from a request's first byte to its last [V], so it would cut a
 		 * release upload (§2.10) after 30 s, and there is no per-request switch. Uploads run one at
@@ -14703,7 +14741,8 @@ function probeHealth(port, timeoutMs) {
 /** §1.10's two port messages: never switch ports silently (it is part of every pairing). */
 async function portInUseText(port, script, timeoutMs) {
 	const health = await probeHealth(port, timeoutMs);
-	if (health?.name === "bauloc-device-bridge" && typeof health.version === "string") return `A Device Lab helper (${health.version}) is already running on port ${String(port)}. Use that window, or stop it with Ctrl+C there.\n`;
+	const version = typeof health?.version === "string" ? health.version : "";
+	if (health?.name === "bauloc-device-bridge" && /^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(version)) return `A Device Lab helper (${version}) is already running on port ${String(port)}. Use that window, or stop it with Ctrl+C there.\n`;
 	const next = port === 65535 ? port - 1 : port + 1;
 	return `Port ${String(port)} is used by another program. Start the helper on another port:\n  node ${script} --port ${String(next)}\n`;
 }

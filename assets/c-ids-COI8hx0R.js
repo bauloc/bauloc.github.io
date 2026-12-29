@@ -1,0 +1,1 @@
+var e=/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/,t=t=>e.test(t),n=`abcdefghijklmnopqrstuvwxyz0123456789`;function r(e=8){let t=``,r=new Uint8Array(e*2);for(;t.length<e;){crypto.getRandomValues(r);for(let i of r)i<252&&t.length<e&&(t+=n[i%36]??``)}return t}export{r as n,t};

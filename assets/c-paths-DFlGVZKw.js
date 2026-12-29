@@ -1,0 +1,1 @@
+import{t as e}from"./c-site-BJKvSDqX.js";var t=`data/artifact/db.json`,n=`artifact`,r=e=>`${n}/${e}.html`,i=(t,r=e)=>`${r}/${n}/${t}.html`;export{i,n,r,t};

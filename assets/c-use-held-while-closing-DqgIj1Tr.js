@@ -1,0 +1,1 @@
+import{r as e}from"./c-rolldown-runtime-XKyaHtl9.js";import{t}from"./c-react-D5GIVRiB.js";var n=e(t(),1);function r(e,t){let[r,i]=(0,n.useState)(t);return e&&!Object.is(r,t)&&i(t),e?t:r}export{r as t};

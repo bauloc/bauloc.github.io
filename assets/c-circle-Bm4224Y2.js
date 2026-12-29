@@ -1,0 +1,1 @@
+import{u as e}from"./c-button-ynTvj3vn.js";var t=e(`circle`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}]]);export{t};

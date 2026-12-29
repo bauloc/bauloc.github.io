@@ -1,0 +1,1 @@
+import{t as e}from"./c-pending-page-DWRll4Nm.js";import{t}from"./c-jsx-runtime-DM0rUFyn.js";var n=t(),r=()=>(0,n.jsx)(e,{kind:`build`});export{r as component};
